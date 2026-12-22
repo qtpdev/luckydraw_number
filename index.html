@@ -315,6 +315,45 @@
         .winner-glow {
             animation: glowPulse 2s ease-in-out infinite;
         }
+
+        /* =========================================================
+           ULTRA-WIDE LED STAGE MODE (8m x 3m ≈ 2.67:1 aspect ratio)
+           ========================================================= */
+        @media (min-aspect-ratio: 2/1), (min-width: 1800px) {
+            main {
+                max-width: 98vw !important;
+                padding-left: 1.8vw !important;
+                padding-right: 1.8vw !important;
+                padding-bottom: 1.5vh !important;
+            }
+            #stageEventTitle {
+                font-size: clamp(2.6rem, 3.8vw, 5.2rem) !important;
+                letter-spacing: 0.02em !important;
+            }
+            #stageEventSubtitle {
+                font-size: clamp(0.85rem, 1.05vw, 1.4rem) !important;
+            }
+            .roller-gold-frame {
+                max-width: 100% !important;
+                padding: 1.8rem 2.4rem !important;
+            }
+            #digit0, #digit1, #digit2 {
+                font-size: clamp(6.5rem, 10vw, 13.5rem) !important;
+            }
+            #prizeImgWrap {
+                max-height: 54vh !important;
+            }
+            #stagePrizeImage {
+                max-height: 52vh !important;
+            }
+            #stagePrizeName {
+                font-size: clamp(1.35rem, 1.75vw, 2.4rem) !important;
+            }
+            #spinBtn {
+                padding: 1.2rem 3.8rem !important;
+                font-size: clamp(1.15rem, 1.45vw, 1.9rem) !important;
+            }
+        }
     </style>
 </head>
 <body class="flex flex-col relative">
@@ -366,109 +405,93 @@
     </header>
 
     <!-- Main Stage -->
-    <main class="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-8 flex flex-col justify-center">
-        <div class="flex flex-col items-center justify-center text-center mb-5 sm:mb-7 mt-1">
+    <main class="relative z-10 flex-1 w-full max-w-[98vw] mx-auto px-3 sm:px-5 lg:px-8 pb-5 flex flex-col justify-center">
+        <div class="flex flex-col items-center justify-center text-center mb-3 sm:mb-5 mt-1">
             <div class="inline-flex items-center justify-center gap-3 text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#f5d78e] font-bold mb-1">
-                <span class="w-8 sm:w-14 h-[1.5px] bg-gradient-to-r from-transparent to-[#d4af37]"></span>
+                <span class="w-10 sm:w-20 h-[1.5px] bg-gradient-to-r from-transparent to-[#d4af37]"></span>
                 <span id="stageEventSubtitle">WELDEX VINA • HAPPY NEW YEAR 2027</span>
-                <span class="w-8 sm:w-14 h-[1.5px] bg-gradient-to-l from-transparent to-[#d4af37]"></span>
+                <span class="w-10 sm:w-20 h-[1.5px] bg-gradient-to-l from-transparent to-[#d4af37]"></span>
             </div>
-            <h1 id="stageEventTitle" class="font-gala text-2xl sm:text-4xl lg:text-5xl uppercase gold-text block text-center">
+            <h1 id="stageEventTitle" class="font-gala text-2xl sm:text-4xl lg:text-5xl xl:text-6xl uppercase gold-text block text-center">
                 CHƯƠNG TRÌNH QUAY SỐ MAY MẮN
             </h1>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <!-- Left: Prize Showcase -->
-            <section class="lg:col-span-4 xl:col-span-3 gala-panel rounded-3xl p-5 flex flex-col justify-between">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch">
+            <!-- Left: Larger Horizontal Prize Showcase (50% width on wide screens) -->
+            <section class="lg:col-span-6 gala-panel rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
                 <div>
-                    <label class="block text-[11px] uppercase tracking-[0.16em] text-[#fef08a] font-bold mb-2 flex items-center gap-2">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><path d="M2 9h20"/><path d="M12 22L8 9l4-6 4 6-4 13z"/></svg>
+                    <label class="block text-[11px] sm:text-xs uppercase tracking-[0.16em] text-[#fef08a] font-bold mb-2 flex items-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><path d="M2 9h20"/><path d="M12 22L8 9l4-6 4 6-4 13z"/></svg>
                         Giải thưởng đang quay
                     </label>
-                    <select id="prizeSelect" onchange="app.selectPrize(this.value)" class="w-full bg-[#450a0a]/95 border border-[#facc15]/70 rounded-xl px-3.5 py-2.5 text-[#fffdf5] font-semibold text-xs sm:text-sm focus:outline-none focus:border-[#fef08a] transition cursor-pointer"></select>
+                    <select id="prizeSelect" onchange="app.selectPrize(this.value)" class="w-full bg-[#450a0a]/95 border border-[#facc15]/70 rounded-xl px-4 py-3 text-[#fffdf5] font-semibold text-xs sm:text-sm focus:outline-none focus:border-[#fef08a] transition cursor-pointer"></select>
                 </div>
 
                 <div class="my-4 flex-1 flex flex-col items-center justify-center text-center">
-                    <div class="relative w-full aspect-[4/3] max-h-60 rounded-2xl overflow-hidden bg-gradient-to-b from-[#b91c1c]/80 to-[#450a0a]/95 border-2 border-[#facc15]/60 flex items-center justify-center group shadow-xl">
-                        <img id="stagePrizeImage" src="https://placehold.co/600x450/b91c1c/fef08a?text=GIAI+THUONG" alt="Ảnh giải thưởng" class="w-full h-full object-contain p-2 transition duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/600x450/b91c1c/fef08a?text=GIAI+THUONG'">
-                        <span id="stagePrizeCategoryBadge" class="absolute top-2.5 left-2.5 bg-gradient-to-r from-[#fef08a] to-[#f59e0b] text-[#7f1d1d] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
+                    <div id="prizeImgWrap" class="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[44vh] rounded-2xl overflow-hidden bg-gradient-to-b from-[#b91c1c]/80 to-[#450a0a]/95 border-2 border-[#facc15]/70 flex items-center justify-center group shadow-2xl">
+                        <img id="stagePrizeImage" src="https://placehold.co/800x500/b91c1c/fef08a?text=GIAI+THUONG" alt="Ảnh giải thưởng" class="w-full h-full object-contain p-3 transition duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/800x500/b91c1c/fef08a?text=GIAI+THUONG'">
+                        <span id="stagePrizeCategoryBadge" class="absolute top-3 left-3 bg-gradient-to-r from-[#fef08a] to-[#f59e0b] text-[#7f1d1d] text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg">
                             Giải thưởng
                         </span>
                     </div>
-                    <h2 id="stagePrizeName" class="text-base sm:text-lg font-extrabold text-[#fef08a] mt-3.5 leading-snug">Đang tải...</h2>
-                    <p id="stagePrizeDetail" class="text-xs text-white/90 mt-1">—</p>
+                    <h2 id="stagePrizeName" class="text-xl sm:text-2xl xl:text-3xl font-extrabold text-[#fef08a] mt-4 leading-snug">Đang tải...</h2>
+                    <p id="stagePrizeDetail" class="text-xs sm:text-sm text-white/90 mt-1">—</p>
                 </div>
 
-                <div class="bg-[#450a0a]/80 rounded-2xl p-3 border border-[#facc15]/40">
-                    <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                <div class="bg-[#450a0a]/80 rounded-2xl p-3.5 border border-[#facc15]/40">
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-1.5">
                         <span class="text-white/90">Còn lại:</span>
-                        <span id="stagePrizeQty" class="tabular-nums text-[#fef08a] font-extrabold text-sm">0 / 0 phần</span>
+                        <span id="stagePrizeQty" class="tabular-nums text-[#fef08a] font-extrabold text-sm sm:text-base">0 / 0 phần</span>
                     </div>
-                    <div class="w-full h-2.5 bg-[#2a0404] rounded-full overflow-hidden border border-[#facc15]/35">
+                    <div class="w-full h-3 bg-[#2a0404] rounded-full overflow-hidden border border-[#facc15]/35">
                         <div id="stagePrizeProgress" class="h-full bg-gradient-to-r from-[#ef4444] via-[#f59e0b] to-[#fef08a] rounded-full transition-all duration-500" style="width: 100%"></div>
                     </div>
                 </div>
             </section>
 
-            <!-- Center: 3D LED Spinner with Double Metallic Gold Frame -->
-            <section class="lg:col-span-8 xl:col-span-6 gala-panel rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden">
-                <div class="flex flex-wrap items-center justify-center gap-2.5 mb-6">
-                    <span class="px-4 py-1.5 rounded-full bg-[#450a0a]/85 border border-[#facc15]/60 text-white text-xs font-semibold flex items-center gap-2">
-                        <svg class="w-3.5 h-3.5 text-[#facc15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+            <!-- Right: 3D LED Spinner with Double Metallic Gold Frame (50% width on wide screens) -->
+            <section class="lg:col-span-6 gala-panel rounded-3xl p-6 sm:p-9 flex flex-col items-center justify-center relative overflow-hidden">
+                <div class="flex flex-wrap items-center justify-center gap-3 mb-5 sm:mb-7">
+                    <span class="px-5 py-2 rounded-full bg-[#450a0a]/85 border border-[#facc15]/60 text-white text-xs sm:text-sm font-semibold flex items-center gap-2">
+                        <svg class="w-4 h-4 text-[#facc15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
                         Dải số: <strong id="stageRangeLabel" class="tabular-nums text-[#fef08a]">1 → 460</strong>
                     </span>
-                    <span id="stagePoolLabel" class="tabular-nums px-4 py-1.5 rounded-full bg-[#450a0a]/85 border border-[#facc15]/60 text-white text-xs font-semibold">
+                    <span id="stagePoolLabel" class="tabular-nums px-5 py-2 rounded-full bg-[#450a0a]/85 border border-[#facc15]/60 text-white text-xs sm:text-sm font-semibold">
                         Còn 460 số khả dụng
                     </span>
                 </div>
 
                 <!-- Opulent Double Metallic Gold Frame wrapping the LARGER 3-Digit LED Slot Reels (ZERO Blur) -->
-                <div class="roller-gold-frame w-full max-w-2xl rounded-[28px] sm:rounded-[34px] p-5 sm:p-7 mb-8">
+                <div class="roller-gold-frame w-full rounded-[30px] sm:rounded-[38px] p-5 sm:p-7 lg:p-8 mb-7 sm:mb-9">
                     <span class="roller-corner roller-corner-tl"></span>
                     <span class="roller-corner roller-corner-tr"></span>
                     <span class="roller-corner roller-corner-bl"></span>
                     <span class="roller-corner roller-corner-br"></span>
-                    <div class="w-full grid grid-cols-3 gap-3 sm:gap-5 relative z-10">
-                        <div id="reel0" class="slot-reel rounded-2xl sm:rounded-3xl aspect-[3/3.8] flex items-center justify-center">
-                            <span id="digit0" class="number-font text-7xl sm:text-9xl xl:text-[8.5rem] reel-digit-sharp select-none leading-none transition-transform duration-75">0</span>
+                    <div class="w-full grid grid-cols-3 gap-4 sm:gap-6 relative z-10">
+                        <div id="reel0" class="slot-reel rounded-2xl sm:rounded-3xl aspect-[3/3.4] flex items-center justify-center">
+                            <span id="digit0" class="number-font text-7xl sm:text-8xl xl:text-[9.5rem] reel-digit-sharp select-none leading-none transition-transform duration-75">0</span>
                         </div>
-                        <div id="reel1" class="slot-reel rounded-2xl sm:rounded-3xl aspect-[3/3.8] flex items-center justify-center">
-                            <span id="digit1" class="number-font text-7xl sm:text-9xl xl:text-[8.5rem] reel-digit-sharp select-none leading-none transition-transform duration-75">0</span>
+                        <div id="reel1" class="slot-reel rounded-2xl sm:rounded-3xl aspect-[3/3.4] flex items-center justify-center">
+                            <span id="digit1" class="number-font text-7xl sm:text-8xl xl:text-[9.5rem] reel-digit-sharp select-none leading-none transition-transform duration-75">0</span>
                         </div>
-                        <div id="reel2" class="slot-reel rounded-2xl sm:rounded-3xl aspect-[3/3.8] flex items-center justify-center">
-                            <span id="digit2" class="number-font text-7xl sm:text-9xl xl:text-[8.5rem] reel-digit-sharp select-none leading-none transition-transform duration-75">0</span>
+                        <div id="reel2" class="slot-reel rounded-2xl sm:rounded-3xl aspect-[3/3.4] flex items-center justify-center">
+                            <span id="digit2" class="number-font text-7xl sm:text-8xl xl:text-[9.5rem] reel-digit-sharp select-none leading-none transition-transform duration-75">0</span>
                         </div>
                     </div>
                 </div>
 
-                <button type="button" id="spinBtn" onclick="app.startSpin()" class="btn-champagne rounded-2xl px-10 sm:px-14 py-4 sm:py-5 text-lg sm:text-xl font-black uppercase tracking-[0.08em] flex items-center gap-3">
+                <button type="button" id="spinBtn" onclick="app.startSpin()" class="btn-champagne rounded-2xl px-12 sm:px-20 py-4 sm:py-5 text-lg sm:text-2xl font-black uppercase tracking-[0.08em] flex items-center gap-3">
                     <span id="spinBtnIcon" class="inline-flex items-center">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                     </span>
                     <span id="spinBtnText">QUAY SỐ MAY MẮN</span>
                 </button>
 
-                <p class="text-[#fffdf5]/80 text-xs mt-5 text-center">
+                <p class="text-[#fffdf5]/80 text-xs sm:text-sm mt-5 text-center">
                     Nhấn nút hoặc phím <kbd class="px-2 py-0.5 bg-[#140305]/85 border border-[#d4af37]/60 rounded text-[#fef08a] font-semibold text-[11px]">Space</kbd> để bắt đầu quay
                 </p>
             </section>
-
-            <!-- Right: Live Winners Board -->
-            <aside id="liveBoardPanel" class="hidden xl:flex xl:col-span-3 gala-panel rounded-3xl p-5 flex-col">
-                <div class="flex items-center justify-between border-b border-[#d4af37]/30 pb-3 mb-3">
-                    <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-[#f5d78e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-[#fef08a]">Bảng Vinh Danh</h3>
-                    </div>
-                    <button type="button" onclick="app.exportWinnersCsv()" class="text-[11px] font-semibold text-[#f5d78e] hover:text-white flex items-center gap-1 transition" title="Xuất CSV">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
-                        Xuất CSV
-                    </button>
-                </div>
-
-                <div id="liveWinnersList" class="flex-1 overflow-y-auto space-y-2.5 pr-1 max-h-[420px]"></div>
-            </aside>
         </div>
     </main>
 
@@ -1168,8 +1191,10 @@
                             </div>
                         </div>
                     `).join("");
-                document.getElementById("liveWinnersList").innerHTML = html;
-                document.getElementById("drawerWinnersList").innerHTML = html;
+                const liveListEl = document.getElementById("liveWinnersList");
+                if (liveListEl) liveListEl.innerHTML = html;
+                const drawerListEl = document.getElementById("drawerWinnersList");
+                if (drawerListEl) drawerListEl.innerHTML = html;
             }
 
             selectPrize(id) {
