@@ -352,6 +352,13 @@
             #stageEventSubtitle {
                 font-size: clamp(0.85rem, 1.8vh, 5rem) !important;
             }
+            header button, header span {
+                font-size: clamp(0.75rem, 1.5vh, 4rem) !important;
+            }
+            header img#headerLogoImg {
+                width: clamp(44px, 5.5vh, 180px) !important;
+                height: clamp(44px, 5.5vh, 180px) !important;
+            }
             main > .grid {
                 height: calc(100% - 13vh) !important;
                 min-height: 0 !important;
@@ -363,23 +370,33 @@
                 padding: 2vh 1.8vw !important;
                 overflow: hidden !important;
             }
+            section label[for="prizeSelect"],
+            main section label {
+                font-size: clamp(0.85rem, 1.8vh, 5rem) !important;
+                margin-bottom: 1vh !important;
+            }
+            #prizeSelect {
+                font-size: clamp(0.95rem, 2.2vh, 6rem) !important;
+                padding: 1.2vh 1.4vw !important;
+                border-radius: 1.4vh !important;
+            }
             .roller-gold-frame {
                 max-width: 100% !important;
                 padding: 2.2vh 2vw !important;
-                margin-bottom: 2.4vh !important;
+                margin-bottom: 2.2vh !important;
             }
             .slot-reel {
                 aspect-ratio: auto !important;
-                height: clamp(160px, 42vh, 1400px) !important;
+                height: clamp(160px, 40vh, 1400px) !important;
             }
             #digit0, #digit1, #digit2 {
-                font-size: clamp(5rem, 28vh, 62rem) !important;
+                font-size: clamp(5rem, 26vh, 60rem) !important;
                 line-height: 1 !important;
             }
             #prizeImgWrap {
                 aspect-ratio: auto !important;
-                height: clamp(220px, 56vh, 2000px) !important;
-                max-height: 58vh !important;
+                height: clamp(180px, 40vh, 1500px) !important;
+                max-height: 42vh !important;
                 width: 100% !important;
             }
             #stagePrizeImage {
@@ -389,16 +406,31 @@
                 object-fit: contain !important;
                 padding: 0.8vh !important;
             }
+            #stagePrizeCategoryBadge {
+                font-size: clamp(0.8rem, 1.8vh, 5rem) !important;
+                padding: 0.7vh 1.4vw !important;
+            }
             #stagePrizeName {
-                font-size: clamp(1.35rem, 3.6vh, 11rem) !important;
+                font-size: clamp(1.35rem, 3.4vh, 10rem) !important;
+                line-height: 1.25 !important;
                 margin-top: 1.2vh !important;
                 display: -webkit-box;
                 -webkit-line-clamp: 2;
                 -webkit-box-orient: vertical;
                 overflow: hidden;
             }
+            #stagePrizeDetail {
+                font-size: clamp(0.85rem, 1.8vh, 5rem) !important;
+                margin-top: 0.4vh !important;
+            }
+            #stagePrizeQty, #stageRangeLabel, #stagePoolLabel {
+                font-size: clamp(0.9rem, 2vh, 5.5rem) !important;
+            }
+            #stagePoolLabel, #stageRangeLabel {
+                padding: 0.7vh 1.4vw !important;
+            }
             #spinBtn {
-                padding: 1.8vh 4vw !important;
+                padding: 1.6vh 4vw !important;
                 font-size: clamp(1.1rem, 2.8vh, 8rem) !important;
             }
             #winnerModal > div {
