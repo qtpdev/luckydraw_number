@@ -1291,6 +1291,8 @@
                         background: "image_cac7d9.jpg",
                         bgOverlayOpacity: 60,
                         musicUrl: "https://www.youtube.com/watch?v=atq9S7pp1rQ&list=RDatq9S7pp1rQ&start_radio=1",
+                        musicData: "",
+                        musicName: "",
                         minNum: 1,
                         maxNum: 460
                     },
@@ -1319,9 +1321,18 @@
             ensureMusicPlaying() {
                 if (!this.sfx.enabled) return;
 
-                // Phát ngầm file MP3 nội bộ nếu đã tải lên (sạch 100%, không hiện video)
+                // Phát ngầm file MP3 nội bộ hoặc đã đồng bộ Cloud (sạch 100%, không hiện video)
                 const audioEl = document.getElementById("localAudioPlayer");
                 if (audioEl && audioEl.src) {
+                    audioEl.play().catch(() => {});
+                    this.musicStarted = true;
+                    return;
+                }
+
+                // Nếu có dữ liệu nhạc đã đồng bộ từ Cloud / localStorage nhưng chưa nạp vào thẻ audio
+                if (this.state.settings.musicData && audioEl) {
+                    audioEl.src = this.state.settings.musicData;
+                    audioEl.loop = true;
                     audioEl.play().catch(() => {});
                     this.musicStarted = true;
                     return;
@@ -1379,19 +1390,39 @@
                 if (!file) return;
                 const audioEl = document.getElementById("localAudioPlayer");
                 if (!audioEl) return;
+
+                // Ưu tiên phát ngay trên máy hiện tại bằng ObjectURL
                 if (this.localAudioObjectUrl) URL.revokeObjectURL(this.localAudioObjectUrl);
                 this.localAudioObjectUrl = URL.createObjectURL(file);
                 audioEl.src = this.localAudioObjectUrl;
                 audioEl.loop = true;
+
                 const statusEl = document.getElementById("cfgAudioStatus");
                 if (statusEl) {
                     statusEl.textContent = `Đã chọn file nhạc: ${file.name} (đang lặp lại liên tục)`;
                     statusEl.classList.remove("hidden");
                 }
+
+                // Đọc sang Base64 để tự động lưu & đồng bộ lên Firebase Cloud (cho file <= 700KB để không vượt giới hạn Firestore 1MB)
+                if (file.size <= 700 * 1024) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        this.state.settings.musicData = e.target.result;
+                        this.state.settings.musicName = file.name;
+                        this.pushToFirebase(true);
+                        this.showToast(`Đã lưu & đồng bộ nhạc nền "${file.name}" lên toàn bộ thiết bị!`, "success");
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    // File > 700KB vẫn phát bình thường trên máy hiện tại nhưng thông báo giới hạn Cloud
+                    this.state.settings.musicName = file.name;
+                    this.pushToFirebase(true);
+                    this.showToast(`Đang phát "${file.name}" trên máy này. Để đồng bộ Cloud mọi thiết bị, hãy chọn file MP3 nhỏ hơn 700KB.`, "warning");
+                }
+
                 this.sfx.enabled = true;
                 this.stopMusic();
                 this.ensureMusicPlaying();
-                this.showToast(`Đang phát nhạc nền: ${file.name}`, "success");
             }
 
             clearAudioFile() {
@@ -1405,11 +1436,14 @@
                     URL.revokeObjectURL(this.localAudioObjectUrl);
                     this.localAudioObjectUrl = null;
                 }
+                this.state.settings.musicData = "";
+                this.state.settings.musicName = "";
+                this.pushToFirebase(true);
                 const statusEl = document.getElementById("cfgAudioStatus");
                 if (statusEl) statusEl.classList.add("hidden");
                 this.musicStarted = false;
                 if (this.sfx.enabled) this.ensureMusicPlaying();
-                this.showToast("Đã gỡ file MP3, quay về chế độ YouTube.", "info");
+                this.showToast("Đã gỡ file MP3 trên toàn bộ thiết bị.", "info");
             }
 
             bindEvents() {
@@ -1499,11 +1533,13 @@
                             if (snap.exists()) {
                                 const d = snap.data();
                                 if (d && d.settings) {
+                                    const prevMusicData = this.state.settings.musicData;
                                     this.state.settings = d.settings;
                                     this.state.prizes = Array.isArray(d.prizes) && d.prizes.length ? d.prizes : this.state.prizes;
                                     this.state.winners = Array.isArray(d.winners) ? d.winners : [];
                                     if (d.selectedPrizeId) this.state.selectedPrizeId = d.selectedPrizeId;
                                     this.saveLocal();
+                                    this.syncAudioFromState(prevMusicData !== d.settings.musicData);
                                     this.renderStage();
                                 }
                             } else {
@@ -1514,6 +1550,33 @@
                     );
                 } catch (e) {
                     this.setFbStatus("error", "Lỗi ghi Firestore (đã lưu trên máy)");
+                }
+            }
+
+            syncAudioFromState(forceReload = false) {
+                const audioEl = document.getElementById("localAudioPlayer");
+                const statusEl = document.getElementById("cfgAudioStatus");
+                const musicData = this.state.settings.musicData || "";
+                const musicName = this.state.settings.musicName || "";
+
+                if (musicData && audioEl) {
+                    if (forceReload || audioEl.src !== musicData) {
+                        audioEl.src = musicData;
+                        audioEl.loop = true;
+                        if (this.sfx.enabled) {
+                            this.stopMusic();
+                            this.ensureMusicPlaying();
+                        }
+                    }
+                    if (statusEl) {
+                        statusEl.textContent = `Đã đồng bộ Cloud: ${musicName || "nhac_nen.mp3"} (đang lặp lại liên tục)`;
+                        statusEl.classList.remove("hidden");
+                    }
+                } else if (!musicData && !this.localAudioObjectUrl && audioEl && audioEl.src) {
+                    audioEl.pause();
+                    audioEl.removeAttribute("src");
+                    audioEl.load();
+                    if (statusEl) statusEl.classList.add("hidden");
                 }
             }
 
