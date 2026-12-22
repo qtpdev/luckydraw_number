@@ -651,8 +651,8 @@
                 bgOverlayOpacity: 26,
                 minNum: 1,
                 maxNum: 460,
-                musicUrl: "",
-                musicName: "nhacnen.m4a"
+                musicUrl: "https://drive.google.com/uc?export=download&id=1FJDc1zDxh5kBI0YAB4JYQe_GXm4YAqY2",
+                musicName: "nhacnen.m4a (Google Drive)"
             },
             prizes: [
                 {
@@ -784,8 +784,19 @@
                 this.applySettings();
                 this.renderAll();
                 this.initFirebase();
+                this.syncAudioFromState();
                 this.resizeCanvas();
                 this.animateConfetti();
+            }
+
+            normalizeAudioUrl(rawUrl) {
+                const url = (rawUrl || '').trim();
+                if (!url) return '';
+                const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+                if (driveMatch && driveMatch[1]) {
+                    return `https://drive.google.com/uc?export=download&id=${driveMatch[1]}`;
+                }
+                return url;
             }
 
             cacheElements() {
@@ -886,6 +897,13 @@
 
                 this.el.btnFullscreen.addEventListener('click', () => this.toggleFullscreen());
                 this.el.btnAudio.addEventListener('click', () => this.toggleAudio());
+                document.addEventListener('click', () => {
+                    if (!this.audioEnabled && this.el.audioPlayer.src) {
+                        this.audioEnabled = true;
+                        this.el.audioIcon.textContent = '🔊';
+                        this.el.audioPlayer.play().catch(() => {});
+                    }
+                }, { once: true });
                 this.el.btnHistory.addEventListener('click', () => this.openHistoryDrawer());
                 this.el.btnCloseHistory.addEventListener('click', () => this.closeHistoryDrawer());
                 this.el.historyDrawer.addEventListener('click', (e) => {
@@ -1016,8 +1034,10 @@
             }
 
             syncAudioFromState() {
-                const url = this.state.settings.musicUrl || '';
+                const rawUrl = this.state.settings.musicUrl || '';
+                const url = this.normalizeAudioUrl(rawUrl);
                 if (!url) return;
+                this.el.audioPlayer.loop = true;
                 if (this.el.audioPlayer.src !== url) {
                     this.el.audioPlayer.src = url;
                     this.el.audioPlayer.load();
@@ -1321,7 +1341,7 @@
                 s.maxNum = parseInt(this.el.inpMaxNum.value, 10) || 460;
                 s.logoUrl = this.el.inpLogoUrl.value.trim();
                 s.bgUrl = this.el.inpBgUrl.value.trim();
-                s.musicUrl = this.el.inpMusicUrl.value.trim();
+                s.musicUrl = this.normalizeAudioUrl(this.el.inpMusicUrl.value.trim());
                 s.bgOverlayOpacity = parseInt(this.el.inpOverlay.value, 10) || 0;
                 this.saveLocalState();
                 this.pushToFirebase();
