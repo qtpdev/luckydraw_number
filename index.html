@@ -557,6 +557,85 @@
                 border-radius: 1.6vh !important;
                 border-width: 2px !important;
             }
+            /* Scale Admin Modal (#adminModal) for ultra-wide 3x8m LED screens */
+            #adminModal > div {
+                width: 88vw !important;
+                max-width: 88vw !important;
+                height: 90vh !important;
+                max-height: 92vh !important;
+                border-radius: 2.4vh !important;
+                border-width: 2px !important;
+            }
+            #adminModal h2 {
+                font-size: clamp(1.2rem, 3.2vh, 8rem) !important;
+            }
+            #adminModal > div > div:first-child {
+                padding: 2vh 2.5vw !important;
+            }
+            #adminModal > div > div:first-child p {
+                font-size: clamp(0.8rem, 1.8vh, 4.5rem) !important;
+            }
+            #adminModal > div > div:first-child .w-9.h-9 {
+                width: clamp(36px, 5.2vh, 180px) !important;
+                height: clamp(36px, 5.2vh, 180px) !important;
+                border-radius: 1.2vh !important;
+            }
+            #adminModal .admin-tab {
+                font-size: clamp(0.9rem, 2.1vh, 5.5rem) !important;
+                padding: 1.4vh 2vw !important;
+                gap: 0.6vw !important;
+            }
+            #adminModal .admin-tab svg,
+            #adminModal button svg,
+            #adminModal label svg {
+                width: clamp(16px, 2.2vh, 72px) !important;
+                height: clamp(16px, 2.2vh, 72px) !important;
+            }
+            #adminModal > div > div:nth-child(3) {
+                padding: 2.4vh 2.8vw !important;
+                gap: 2.2vh !important;
+            }
+            #adminModal label {
+                font-size: clamp(0.85rem, 1.95vh, 5rem) !important;
+            }
+            #adminModal input[type="text"],
+            #adminModal input[type="number"],
+            #adminModal select {
+                font-size: clamp(0.9rem, 2.1vh, 5.5rem) !important;
+                padding: 1.3vh 1.4vw !important;
+                border-radius: 1.2vh !important;
+            }
+            #adminModal button,
+            #adminModal label.cursor-pointer {
+                font-size: clamp(0.85rem, 1.95vh, 5rem) !important;
+                padding: 1.2vh 1.8vw !important;
+                border-radius: 1.2vh !important;
+            }
+            #cfgLogoPreview {
+                width: clamp(80px, 12vh, 420px) !important;
+                height: clamp(80px, 12vh, 420px) !important;
+                border-radius: 1.6vh !important;
+            }
+            #cfgBgPreview {
+                width: clamp(140px, 22vh, 760px) !important;
+                height: clamp(80px, 12vh, 420px) !important;
+                border-radius: 1.4vh !important;
+            }
+            #adminPrizeList img {
+                width: clamp(64px, 10vh, 340px) !important;
+                height: clamp(64px, 10vh, 340px) !important;
+            }
+            #adminWinnersTableBody,
+            #adminModal table {
+                font-size: clamp(0.85rem, 1.9vh, 5rem) !important;
+            }
+            #adminModal table th,
+            #adminModal table td {
+                padding: 1.2vh 1.2vw !important;
+            }
+            #adminModal > div > div:last-child {
+                padding: 1.8vh 2.5vw !important;
+            }
         }
     </style>
 </head>
