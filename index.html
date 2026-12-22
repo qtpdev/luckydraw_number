@@ -344,16 +344,16 @@
                 margin-bottom: 1.4vh !important;
             }
             #stageEventTitle {
-                font-size: clamp(2.1rem, 3.1vw, 4.4rem) !important;
+                font-size: clamp(2.4rem, 5.8vh, 18rem) !important;
                 letter-spacing: 0.02em !important;
-                padding-top: 0.18em !important;
-                padding-bottom: 0.08em !important;
+                padding-top: 0.14em !important;
+                padding-bottom: 0.06em !important;
             }
             #stageEventSubtitle {
-                font-size: clamp(0.75rem, 0.95vw, 1.25rem) !important;
+                font-size: clamp(0.85rem, 1.8vh, 5rem) !important;
             }
             main > .grid {
-                height: calc(100% - 11vh) !important;
+                height: calc(100% - 13vh) !important;
                 min-height: 0 !important;
                 gap: 1.5vw !important;
             }
@@ -370,22 +370,27 @@
             }
             .slot-reel {
                 aspect-ratio: auto !important;
-                height: clamp(140px, 34vh, 380px) !important;
+                height: clamp(160px, 42vh, 1400px) !important;
             }
             #digit0, #digit1, #digit2 {
-                font-size: clamp(5rem, 9.5vw, 12.5rem) !important;
+                font-size: clamp(5rem, 28vh, 62rem) !important;
+                line-height: 1 !important;
             }
             #prizeImgWrap {
                 aspect-ratio: auto !important;
-                height: clamp(140px, 38vh, 420px) !important;
-                max-height: 40vh !important;
+                height: clamp(220px, 56vh, 2000px) !important;
+                max-height: 58vh !important;
+                width: 100% !important;
             }
             #stagePrizeImage {
+                width: 100% !important;
+                height: 100% !important;
                 max-height: 100% !important;
                 object-fit: contain !important;
+                padding: 0.8vh !important;
             }
             #stagePrizeName {
-                font-size: clamp(1.15rem, 1.55vw, 2.2rem) !important;
+                font-size: clamp(1.35rem, 3.6vh, 11rem) !important;
                 margin-top: 1.2vh !important;
                 display: -webkit-box;
                 -webkit-line-clamp: 2;
@@ -393,16 +398,43 @@
                 overflow: hidden;
             }
             #spinBtn {
-                padding: 1.6vh 3.5vw !important;
-                font-size: clamp(1rem, 1.35vw, 1.75rem) !important;
+                padding: 1.8vh 4vw !important;
+                font-size: clamp(1.1rem, 2.8vh, 8rem) !important;
             }
             #winnerModal > div {
-                max-height: 92vh !important;
-                padding: 3vh 3vw !important;
+                width: 94vw !important;
+                max-width: 94vw !important;
+                height: 86vh !important;
+                max-height: 90vh !important;
+                padding: 3.5vh 3.5vw !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
                 overflow: hidden !important;
             }
+            #winnerModal .grid {
+                flex: 1 !important;
+                min-height: 0 !important;
+                gap: 2.5vw !important;
+                align-items: stretch !important;
+                margin-bottom: 2.5vh !important;
+            }
             #winNumber {
-                font-size: clamp(6rem, 13vw, 15rem) !important;
+                font-size: clamp(6rem, 30vh, 72rem) !important;
+                line-height: 1 !important;
+            }
+            #winPrizeImg {
+                width: 100% !important;
+                height: 100% !important;
+                max-height: 52vh !important;
+                object-fit: contain !important;
+            }
+            #winPrizeName {
+                font-size: clamp(1.5rem, 4.8vh, 16rem) !important;
+                line-height: 1.2 !important;
+            }
+            #winPrizeCategory {
+                font-size: clamp(0.9rem, 2.2vh, 6rem) !important;
             }
         }
     </style>
@@ -564,7 +596,7 @@
 
     <!-- Winner Celebration Popup Modal (Horizontal Ultra-Wide Layout for 3x8m LED) -->
     <div id="winnerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
-        <div class="animate-pop relative w-full max-w-[94vw] 2xl:max-w-[1680px] bg-gradient-to-br from-[#dc2626] via-[#991b1b] to-[#450a0a] border-[3px] border-[#facc15] rounded-[32px] p-6 sm:p-8 lg:p-10 text-center shadow-[0_0_110px_rgba(250,204,21,0.5)] max-h-[94vh] overflow-y-auto">
+        <div class="animate-pop relative w-full max-w-[94vw] bg-gradient-to-br from-[#dc2626] via-[#991b1b] to-[#450a0a] border-[3px] border-[#facc15] rounded-[32px] p-6 sm:p-8 lg:p-10 text-center shadow-[0_0_110px_rgba(250,204,21,0.5)] max-h-[94vh] overflow-y-auto">
             <div class="inline-flex items-center gap-2.5 bg-gradient-to-r from-[#fef08a] via-[#facc15] to-[#f59e0b] text-[#7f1d1d] font-extrabold text-xs sm:text-sm lg:text-base uppercase tracking-[0.2em] px-6 py-2 rounded-full shadow-lg mb-5">
                 <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
                 Chúc Mừng Trúng Thưởng
