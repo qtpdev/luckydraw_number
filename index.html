@@ -130,127 +130,164 @@
                 padding: 1.4vh 2vw !important;
             }
             #headerLogoWrap {
-                width: 7.2vh !important;
-                height: 7.2vh !important;
-                min-width: 7.2vh !important;
-                min-height: 7.2vh !important;
+                width: 7.6vh !important;
+                height: 7.6vh !important;
+                min-width: 7.6vh !important;
+                min-height: 7.6vh !important;
                 aspect-ratio: 1 / 1 !important;
             }
             #headerLogoWrap + div {
                 overflow: visible !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0.4vh !important;
             }
-            #brandSubtitle, #fbBadgeText {
-                font-size: clamp(0.85rem, 1.55vh, 3.8rem) !important;
-                line-height: 1.3 !important;
+            #brandSubtitle {
+                font-size: clamp(1rem, 2.2vh, 8rem) !important;
+                line-height: 1.25 !important;
+                white-space: nowrap !important;
+            }
+            #fbBadgeDot {
+                width: 1.2vh !important;
+                height: 1.2vh !important;
+            }
+            #fbBadgeText {
+                font-size: clamp(0.9rem, 1.8vh, 6rem) !important;
+                line-height: 1.25 !important;
                 white-space: nowrap !important;
             }
             header button {
-                font-size: clamp(0.85rem, 1.65vh, 3.8rem) !important;
-                padding: 1vh 1.4vw !important;
+                font-size: clamp(0.95rem, 2vh, 7rem) !important;
+                padding: 1.1vh 1.5vw !important;
                 border-radius: 1.2vh !important;
             }
+            #historyCountBadge {
+                font-size: clamp(0.85rem, 1.7vh, 5.5rem) !important;
+                padding: 0.25vh 0.65vw !important;
+            }
             #mainSubtitle {
-                font-size: clamp(0.9rem, 2vh, 5rem) !important;
-                line-height: 1.35 !important;
-                margin-bottom: 0.6vh !important;
+                font-size: clamp(1rem, 2.2vh, 8rem) !important;
+                line-height: 1.3 !important;
+                margin-bottom: 0.5vh !important;
             }
             #mainTitle {
-                font-size: clamp(1.8rem, 4.4vh, 11rem) !important;
-                line-height: 1.28 !important;
-                padding-top: 0.15em !important;
-                padding-bottom: 0.15em !important;
+                font-size: clamp(2rem, 4.8vh, 14rem) !important;
+                line-height: 1.2 !important;
+                padding-top: 0.12em !important;
+                padding-bottom: 0.12em !important;
                 overflow: visible !important;
-            }
-            #mainTitle {
-                font-size: clamp(1.8rem, 4.6vh, 12rem) !important;
-                line-height: 1.12 !important;
             }
             #stageWrap {
                 gap: 2vw !important;
                 padding: 1.6vh 2vw 2.4vh !important;
             }
+            label[for="prizeSelect"] {
+                font-size: clamp(0.95rem, 2vh, 7rem) !important;
+                margin-bottom: 0.8vh !important;
+            }
             #prizeSelect {
-                font-size: clamp(0.9rem, 1.65vh, 3.2rem) !important;
-                padding: 1vh 1.2vw !important;
+                font-size: clamp(1rem, 2.2vh, 7.5rem) !important;
+                padding: 1.1vh 1.2vw !important;
+                border-radius: 1.2vh !important;
             }
             #stagePrizeTier {
-                font-size: clamp(0.8rem, 1.7vh, 4rem) !important;
-                padding: 0.6vh 1.4vw !important;
+                font-size: clamp(0.9rem, 2vh, 7rem) !important;
+                padding: 0.6vh 1.5vw !important;
             }
             #stagePrizeImgWrap {
                 height: 36vh !important;
                 padding: 1.2vh !important;
             }
             #stagePrizeName {
-                font-size: clamp(1.3rem, 3.2vh, 9rem) !important;
-                line-height: 1.2 !important;
+                font-size: clamp(1.4rem, 3.4vh, 11rem) !important;
+                line-height: 1.22 !important;
                 margin-top: 1.2vh !important;
             }
             #stagePrizeStatus {
-                font-size: clamp(0.85rem, 1.7vh, 4rem) !important;
+                font-size: clamp(0.95rem, 2vh, 7rem) !important;
                 margin-top: 0.8vh !important;
             }
             #progressLabel, #progressCount {
-                font-size: clamp(0.85rem, 1.65vh, 4rem) !important;
+                font-size: clamp(0.95rem, 2vh, 7rem) !important;
+            }
+            #progressBar {
+                height: 100% !important;
+            }
+            #progressBar:parent,
+            .w-full.h-2\.5.rounded-full {
+                height: 1.4vh !important;
             }
             .reel-box {
                 height: 38vh !important;
                 border-radius: 2vh !important;
             }
             .reel-digit {
-                font-size: clamp(4rem, 21vh, 52rem) !important;
+                font-size: clamp(4.5rem, 22vh, 56rem) !important;
             }
             #btnSpin {
-                font-size: clamp(1.2rem, 3.2vh, 8rem) !important;
-                padding: 1.8vh 4vw !important;
+                font-size: clamp(1.3rem, 3.3vh, 10rem) !important;
+                padding: 1.8vh 4.2vw !important;
                 border-radius: 1.8vh !important;
             }
             #spinHint, #rangeBadge, #availBadge {
-                font-size: clamp(0.85rem, 1.7vh, 4rem) !important;
+                font-size: clamp(0.95rem, 2vh, 7rem) !important;
+            }
+            #rangeBadge, #availBadge {
+                padding: 0.6vh 1.4vw !important;
             }
 
             /* Winner Modal Ultra-wide */
             #winnerModalCard {
                 width: 92vw !important;
                 max-width: 92vw !important;
-                padding: 3vh 3vw !important;
+                padding: 3.5vh 3vw 3vh !important;
                 border-radius: 2.4vh !important;
+                gap: 2.5vh !important;
             }
             #winnerRibbon {
-                font-size: clamp(1rem, 2.4vh, 6rem) !important;
-                padding: 1vh 3vw !important;
+                font-size: clamp(1.1rem, 2.6vh, 9rem) !important;
+                padding: 1.1vh 3vw !important;
             }
             #winNumberLabel {
-                font-size: clamp(0.95rem, 2.2vh, 5rem) !important;
+                font-size: clamp(1rem, 2.3vh, 8rem) !important;
             }
             #winNumber {
-                font-size: clamp(5rem, 25vh, 64rem) !important;
+                font-size: clamp(5.5rem, 25vh, 66rem) !important;
             }
             #winTime {
-                font-size: clamp(0.85rem, 1.8vh, 4.5rem) !important;
+                font-size: clamp(0.95rem, 2vh, 7rem) !important;
             }
             #winPrizeTier {
-                font-size: clamp(0.9rem, 2.1vh, 5rem) !important;
-                padding: 0.7vh 1.6vw !important;
+                font-size: clamp(0.95rem, 2.2vh, 7.5rem) !important;
+                padding: 0.7vh 1.8vw !important;
+                margin-bottom: 1.4vh !important;
             }
             #winPrizeName {
-                font-size: clamp(1.5rem, 3.8vh, 10rem) !important;
-                line-height: 1.2 !important;
+                font-size: clamp(1.6rem, 4vh, 12rem) !important;
+                line-height: 1.22 !important;
             }
             #winPrizeImgWrap {
-                width: 24vw !important;
-                min-width: 24vw !important;
-                height: 48vh !important;
-                max-height: 50vh !important;
-                padding: 1.4vh !important;
+                width: 22vw !important;
+                min-width: 22vw !important;
+                height: 44vh !important;
+                max-height: 46vh !important;
+                padding: 1.6vh !important;
+                margin-left: 1vw !important;
+                flex-shrink: 0 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
             }
             #winPrizeImg {
                 width: 100% !important;
                 height: 100% !important;
+                max-width: 100% !important;
+                max-height: 100% !important;
                 object-fit: contain !important;
+                display: block !important;
             }
             #btnCancelWin, #btnConfirmWin {
-                font-size: clamp(1.05rem, 2.3vh, 5.5rem) !important;
+                font-size: clamp(1.1rem, 2.4vh, 8rem) !important;
                 padding: 1.4vh 3vw !important;
                 border-radius: 1.4vh !important;
             }
