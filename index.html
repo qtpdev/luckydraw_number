@@ -217,12 +217,18 @@
             .w-full.h-2\.5.rounded-full {
                 height: 1.4vh !important;
             }
+            .grid.grid-cols-3.max-w-3xl {
+                max-width: 94% !important;
+                width: 94% !important;
+                gap: 1.8vw !important;
+            }
             .reel-box {
                 height: 38vh !important;
                 border-radius: 2vh !important;
+                overflow: hidden !important;
             }
             .reel-digit {
-                font-size: clamp(4.5rem, 22vh, 56rem) !important;
+                font-size: clamp(4.5rem, 21vh, 14vw) !important;
             }
             #btnSpin {
                 font-size: clamp(1.3rem, 3.3vh, 10rem) !important;
@@ -897,13 +903,6 @@
 
                 this.el.btnFullscreen.addEventListener('click', () => this.toggleFullscreen());
                 this.el.btnAudio.addEventListener('click', () => this.toggleAudio());
-                document.addEventListener('click', () => {
-                    if (!this.audioEnabled && this.el.audioPlayer.src) {
-                        this.audioEnabled = true;
-                        this.el.audioIcon.textContent = '🔊';
-                        this.el.audioPlayer.play().catch(() => {});
-                    }
-                }, { once: true });
                 this.el.btnHistory.addEventListener('click', () => this.openHistoryDrawer());
                 this.el.btnCloseHistory.addEventListener('click', () => this.closeHistoryDrawer());
                 this.el.historyDrawer.addEventListener('click', (e) => {
