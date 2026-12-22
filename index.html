@@ -579,6 +579,28 @@
                 width: clamp(36px, 5.2vh, 180px) !important;
                 height: clamp(36px, 5.2vh, 180px) !important;
                 border-radius: 1.2vh !important;
+                padding: 0 !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                flex-shrink: 0 !important;
+            }
+            #adminModal > div > div:first-child .w-9.h-9 svg {
+                width: clamp(18px, 2.8vh, 96px) !important;
+                height: clamp(18px, 2.8vh, 96px) !important;
+            }
+            #adminModal h3 {
+                font-size: clamp(1.05rem, 2.5vh, 6.5rem) !important;
+                line-height: 1.3 !important;
+            }
+            #adminModal p,
+            #adminModal span:not(.admin-tab span) {
+                font-size: clamp(0.85rem, 1.9vh, 4.8rem) !important;
+                line-height: 1.35 !important;
+            }
+            #adminModal #tab-winners > div:last-child {
+                max-height: 52vh !important;
+                height: 52vh !important;
             }
             #adminModal .admin-tab {
                 font-size: clamp(0.9rem, 2.1vh, 5.5rem) !important;
@@ -813,11 +835,11 @@
                 </div>
 
                 <!-- Right: Winning Prize Showcase -->
-                <div class="lg:col-span-7 flex flex-col sm:flex-row lg:flex-row items-center gap-6 bg-[#450a0a]/80 border-2 border-[#facc15]/60 rounded-3xl p-5 sm:p-7 shadow-inner text-center sm:text-left">
-                    <div class="w-full sm:w-1/2 lg:w-[55%] aspect-[16/10] sm:aspect-[4/3] max-h-[48vh] bg-[#2a0404]/85 rounded-2xl border-2 border-[#facc15]/55 flex items-center justify-center overflow-hidden p-3 shadow-2xl shrink-0">
+                <div class="lg:col-span-7 flex flex-col sm:flex-row lg:flex-row items-center justify-center gap-6 sm:gap-8 lg:gap-10 bg-[#450a0a]/80 border-2 border-[#facc15]/60 rounded-3xl p-6 sm:p-8 lg:px-12 lg:py-10 shadow-inner text-center sm:text-left">
+                    <div class="w-full sm:w-1/2 lg:w-[50%] aspect-[16/10] sm:aspect-[4/3] max-h-[48vh] bg-[#2a0404]/85 rounded-2xl border-2 border-[#facc15]/55 flex items-center justify-center overflow-hidden p-3 shadow-2xl shrink-0">
                         <img id="winPrizeImg" src="https://placehold.co/600x450/b91c1c/fef08a?text=GIAI+THUONG" alt="Ảnh giải thưởng" class="w-full h-full object-contain rounded-xl" onerror="this.src='https://placehold.co/600x450/b91c1c/fef08a?text=GIAI+THUONG'">
                     </div>
-                    <div class="flex-1 min-w-0 flex flex-col items-center sm:items-start justify-center">
+                    <div class="flex-1 min-w-0 flex flex-col items-center sm:items-start justify-center pl-0 sm:pl-2">
                         <div id="winPrizeCategory" class="inline-block px-4 py-1.5 rounded-full bg-[#facc15]/20 border border-[#facc15]/60 text-xs sm:text-sm uppercase font-extrabold text-[#fef08a] tracking-widest mb-3">Giải thưởng</div>
                         <div id="winPrizeName" class="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight break-words">—</div>
                     </div>
