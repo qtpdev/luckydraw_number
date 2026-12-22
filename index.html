@@ -659,6 +659,51 @@
             #adminModal > div > div:last-child {
                 padding: 1.8vh 2.5vw !important;
             }
+            /* Scale Confirm Modal (#confirmModal) for ultra-wide 3x8m LED screens */
+            #confirmModal > div {
+                width: clamp(360px, 38vw, 3200px) !important;
+                max-width: 90vw !important;
+                padding: 4vh 3vw !important;
+                border-radius: 2.4vh !important;
+                border-width: 2px !important;
+            }
+            #confirmModal > div > div:first-child {
+                width: clamp(48px, 7.5vh, 260px) !important;
+                height: clamp(48px, 7.5vh, 260px) !important;
+                margin-bottom: 2vh !important;
+            }
+            #confirmModal > div > div:first-child svg {
+                width: clamp(24px, 4vh, 140px) !important;
+                height: clamp(24px, 4vh, 140px) !important;
+            }
+            #confirmTitle {
+                font-size: clamp(1.2rem, 3.2vh, 8rem) !important;
+                margin-bottom: 1.4vh !important;
+            }
+            #confirmDesc {
+                font-size: clamp(0.95rem, 2.2vh, 5.5rem) !important;
+                margin-bottom: 3vh !important;
+                line-height: 1.4 !important;
+            }
+            #confirmModal button {
+                font-size: clamp(0.95rem, 2.2vh, 5.5rem) !important;
+                padding: 1.4vh 3vw !important;
+                border-radius: 1.4vh !important;
+            }
+            /* Scale Toast (#toast) for ultra-wide screens */
+            #toast {
+                font-size: clamp(0.9rem, 2.1vh, 5rem) !important;
+                padding: 1.6vh 2.2vw !important;
+                border-radius: 1.6vh !important;
+                border-width: 2px !important;
+                gap: 0.8vw !important;
+                bottom: 3vh !important;
+                right: 2.5vw !important;
+            }
+            #toast svg {
+                width: clamp(18px, 2.5vh, 80px) !important;
+                height: clamp(18px, 2.5vh, 80px) !important;
+            }
         }
     </style>
 </head>
