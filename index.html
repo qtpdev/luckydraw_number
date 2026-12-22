@@ -508,39 +508,44 @@
                 </button>
             </div>
             <div id="drawerWinnersList" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
-            <button type="button" onclick="app.exportWinnersCsv()" class="btn-champagne w-full py-3 rounded-xl font-extrabold text-sm mt-4 flex items-center justify-center gap-2">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
-                Xuất danh sách Excel / CSV
-            </button>
         </div>
     </div>
 
-    <!-- Winner Celebration Popup Modal (Number + Product Focus) -->
-    <div id="winnerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-        <div class="animate-pop relative w-full max-w-2xl bg-gradient-to-b from-[#dc2626] via-[#991b1b] to-[#450a0a] border-2 border-[#facc15] rounded-3xl p-6 sm:p-8 text-center shadow-[0_0_95px_rgba(250,204,21,0.45)] max-h-[92vh] overflow-y-auto">
-            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-[#fef08a] via-[#facc15] to-[#f59e0b] text-[#7f1d1d] font-extrabold text-[11px] sm:text-xs uppercase tracking-[0.18em] px-5 py-1.5 rounded-full shadow-lg mb-3">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+    <!-- Winner Celebration Popup Modal (Horizontal Ultra-Wide Layout for 3x8m LED) -->
+    <div id="winnerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
+        <div class="animate-pop relative w-full max-w-[94vw] 2xl:max-w-[1680px] bg-gradient-to-br from-[#dc2626] via-[#991b1b] to-[#450a0a] border-[3px] border-[#facc15] rounded-[32px] p-6 sm:p-8 lg:p-10 text-center shadow-[0_0_110px_rgba(250,204,21,0.5)] max-h-[94vh] overflow-y-auto">
+            <div class="inline-flex items-center gap-2.5 bg-gradient-to-r from-[#fef08a] via-[#facc15] to-[#f59e0b] text-[#7f1d1d] font-extrabold text-xs sm:text-sm lg:text-base uppercase tracking-[0.2em] px-6 py-2 rounded-full shadow-lg mb-5">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
                 Chúc Mừng Trúng Thưởng
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
             </div>
 
-            <div class="text-[#fef08a] text-xs uppercase tracking-[0.24em] font-bold mt-1">Số thứ tự trúng thưởng</div>
-            <div id="winNumber" class="number-font text-8xl sm:text-[9.5rem] gold-text winner-glow leading-none my-3">001</div>
+            <!-- Horizontal Split Grid: Left Huge Number | Right Huge Prize Image & Name -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center mb-6">
+                <!-- Left: Winning Number -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center bg-[#3b0707]/80 border-2 border-[#facc15]/70 rounded-3xl p-6 sm:p-8 lg:py-12 shadow-inner">
+                    <div class="text-[#fef08a] text-xs sm:text-sm lg:text-base uppercase tracking-[0.24em] font-bold mb-2">Số thứ tự trúng thưởng</div>
+                    <div id="winNumber" class="number-font text-8xl sm:text-[10rem] lg:text-[11.5rem] xl:text-[13.5rem] gold-text winner-glow leading-none my-1">001</div>
+                    <div id="winTimeLabel" class="tabular-nums text-xs sm:text-sm text-[#fef08a]/85 mt-3 font-medium">—</div>
+                </div>
 
-            <div class="flex flex-col items-center justify-center gap-4 bg-[#450a0a]/75 border-2 border-[#facc15]/60 rounded-2xl p-5 mb-6 shadow-inner">
-                <img id="winPrizeImg" src="https://placehold.co/400x300/b91c1c/fef08a?text=GIAI+THUONG" alt="Ảnh giải thưởng" class="w-56 h-44 sm:w-72 sm:h-52 object-contain rounded-xl bg-[#2a0404]/70 p-2 border border-[#facc15]/50 shrink-0 shadow-lg" onerror="this.src='https://placehold.co/400x300/b91c1c/fef08a?text=GIAI+THUONG'">
-                <div class="text-center">
-                    <div id="winPrizeCategory" class="inline-block px-3.5 py-1 rounded-full bg-[#facc15]/20 border border-[#facc15]/50 text-xs uppercase font-extrabold text-[#fef08a] tracking-widest mb-1.5">Giải thưởng</div>
-                    <div id="winPrizeName" class="text-xl sm:text-2xl font-black text-white leading-snug">—</div>
-                    <div id="winTimeLabel" class="tabular-nums text-xs text-[#fef08a]/80 mt-1.5 font-medium">—</div>
+                <!-- Right: Winning Prize Showcase -->
+                <div class="lg:col-span-7 flex flex-col sm:flex-row lg:flex-row items-center gap-6 bg-[#450a0a]/80 border-2 border-[#facc15]/60 rounded-3xl p-5 sm:p-7 shadow-inner text-center sm:text-left">
+                    <div class="w-full sm:w-1/2 lg:w-[55%] aspect-[16/10] sm:aspect-[4/3] max-h-[48vh] bg-[#2a0404]/85 rounded-2xl border-2 border-[#facc15]/55 flex items-center justify-center overflow-hidden p-3 shadow-2xl shrink-0">
+                        <img id="winPrizeImg" src="https://placehold.co/600x450/b91c1c/fef08a?text=GIAI+THUONG" alt="Ảnh giải thưởng" class="w-full h-full object-contain rounded-xl" onerror="this.src='https://placehold.co/600x450/b91c1c/fef08a?text=GIAI+THUONG'">
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col items-center sm:items-start justify-center">
+                        <div id="winPrizeCategory" class="inline-block px-4 py-1.5 rounded-full bg-[#facc15]/20 border border-[#facc15]/60 text-xs sm:text-sm uppercase font-extrabold text-[#fef08a] tracking-widest mb-3">Giải thưởng</div>
+                        <div id="winPrizeName" class="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight break-words">—</div>
+                    </div>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <button type="button" onclick="app.voidCurrentWinner()" class="px-5 py-2.5 rounded-xl bg-black/40 hover:bg-red-900/70 border border-white/20 text-white/90 text-sm font-semibold transition">
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button type="button" onclick="app.voidCurrentWinner()" class="px-6 py-3 rounded-xl bg-black/45 hover:bg-red-900/75 border border-white/25 text-white/90 text-sm sm:text-base font-semibold transition">
                     Hủy &amp; quay lại
                 </button>
-                <button type="button" onclick="app.closeWinnerModal()" class="btn-champagne px-8 py-2.5 rounded-xl text-sm font-extrabold">
+                <button type="button" onclick="app.closeWinnerModal()" class="btn-champagne px-10 py-3 rounded-xl text-sm sm:text-base font-extrabold">
                     Xác nhận &amp; tiếp tục
                 </button>
             </div>
