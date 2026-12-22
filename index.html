@@ -60,47 +60,108 @@
 
         .number-font {
             font-family: 'Be Vietnam Pro', sans-serif !important;
+    <title>WELDEX VINA • HAPPY NEW YEAR 2027 - Lucky Draw</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro (400 -> 900) cho tiếng Việt mượt mà, đồng bộ 100% -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --gold-100: #fef08a;
+            --gold-300: #facc15;
+            --gold-400: #f59e0b;
+            --gold-500: #d97706;
+            --crimson-500: #dc2626;
+            --crimson-800: #991b1b;
+            --navy-glass: rgba(15, 23, 42, 0.68);
+        }
+
+        * {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #0f172a;
+            background-image:
+                linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, rgba(127, 29, 29, 0.65) 55%, rgba(15, 23, 42, 0.80) 100%),
+                url('image_cac7d9.jpg');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Bokeh Gold Particles Canvas */
+        #goldCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .font-gala {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+            font-weight: 900;
+            letter-spacing: -0.015em;
+            line-height: 1.2;
+        }
+
+        .number-font {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
             font-weight: 900;
             font-variant-numeric: tabular-nums;
             font-feature-settings: "tnum" 1;
         }
 
         .gold-text {
-            background: linear-gradient(180deg, #fffbe6 0%, #f3d27a 42%, #c9971f 78%, #8f6510 100%);
+            background: linear-gradient(180deg, #ffffff 0%, #fef08a 28%, #facc15 62%, #f59e0b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 20px rgba(212, 175, 55, 0.25));
+            filter: drop-shadow(0 4px 18px rgba(250, 204, 21, 0.35));
         }
 
-        /* Luxury Glassmorphism Panel */
+        /* Deep Navy Glassmorphism Panel with Gold/Red Glowing Border */
         .gala-panel {
-            background: linear-gradient(145deg, rgba(22, 20, 26, 0.78) 0%, rgba(10, 10, 13, 0.82) 100%);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: var(--navy-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(250, 204, 21, 0.45);
             box-shadow:
-                0 20px 60px rgba(0, 0, 0, 0.75),
-                inset 0 1px 0 rgba(255, 245, 200, 0.22),
-                inset 0 0 30px rgba(212, 175, 55, 0.04);
+                0 20px 60px rgba(0, 0, 0, 0.6),
+                0 0 25px rgba(220, 38, 38, 0.18),
+                inset 0 1px 0 rgba(254, 240, 138, 0.25);
         }
 
         /* 3D LED Slot Reel Box */
         .slot-reel {
             position: relative;
-            background: linear-gradient(180deg, #050507 0%, #1a150b 48%, #241c0d 52%, #050507 100%);
-            border: 1.5px solid rgba(243, 210, 122, 0.65);
+            background: linear-gradient(180deg, #0f172a 0%, #7f1d1d 48%, #991b1b 52%, #0f172a 100%);
+            border: 2px solid rgba(250, 204, 21, 0.85);
             box-shadow:
-                0 18px 45px rgba(0, 0, 0, 0.9),
-                inset 0 22px 26px rgba(0, 0, 0, 0.95),
-                inset 0 -22px 26px rgba(0, 0, 0, 0.95),
-                0 0 25px rgba(212, 175, 55, 0.14);
+                0 18px 45px rgba(0, 0, 0, 0.75),
+                inset 0 20px 26px rgba(15, 23, 42, 0.9),
+                inset 0 -20px 26px rgba(15, 23, 42, 0.9),
+                0 0 28px rgba(220, 38, 38, 0.35);
             overflow: hidden;
         }
         .slot-reel::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 18%, transparent 82%, rgba(255,255,255,0.05) 100%);
+            background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 18%, transparent 82%, rgba(255,255,255,0.06) 100%);
             pointer-events: none;
         }
         .slot-reel::after {
@@ -110,16 +171,16 @@
             right: 0;
             top: 50%;
             height: 1px;
-            background: rgba(212, 175, 55, 0.18);
+            background: rgba(254, 240, 138, 0.25);
             pointer-events: none;
         }
 
         .slot-burst {
             box-shadow:
-                0 0 45px rgba(243, 210, 122, 0.6),
-                0 0 90px rgba(212, 175, 55, 0.35),
-                inset 0 0 30px rgba(243, 210, 122, 0.35) !important;
-            border-color: #fff3b0 !important;
+                0 0 50px rgba(250, 204, 21, 0.75),
+                0 0 95px rgba(220, 38, 38, 0.65),
+                inset 0 0 32px rgba(254, 240, 138, 0.45) !important;
+            border-color: #fef08a !important;
             transition: all 0.35s ease;
         }
 
@@ -129,18 +190,22 @@
             opacity: 0.92;
         }
 
-        /* Champagne Gold CTA Button */
+        /* Vibrant Gold/Crimson CTA Button */
         .btn-champagne {
-            background: linear-gradient(180deg, #fff2b2 0%, #e5be53 45%, #b58319 100%);
-            color: #141005;
+            background: linear-gradient(180deg, #fef08a 0%, #facc15 48%, #f59e0b 100%);
+            color: #450a0a;
             box-shadow:
-                0 10px 30px rgba(212, 175, 55, 0.38),
-                inset 0 1px 1px rgba(255, 255, 255, 0.85);
+                0 10px 30px rgba(220, 38, 38, 0.45),
+                0 0 20px rgba(250, 204, 21, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.9);
             transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .btn-champagne:hover:not(:disabled) {
             transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.58), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 15px 40px rgba(220, 38, 38, 0.65),
+                0 0 28px rgba(254, 240, 138, 0.65),
+                inset 0 1px 2px rgba(255, 255, 255, 1);
         }
         .btn-champagne:active:not(:disabled) {
             transform: translateY(1px) scale(0.98);
@@ -148,25 +213,25 @@
         .btn-champagne:disabled {
             opacity: 0.45;
             cursor: not-allowed;
-            filter: grayscale(0.5);
+            filter: grayscale(0.4);
         }
 
         .btn-gala-outline {
-            background: rgba(20, 18, 22, 0.7);
-            border: 1px solid rgba(212, 175, 55, 0.38);
-            color: #f3e5bd;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            color: #fef08a;
             transition: all 0.2s ease;
         }
         .btn-gala-outline:hover {
-            background: rgba(212, 175, 55, 0.14);
-            border-color: rgba(243, 210, 122, 0.78);
-            color: #fffbe6;
+            background: rgba(220, 38, 38, 0.32);
+            border-color: #fef08a;
+            color: #ffffff;
         }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: rgba(12, 12, 15, 0.8); }
-        ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 99px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(243, 210, 122, 0.8); }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.85); }
+        ::-webkit-scrollbar-thumb { background: rgba(250, 204, 21, 0.45); border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(254, 240, 138, 0.9); }
 
         @keyframes popIn {
             0% { opacity: 0; transform: scale(0.92) translateY(14px); }
@@ -177,8 +242,8 @@
         }
 
         @keyframes glowPulse {
-            0%, 100% { filter: drop-shadow(0 0 18px rgba(243, 210, 122, 0.45)); }
-            50% { filter: drop-shadow(0 0 38px rgba(255, 243, 176, 0.9)); }
+            0%, 100% { filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.55)); }
+            50% { filter: drop-shadow(0 0 38px rgba(254, 240, 138, 0.95)); }
         }
         .winner-glow {
             animation: glowPulse 2s ease-in-out infinite;
@@ -193,38 +258,38 @@
     <!-- Top Header Bar -->
     <header class="relative z-20 w-full px-4 sm:px-8 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#fff2b2] via-[#d4af37] to-[#7a5410] p-[1.5px] shadow-[0_0_20px_rgba(212,175,55,0.28)] shrink-0">
-                <img id="headerLogoImg" src="https://placehold.co/120x120/121114/f3d27a?text=LOGO" alt="Logo" class="w-full h-full object-cover rounded-[14px] bg-[#121114]" onerror="this.src='https://placehold.co/120x120/121114/f3d27a?text=LOGO'">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#fef08a] via-[#f59e0b] to-[#dc2626] p-[2px] shadow-[0_0_22px_rgba(250,204,21,0.35)] shrink-0">
+                <img id="headerLogoImg" src="https://placehold.co/120x120/0f172a/facc15?text=WELDEX" alt="Logo" class="w-full h-full object-cover rounded-[14px] bg-[#0f172a]" onerror="this.src='https://placehold.co/120x120/0f172a/facc15?text=WELDEX'">
             </div>
             <div class="flex flex-col">
-                <button onclick="app.openAdmin('settings')" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-black/60 border border-[#d4af37]/30 hover:border-[#f3d27a] transition w-fit">
+                <button onclick="app.openAdmin('settings')" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-900/75 border border-[#facc15]/40 hover:border-[#fef08a] transition w-fit">
                     <span id="fbStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                    <span id="fbStatusText" class="text-[#f3e5bd]">Đang kết nối Cloud...</span>
+                    <span id="fbStatusText" class="text-[#fef08a]">Đang kết nối Cloud...</span>
                 </button>
-                <span class="text-[10px] tracking-[0.18em] uppercase text-[#c8b27d]/70 mt-1 hidden sm:inline">Grand Gala Stage Edition</span>
+                <span class="text-[10px] tracking-[0.18em] uppercase text-white/85 font-semibold mt-1 hidden sm:inline">Weldex Vina • Happy New Year 2027</span>
             </div>
         </div>
 
         <div class="flex items-center gap-2 sm:gap-2.5">
             <button onclick="app.toggleFullscreen()" class="btn-gala-outline px-3 py-2 sm:px-3.5 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2" title="Toàn màn hình">
-                <span id="fsIcon" class="inline-flex items-center text-[#f3d27a]">
+                <span id="fsIcon" class="inline-flex items-center text-[#facc15]">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
                 </span>
                 <span class="hidden md:inline">Toàn màn hình</span>
             </button>
             <button onclick="app.toggleSound()" class="btn-gala-outline px-3 py-2 sm:px-3.5 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2" title="Bật/Tắt âm thanh">
-                <span id="soundIcon" class="inline-flex items-center text-[#f3d27a]">
+                <span id="soundIcon" class="inline-flex items-center text-[#facc15]">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                 </span>
                 <span class="hidden md:inline">Âm thanh</span>
             </button>
             <button onclick="app.toggleLiveBoard()" class="btn-gala-outline px-3 py-2 sm:px-3.5 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2" title="Bảng vinh danh trực tiếp">
-                <svg class="w-4 h-4 text-[#f3d27a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <svg class="w-4 h-4 text-[#facc15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
                 <span class="hidden sm:inline">Vinh danh</span>
-                <span id="headerWinnerCount" class="bg-[#d4af37] text-[#110e06] font-extrabold text-[11px] px-2 py-0.5 rounded-full">0</span>
+                <span id="headerWinnerCount" class="bg-[#dc2626] text-white font-extrabold text-[11px] px-2 py-0.5 rounded-full border border-[#fef08a]/60">0</span>
             </button>
-            <button onclick="app.openAdmin('settings')" class="px-3.5 py-2 sm:px-4 rounded-xl bg-[#d4af37]/15 hover:bg-[#d4af37]/28 border border-[#d4af37]/55 text-[#fff2b2] text-xs sm:text-sm font-semibold flex items-center gap-2 transition" title="Bảng điều khiển quản trị">
-                <svg class="w-4 h-4 text-[#f3d27a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            <button onclick="app.openAdmin('settings')" class="px-3.5 py-2 sm:px-4 rounded-xl bg-[#991b1b]/80 hover:bg-[#dc2626] border border-[#facc15]/70 text-[#fef08a] text-xs sm:text-sm font-semibold flex items-center gap-2 transition" title="Bảng điều khiển quản trị">
+                <svg class="w-4 h-4 text-[#fef08a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
                 <span class="hidden sm:inline">Quản trị</span>
             </button>
         </div>
@@ -233,13 +298,13 @@
     <!-- Main Stage -->
     <main class="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-8 flex flex-col justify-center">
         <div class="text-center mb-5 sm:mb-7 mt-1">
-            <div class="inline-flex items-center gap-3 text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#d4af37]/90 font-bold mb-2">
-                <span class="w-8 sm:w-14 h-[1px] bg-gradient-to-r from-transparent to-[#d4af37]"></span>
-                <span id="stageEventSubtitle">Year End Party &amp; Gala Dinner</span>
-                <span class="w-8 sm:w-14 h-[1px] bg-gradient-to-l from-transparent to-[#d4af37]"></span>
+            <div class="inline-flex items-center gap-3 text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#fef08a] font-bold mb-2 drop-shadow">
+                <span class="w-8 sm:w-14 h-[2px] bg-gradient-to-r from-transparent to-[#facc15]"></span>
+                <span id="stageEventSubtitle">CHƯƠNG TRÌNH QUAY SỐ MAY MẮN</span>
+                <span class="w-8 sm:w-14 h-[2px] bg-gradient-to-l from-transparent to-[#facc15]"></span>
             </div>
             <h1 id="stageEventTitle" class="font-gala text-2xl sm:text-4xl lg:text-5xl uppercase gold-text">
-                CHƯƠNG TRÌNH QUAY SỐ MAY MẮN
+                WELDEX VINA • HAPPY NEW YEAR 2027
             </h1>
         </div>
 
@@ -247,31 +312,31 @@
             <!-- Left: Prize Showcase -->
             <section class="lg:col-span-4 xl:col-span-3 gala-panel rounded-3xl p-5 flex flex-col justify-between">
                 <div>
-                    <label class="block text-[11px] uppercase tracking-[0.16em] text-[#d4af37] font-bold mb-2 flex items-center gap-2">
+                    <label class="block text-[11px] uppercase tracking-[0.16em] text-[#facc15] font-bold mb-2 flex items-center gap-2">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><path d="M2 9h20"/><path d="M12 22L8 9l4-6 4 6-4 13z"/></svg>
                         Giải thưởng đang quay
                     </label>
-                    <select id="prizeSelect" onchange="app.selectPrize(this.value)" class="w-full bg-[#0d0c10] border border-[#d4af37]/45 rounded-xl px-3.5 py-2.5 text-[#f9eed0] font-semibold text-xs sm:text-sm focus:outline-none focus:border-[#fff2b2] transition cursor-pointer"></select>
+                    <select id="prizeSelect" onchange="app.selectPrize(this.value)" class="w-full bg-slate-900/90 border border-[#facc15]/55 rounded-xl px-3.5 py-2.5 text-white font-semibold text-xs sm:text-sm focus:outline-none focus:border-[#fef08a] transition cursor-pointer"></select>
                 </div>
 
                 <div class="my-4 flex-1 flex flex-col items-center justify-center text-center">
-                    <div class="relative w-full aspect-[4/3] max-h-52 rounded-2xl overflow-hidden bg-gradient-to-b from-[#171410] to-[#08070a] border border-[#d4af37]/30 flex items-center justify-center group">
-                        <img id="stagePrizeImage" src="https://placehold.co/600x450/171410/f3d27a?text=GIAI+THUONG" alt="Ảnh giải thưởng" class="w-full h-full object-contain p-2 transition duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/600x450/171410/f3d27a?text=GIAI+THUONG'">
-                        <span id="stagePrizeCategoryBadge" class="absolute top-2.5 left-2.5 bg-gradient-to-r from-[#fff2b2] to-[#c9971f] text-[#141005] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
+                    <div class="relative w-full aspect-[4/3] max-h-52 rounded-2xl overflow-hidden bg-gradient-to-b from-[#991b1b]/60 to-[#0f172a]/90 border border-[#facc15]/45 flex items-center justify-center group">
+                        <img id="stagePrizeImage" src="https://placehold.co/600x450/991b1b/fef08a?text=GIAI+THUONG" alt="Ảnh giải thưởng" class="w-full h-full object-contain p-2 transition duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/600x450/991b1b/fef08a?text=GIAI+THUONG'">
+                        <span id="stagePrizeCategoryBadge" class="absolute top-2.5 left-2.5 bg-gradient-to-r from-[#fef08a] to-[#f59e0b] text-[#450a0a] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
                             Giải thưởng
                         </span>
                     </div>
-                    <h2 id="stagePrizeName" class="text-base sm:text-lg font-bold text-[#f7e2a0] mt-3.5 leading-snug">Đang tải...</h2>
-                    <p id="stagePrizeDetail" class="text-xs text-[#c7b999] mt-1">—</p>
+                    <h2 id="stagePrizeName" class="text-base sm:text-lg font-bold text-[#fef08a] mt-3.5 leading-snug">Đang tải...</h2>
+                    <p id="stagePrizeDetail" class="text-xs text-white/80 mt-1">—</p>
                 </div>
 
-                <div class="bg-black/45 rounded-2xl p-3 border border-[#d4af37]/20">
+                <div class="bg-slate-950/60 rounded-2xl p-3 border border-[#facc15]/30">
                     <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
-                        <span class="text-[#c7b999]">Còn lại:</span>
-                        <span id="stagePrizeQty" class="text-[#f3d27a] font-bold text-sm">0 / 0 phần</span>
+                        <span class="text-white/80">Còn lại:</span>
+                        <span id="stagePrizeQty" class="text-[#facc15] font-bold text-sm">0 / 0 phần</span>
                     </div>
-                    <div class="w-full h-2 bg-[#1e1b14] rounded-full overflow-hidden border border-[#d4af37]/20">
-                        <div id="stagePrizeProgress" class="h-full bg-gradient-to-r from-[#b58319] via-[#f3d27a] to-[#fff2b2] rounded-full transition-all duration-500" style="width: 100%"></div>
+                    <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-[#facc15]/30">
+                        <div id="stagePrizeProgress" class="h-full bg-gradient-to-r from-[#dc2626] via-[#f59e0b] to-[#fef08a] rounded-full transition-all duration-500" style="width: 100%"></div>
                     </div>
                 </div>
             </section>
@@ -279,11 +344,11 @@
             <!-- Center: 3D LED Spinner -->
             <section class="lg:col-span-8 xl:col-span-6 gala-panel rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden">
                 <div class="flex flex-wrap items-center justify-center gap-2.5 mb-6">
-                    <span class="px-4 py-1.5 rounded-full bg-black/55 border border-[#d4af37]/35 text-[#e8d9b0] text-xs font-semibold flex items-center gap-2">
-                        <svg class="w-3.5 h-3.5 text-[#d4af37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
-                        Dải số: <strong id="stageRangeLabel" class="text-[#fff2b2]">1 → 460</strong>
+                    <span class="px-4 py-1.5 rounded-full bg-slate-950/65 border border-[#facc15]/45 text-white text-xs font-semibold flex items-center gap-2">
+                        <svg class="w-3.5 h-3.5 text-[#facc15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+                        Dải số: <strong id="stageRangeLabel" class="text-[#fef08a]">1 → 460</strong>
                     </span>
-                    <span id="stagePoolLabel" class="px-4 py-1.5 rounded-full bg-black/55 border border-[#d4af37]/35 text-[#e8d9b0] text-xs font-semibold">
+                    <span id="stagePoolLabel" class="px-4 py-1.5 rounded-full bg-slate-950/65 border border-[#facc15]/45 text-white text-xs font-semibold">
                         Còn 460 số khả dụng
                     </span>
                 </div>
@@ -307,19 +372,19 @@
                     <span id="spinBtnText">QUAY SỐ MAY MẮN</span>
                 </button>
 
-                <p class="text-[#c7b999]/80 text-xs mt-5 text-center">
-                    Nhấn nút hoặc phím <kbd class="px-2 py-0.5 bg-black/60 border border-[#d4af37]/40 rounded text-[#f3d27a] font-semibold text-[11px]">Space</kbd> để bắt đầu quay
+                <p class="text-white/85 text-xs mt-5 text-center">
+                    Nhấn nút hoặc phím <kbd class="px-2 py-0.5 bg-slate-950/75 border border-[#facc15]/60 rounded text-[#fef08a] font-semibold text-[11px]">Space</kbd> để bắt đầu quay
                 </p>
             </section>
 
             <!-- Right: Live Winners Board -->
             <aside id="liveBoardPanel" class="hidden xl:flex xl:col-span-3 gala-panel rounded-3xl p-5 flex-col">
-                <div class="flex items-center justify-between border-b border-[#d4af37]/20 pb-3 mb-3">
+                <div class="flex items-center justify-between border-b border-[#facc15]/30 pb-3 mb-3">
                     <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-[#f3d27a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-[#f3e5bd]">Bảng Vinh Danh</h3>
+                        <svg class="w-4 h-4 text-[#facc15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-[#fef08a]">Bảng Vinh Danh</h3>
                     </div>
-                    <button onclick="app.exportWinnersCsv()" class="text-[11px] font-semibold text-[#f3d27a] hover:text-white flex items-center gap-1 transition" title="Xuất CSV">
+                    <button onclick="app.exportWinnersCsv()" class="text-[11px] font-semibold text-[#facc15] hover:text-white flex items-center gap-1 transition" title="Xuất CSV">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
                         Xuất CSV
                     </button>
@@ -331,14 +396,14 @@
     </main>
 
     <!-- Slide-over Drawer for Live Winners Board -->
-    <div id="liveDrawer" class="fixed inset-0 z-40 hidden justify-end bg-black/70 backdrop-blur-sm">
-        <div class="w-full max-w-sm bg-[#0c0b0f] border-l border-[#d4af37]/40 h-full flex flex-col p-5 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-[#d4af37]/25 pb-3 mb-4">
-                <h3 class="text-base font-bold text-[#f3d27a] flex items-center gap-2">
+    <div id="liveDrawer" class="fixed inset-0 z-40 hidden justify-end bg-slate-950/75 backdrop-blur-sm">
+        <div class="w-full max-w-sm bg-slate-900 border-l border-[#facc15]/50 h-full flex flex-col p-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[#facc15]/30 pb-3 mb-4">
+                <h3 class="text-base font-bold text-[#facc15] flex items-center gap-2">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
                     Bảng Vinh Danh Trực Tiếp
                 </h3>
-                <button onclick="app.toggleLiveBoard()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-[#f3e5bd] flex items-center justify-center">
+                <button onclick="app.toggleLiveBoard()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                 </button>
             </div>
@@ -351,69 +416,35 @@
     </div>
 
     <!-- Winner Celebration Popup Modal -->
-    <div id="winnerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-        <div class="animate-pop relative w-full max-w-2xl bg-gradient-to-b from-[#17130d] via-[#0d0c0f] to-[#080709] border border-[#f3d27a]/75 rounded-3xl p-6 sm:p-8 text-center shadow-[0_0_90px_rgba(212,175,55,0.28)] max-h-[92vh] overflow-y-auto">
-            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-[#fff2b2] via-[#e5be53] to-[#b58319] text-[#141005] font-extrabold text-[11px] sm:text-xs uppercase tracking-[0.18em] px-5 py-1.5 rounded-full shadow-lg mb-3">
+    <div id="winnerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="animate-pop relative w-full max-w-2xl bg-gradient-to-b from-[#991b1b] via-[#0f172a] to-[#0f172a] border-2 border-[#facc15] rounded-3xl p-6 sm:p-8 text-center shadow-[0_0_90px_rgba(220,38,38,0.55)] max-h-[92vh] overflow-y-auto">
+            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-[#fef08a] via-[#facc15] to-[#f59e0b] text-[#450a0a] font-extrabold text-[11px] sm:text-xs uppercase tracking-[0.18em] px-5 py-1.5 rounded-full shadow-lg mb-3">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
                 Chúc Mừng Trúng Thưởng
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
             </div>
-                    <button onclick="app.exportWinnersCsv()" class="text-[11px] font-semibold text-[#f3d27a] hover:text-white flex items-center gap-1 transition" title="Xuất CSV">
-                        <i class="fa-solid fa-file-excel"></i> Xuất CSV
-                    </button>
-                </div>
 
-                <div id="liveWinnersList" class="flex-1 overflow-y-auto space-y-2.5 pr-1 max-h-[420px]"></div>
-            </aside>
-        </div>
-    </main>
-
-    <!-- Slide-over Drawer for Live Winners Board -->
-    <div id="liveDrawer" class="fixed inset-0 z-40 hidden justify-end bg-black/70 backdrop-blur-sm">
-        <div class="w-full max-w-sm bg-[#0c0b0f] border-l border-[#d4af37]/40 h-full flex flex-col p-5 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-[#d4af37]/25 pb-3 mb-4">
-                <h3 class="text-base font-bold text-[#f3d27a] flex items-center gap-2">
-                    <i class="fa-solid fa-crown"></i> Bảng Vinh Danh Trực Tiếp
-                </h3>
-                <button onclick="app.toggleLiveBoard()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-[#f3e5bd]">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div id="drawerWinnersList" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
-            <button onclick="app.exportWinnersCsv()" class="btn-champagne w-full py-3 rounded-xl font-extrabold text-sm mt-4 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-file-excel"></i> Xuất danh sách Excel / CSV
-            </button>
-        </div>
-    </div>
-
-    <!-- Winner Celebration Popup Modal -->
-    <div id="winnerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-        <div class="animate-pop relative w-full max-w-2xl bg-gradient-to-b from-[#17130d] via-[#0d0c0f] to-[#080709] border border-[#f3d27a]/75 rounded-3xl p-6 sm:p-8 text-center shadow-[0_0_90px_rgba(212,175,55,0.28)] max-h-[92vh] overflow-y-auto">
-            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-[#fff2b2] via-[#e5be53] to-[#b58319] text-[#141005] font-extrabold text-[11px] sm:text-xs uppercase tracking-[0.18em] px-5 py-1.5 rounded-full shadow-lg mb-3">
-                <i class="fa-solid fa-crown"></i> Chúc Mừng Trúng Thưởng <i class="fa-solid fa-crown"></i>
-            </div>
-
-            <div class="text-[#c7b999] text-xs uppercase tracking-[0.22em] font-semibold mt-1">Con số may mắn</div>
+            <div class="text-white/85 text-xs uppercase tracking-[0.22em] font-semibold mt-1">Con số may mắn</div>
             <div id="winNumber" class="number-font text-7xl sm:text-8xl gold-text winner-glow leading-none my-2">001</div>
 
-            <div class="bg-white/[0.04] border border-[#d4af37]/35 rounded-2xl p-4 sm:p-5 my-4">
+            <div class="bg-slate-900/75 border border-[#facc15]/45 rounded-2xl p-4 sm:p-5 my-4">
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4">
-                    <span id="winEmpCode" class="bg-[#d4af37]/20 border border-[#f3d27a]/55 text-[#fff2b2] font-bold px-3 py-1 rounded-lg text-sm">NV001</span>
+                    <span id="winEmpCode" class="bg-[#dc2626] border border-[#fef08a]/70 text-white font-bold px-3 py-1 rounded-lg text-sm">NV001</span>
                     <h3 id="winEmpName" class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">Nguyễn Văn A</h3>
                 </div>
-                <p id="winEmpDept" class="text-[#c7b999] text-sm mt-1.5">Phòng ban: —</p>
+                <p id="winEmpDept" class="text-white/80 text-sm mt-1.5">Phòng ban: —</p>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 bg-black/50 border border-[#d4af37]/25 rounded-2xl p-3.5 mb-6">
-                <img id="winPrizeImg" src="https://placehold.co/150x150/171410/f3d27a?text=QUA" alt="Prize" class="w-24 h-24 object-contain rounded-xl bg-black/40 p-1.5 border border-[#d4af37]/30 shrink-0" onerror="this.src='https://placehold.co/150x150/171410/f3d27a?text=QUA'">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 bg-slate-950/60 border border-[#facc15]/35 rounded-2xl p-3.5 mb-6">
+                <img id="winPrizeImg" src="https://placehold.co/150x150/991b1b/fef08a?text=QUA" alt="Prize" class="w-24 h-24 object-contain rounded-xl bg-slate-900/80 p-1.5 border border-[#facc15]/40 shrink-0" onerror="this.src='https://placehold.co/150x150/991b1b/fef08a?text=QUA'">
                 <div class="text-center sm:text-left">
-                    <div id="winPrizeCategory" class="text-xs uppercase font-bold text-[#f3d27a] tracking-widest">Giải thưởng</div>
+                    <div id="winPrizeCategory" class="text-xs uppercase font-bold text-[#facc15] tracking-widest">Giải thưởng</div>
                     <div id="winPrizeName" class="text-lg sm:text-xl font-bold text-white leading-snug mt-0.5">—</div>
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-3">
-                <button onclick="app.voidCurrentWinner()" class="px-5 py-3 rounded-xl bg-white/5 hover:bg-red-950/70 border border-red-400/40 text-red-200 font-semibold text-sm transition flex items-center gap-2">
+                <button onclick="app.voidCurrentWinner()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-red-900 border border-red-400/50 text-red-100 font-semibold text-sm transition flex items-center gap-2">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
                     Hủy / Quay lại
                 </button>
@@ -426,31 +457,31 @@
     </div>
 
     <!-- Admin Control Panel Modal (4 Tabs) -->
-    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-black/85 backdrop-blur-md">
-        <div class="animate-pop w-full max-w-5xl bg-[#0d0c10] border border-[#d4af37]/55 rounded-3xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
-            <div class="flex items-center justify-between px-5 sm:px-6 py-4 bg-black/60 border-b border-[#d4af37]/25">
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-slate-950/85 backdrop-blur-md">
+        <div class="animate-pop w-full max-w-5xl bg-slate-900 border border-[#facc15]/60 rounded-3xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+            <div class="flex items-center justify-between px-5 sm:px-6 py-4 bg-gradient-to-r from-[#991b1b]/90 to-slate-900 border-b border-[#facc15]/35">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#fff2b2] to-[#b58319] text-[#141005] flex items-center justify-center font-bold">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#fef08a] to-[#f59e0b] text-[#450a0a] flex items-center justify-center font-bold">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
                     </div>
                     <div>
-                        <h2 class="text-lg font-bold text-[#f3d27a] leading-tight">Bảng Điều Khiển Quản Trị</h2>
-                        <p class="text-xs text-[#c7b999]">Cấu hình sân khấu, giải thưởng, nhân viên &amp; tự động đồng bộ Firebase</p>
+                        <h2 class="text-lg font-bold text-[#fef08a] leading-tight">Bảng Điều Khiển Quản Trị</h2>
+                        <p class="text-xs text-white/80">Cấu hình sân khấu, ảnh nền, giải thưởng, nhân viên &amp; tự động đồng bộ Firebase</p>
                     </div>
                 </div>
-                <button onclick="app.closeAdmin()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-[#f3e5bd] flex items-center justify-center transition">
+                <button onclick="app.closeAdmin()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                 </button>
             </div>
 
-            <div class="flex overflow-x-auto bg-black/40 border-b border-[#d4af37]/20 px-4 pt-2 gap-1">
+            <div class="flex overflow-x-auto bg-slate-950/60 border-b border-[#facc15]/25 px-4 pt-2 gap-1">
                 <button data-tab="settings" onclick="app.switchAdminTab('settings')" class="admin-tab px-4 py-2.5 text-sm font-semibold rounded-t-xl transition whitespace-nowrap flex items-center gap-2">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-                    Giao diện &amp; Logo
+                    Giao diện &amp; Chung
                 </button>
                 <button data-tab="prizes" onclick="app.switchAdminTab('prizes')" class="admin-tab px-4 py-2.5 text-sm font-semibold rounded-t-xl transition whitespace-nowrap flex items-center gap-2">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-                    Giải thưởng &amp; Ảnh
+                    Cơ cấu giải thưởng
                 </button>
                 <button data-tab="employees" onclick="app.switchAdminTab('employees')" class="admin-tab px-4 py-2.5 text-sm font-semibold rounded-t-xl transition whitespace-nowrap flex items-center gap-2">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -458,42 +489,7 @@
                 </button>
                 <button data-tab="winners" onclick="app.switchAdminTab('winners')" class="admin-tab px-4 py-2.5 text-sm font-semibold rounded-t-xl transition whitespace-nowrap flex items-center gap-2">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-                    Kết quả &amp; Xuất dữ liệu
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Admin Control Panel Modal (4 Tabs) -->
-    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-black/85 backdrop-blur-md">
-        <div class="animate-pop w-full max-w-5xl bg-[#0d0c10] border border-[#d4af37]/55 rounded-3xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
-            <div class="flex items-center justify-between px-5 sm:px-6 py-4 bg-black/60 border-b border-[#d4af37]/25">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#fff2b2] to-[#b58319] text-[#141005] flex items-center justify-center font-bold">
-                        <i class="fa-solid fa-sliders"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-lg font-bold text-[#f3d27a] leading-tight">Bảng Điều Khiển Quản Trị</h2>
-                        <p class="text-xs text-[#c7b999]">Cấu hình sân khấu, giải thưởng, nhân viên &amp; tự động đồng bộ Firebase</p>
-                    </div>
-                </div>
-                <button onclick="app.closeAdmin()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-[#f3e5bd] flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <div class="flex overflow-x-auto bg-black/40 border-b border-[#d4af37]/20 px-4 pt-2 gap-1">
-                <button data-tab="settings" onclick="app.switchAdminTab('settings')" class="admin-tab px-4 py-2.5 text-sm font-semibold rounded-t-xl transition whitespace-nowrap flex items-center gap-2">
-                    <i class="fa-solid fa-gear"></i> Giao diện &amp; Logo
-                </button>
-                <button data-tab="prizes" onclick="app.switchAdminTab('prizes')" class="admin-tab px-4 py-2.5 text-sm font-semibold rounded-t-xl transition whitespace-nowrap flex items-center gap-2">
-                    <i class="fa-solid fa-gifts"></i> Giải thưởng &amp; Ảnh
-                </button>
-                <button data-tab="employees" onclick="app.switchAdminTab('employees')" class="admin-tab px-4 py-2.5 text-sm font-semibold rounded-t-xl transition whitespace-nowrap flex items-center gap-2">
-                    <i class="fa-solid fa-users"></i> Danh sách nhân viên
-                </button>
-                <button data-tab="winners" onclick="app.switchAdminTab('winners')" class="admin-tab px-4 py-2.5 text-sm font-semibold rounded-t-xl transition whitespace-nowrap flex items-center gap-2">
-                    <i class="fa-solid fa-trophy"></i> Kết quả &amp; Xuất dữ liệu
+                    Kết quả &amp; Sao lưu
                 </button>
             </div>
 
@@ -502,46 +498,66 @@
                 <div id="tab-settings" class="admin-tab-content space-y-5">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-[#f3d27a] mb-1.5">Tiêu đề sự kiện</label>
-                            <input id="cfgTitle" type="text" class="w-full bg-black/50 border border-[#d4af37]/35 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#fff2b2]">
+                            <label class="block text-xs font-semibold text-[#facc15] mb-1.5">Tiêu đề sự kiện</label>
+                            <input id="cfgTitle" type="text" class="w-full bg-slate-950/70 border border-[#facc15]/40 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#fef08a]">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-[#f3d27a] mb-1.5">Phụ đề sự kiện</label>
-                            <input id="cfgSubtitle" type="text" class="w-full bg-black/50 border border-[#d4af37]/35 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#fff2b2]">
+                            <label class="block text-xs font-semibold text-[#facc15] mb-1.5">Phụ đề sự kiện</label>
+                            <input id="cfgSubtitle" type="text" class="w-full bg-slate-950/70 border border-[#facc15]/40 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#fef08a]">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-[#f3d27a] mb-1.5">Số nhỏ nhất (Min)</label>
-                            <input id="cfgMin" type="number" min="1" max="999" class="w-full bg-black/50 border border-[#d4af37]/35 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#fff2b2]">
+                            <label class="block text-xs font-semibold text-[#facc15] mb-1.5">Số nhỏ nhất (Min)</label>
+                            <input id="cfgMin" type="number" min="1" max="999" class="w-full bg-slate-950/70 border border-[#facc15]/40 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#fef08a]">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-[#f3d27a] mb-1.5">Số lớn nhất (Max)</label>
-                            <input id="cfgMax" type="number" min="1" max="999" class="w-full bg-black/50 border border-[#d4af37]/35 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#fff2b2]">
+                            <label class="block text-xs font-semibold text-[#facc15] mb-1.5">Số lớn nhất (Max)</label>
+                            <input id="cfgMax" type="number" min="1" max="999" class="w-full bg-slate-950/70 border border-[#facc15]/40 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#fef08a]">
                         </div>
                     </div>
 
-                    <div class="bg-white/[0.03] rounded-2xl p-4 border border-[#d4af37]/25">
-                        <label class="block text-xs font-semibold text-[#f3d27a] mb-2">Logo Công ty / Sự kiện</label>
+                    <div class="bg-slate-950/50 rounded-2xl p-4 border border-[#facc15]/30">
+                        <label class="block text-xs font-semibold text-[#facc15] mb-2">Logo Công ty / Sự kiện</label>
                         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                            <img id="cfgLogoPreview" src="https://placehold.co/120x120/121114/f3d27a?text=LOGO" class="w-20 h-20 object-cover rounded-2xl border border-[#d4af37]/45 bg-black shrink-0">
+                            <img id="cfgLogoPreview" src="https://placehold.co/120x120/0f172a/facc15?text=WELDEX" class="w-20 h-20 object-cover rounded-2xl border border-[#facc15]/50 bg-slate-950 shrink-0">
                             <div class="flex-1 w-full space-y-2.5">
-                                <input id="cfgLogoUrl" type="text" placeholder="Dán link URL ảnh logo (https://...)" oninput="app.previewLogoUrl(this.value)" class="w-full bg-black/50 border border-[#d4af37]/35 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#fff2b2]">
-                                <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#d4af37]/15 hover:bg-[#d4af37]/25 border border-[#d4af37]/45 text-[#fff2b2] text-xs font-semibold transition">
+                                <input id="cfgLogoUrl" type="text" placeholder="Dán link URL ảnh logo (https://...)" oninput="app.previewLogoUrl(this.value)" class="w-full bg-slate-950/70 border border-[#facc15]/35 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#fef08a]">
+                                <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#dc2626]/30 hover:bg-[#dc2626]/50 border border-[#facc15]/50 text-[#fef08a] text-xs font-semibold transition">
                                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                                    Tải file ảnh lên (tự nén &lt;150KB)
+                                    Tải file ảnh logo (tự nén &lt;150KB)
                                     <input type="file" accept="image/*" class="hidden" onchange="app.handleLogoFile(event)">
                                 </label>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#d4af37]/20">
+                    <div class="bg-slate-950/50 rounded-2xl p-4 border border-[#facc15]/30">
+                        <label class="block text-xs font-semibold text-[#facc15] mb-2">Ảnh nền sân khấu (Mặc định: image_cac7d9.jpg)</label>
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                            <img id="cfgBgPreview" src="image_cac7d9.jpg" onerror="this.src='https://placehold.co/240x135/0f172a/facc15?text=STAGE+BG'" class="w-32 h-20 object-cover rounded-xl border border-[#facc15]/50 bg-slate-950 shrink-0">
+                            <div class="flex-1 w-full space-y-2.5">
+                                <input id="cfgBgUrl" type="text" placeholder="Đường dẫn ảnh nền (VD: image_cac7d9.jpg hoặc https://...)" oninput="app.previewBgUrl(this.value)" class="w-full bg-slate-950/70 border border-[#facc15]/35 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#fef08a]">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#dc2626]/30 hover:bg-[#dc2626]/50 border border-[#facc15]/50 text-[#fef08a] text-xs font-semibold transition">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                        Tải ảnh nền (tự nén &lt;150KB)
+                                        <input type="file" accept="image/*" class="hidden" onchange="app.handleBgFile(event)">
+                                    </label>
+                                    <button type="button" onclick="app.resetDefaultBg()" class="btn-gala-outline px-3 py-2 rounded-xl text-xs font-semibold">
+                                        Dùng lại image_cac7d9.jpg
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#facc15]/25">
                         <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="app.pushToFirebase()" class="px-4 py-2.5 rounded-xl bg-emerald-900/70 hover:bg-emerald-800 border border-emerald-400/40 text-emerald-100 text-xs font-semibold flex items-center gap-2">
+                            <button onclick="app.pushToFirebase()" class="px-4 py-2.5 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 border border-emerald-400/50 text-emerald-100 text-xs font-semibold flex items-center gap-2">
                                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
                                 Đồng bộ Cloud ngay
                             </button>
                             <button onclick="app.toggleSound()" class="btn-gala-outline px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
-                                <svg class="w-4 h-4 text-[#f3d27a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                                <svg class="w-4 h-4 text-[#facc15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                                 Bật/Tắt âm thanh
                             </button>
                         </div>
@@ -555,7 +571,7 @@
                 <!-- TAB 2: PRIZES -->
                 <div id="tab-prizes" class="admin-tab-content hidden space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
-                        <p class="text-xs text-[#c7b999]">Chỉnh sửa tên giải, sản phẩm, số lượng, link ảnh hoặc tải file ảnh (tự nén nhẹ dưới 150KB).</p>
+                        <p class="text-xs text-white/80">Chỉnh sửa tên giải, sản phẩm, số lượng, link ảnh hoặc tải file ảnh (tự nén nhẹ dưới 150KB).</p>
                         <button onclick="app.addNewPrize()" class="btn-champagne px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                             Thêm giải mới
@@ -566,18 +582,18 @@
 
                 <!-- TAB 3: EMPLOYEES -->
                 <div id="tab-employees" class="admin-tab-content hidden space-y-4">
-                    <div class="bg-white/[0.03] rounded-2xl p-4 border border-[#d4af37]/25 space-y-3">
+                    <div class="bg-slate-950/50 rounded-2xl p-4 border border-[#facc15]/30 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <h3 class="text-sm font-bold text-[#f3d27a]">Nhập nhanh từ Excel / CSV</h3>
-                                <p class="text-xs text-[#c7b999]">Định dạng mỗi dòng: <code class="text-[#fff2b2]">Số phiếu, Mã NV, Họ tên, Phòng ban</code></p>
+                                <h3 class="text-sm font-bold text-[#facc15]">Nhập nhanh từ Excel / CSV</h3>
+                                <p class="text-xs text-white/80">Định dạng mỗi dòng: <code class="text-[#fef08a]">Số phiếu, Mã NV, Họ tên, Phòng ban</code></p>
                             </div>
                             <button onclick="app.downloadSampleCsv()" class="btn-gala-outline px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
                                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                                 Tải CSV mẫu
                             </button>
                         </div>
-                        <textarea id="bulkEmpInput" rows="4" placeholder="1, NV001, Nguyễn Văn An, Kinh doanh&#10;2, NV002, Trần Thị Bình, Kế toán" class="w-full bg-black/60 border border-[#d4af37]/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#fff2b2]"></textarea>
+                        <textarea id="bulkEmpInput" rows="4" placeholder="1, NV001, Nguyễn Văn An, Kinh doanh&#10;2, NV002, Trần Thị Bình, Kế toán" class="w-full bg-slate-950/80 border border-[#facc15]/35 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#fef08a]"></textarea>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <button onclick="app.generateDefaultEmployees()" class="btn-gala-outline px-3.5 py-2 rounded-xl text-xs font-semibold">
                                 Tự tạo mẫu 460 nhân viên
@@ -590,13 +606,13 @@
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-3">
-                        <input id="empSearchInput" type="text" oninput="app.renderAdminEmployees()" placeholder="Tìm theo số phiếu, mã NV, họ tên..." class="flex-1 min-w-[200px] bg-black/50 border border-[#d4af37]/30 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-[#fff2b2]">
-                        <span id="empCountBadge" class="text-xs font-semibold text-[#f3d27a] bg-black/50 px-3 py-2 rounded-xl border border-[#d4af37]/30">Tổng: 460</span>
+                        <input id="empSearchInput" type="text" oninput="app.renderAdminEmployees()" placeholder="Tìm theo số phiếu, mã NV, họ tên..." class="flex-1 min-w-[200px] bg-slate-950/70 border border-[#facc15]/35 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-[#fef08a]">
+                        <span id="empCountBadge" class="text-xs font-semibold text-[#fef08a] bg-slate-950/70 px-3 py-2 rounded-xl border border-[#facc15]/35">Tổng: 460</span>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-[#d4af37]/20 bg-black/40 max-h-80">
+                    <div class="overflow-x-auto rounded-2xl border border-[#facc15]/25 bg-slate-950/50 max-h-80">
                         <table class="w-full text-left text-xs">
-                            <thead class="bg-[#181510] text-[#f3d27a] sticky top-0">
+                            <thead class="bg-[#991b1b]/90 text-[#fef08a] sticky top-0">
                                 <tr>
                                     <th class="px-4 py-2.5">Số phiếu</th>
                                     <th class="px-4 py-2.5">Mã NV</th>
@@ -604,20 +620,20 @@
                                     <th class="px-4 py-2.5">Phòng ban</th>
                                 </tr>
                             </thead>
-                            <tbody id="adminEmpTableBody" class="divide-y divide-[#d4af37]/10 text-[#efe5ca]"></tbody>
+                            <tbody id="adminEmpTableBody" class="divide-y divide-[#facc15]/15 text-white"></tbody>
                         </table>
                     </div>
                 </div>
 
                 <!-- TAB 4: WINNERS, BACKUP & RESTORE -->
                 <div id="tab-winners" class="admin-tab-content hidden space-y-4">
-                    <div class="bg-white/[0.03] rounded-2xl p-4 border border-[#d4af37]/30 flex flex-wrap items-center justify-between gap-3">
+                    <div class="bg-slate-950/50 rounded-2xl p-4 border border-[#facc15]/35 flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <h3 class="text-sm font-bold text-[#f3d27a] flex items-center gap-2">
+                            <h3 class="text-sm font-bold text-[#facc15] flex items-center gap-2">
                                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                                 Sao lưu &amp; Khôi phục toàn bộ dữ liệu (JSON)
                             </h3>
-                            <p class="text-xs text-[#c7b999] mt-0.5">Lưu an toàn toàn bộ ảnh đã tải lên, cơ cấu giải, danh sách nhân viên và kết quả quay.</p>
+                            <p class="text-xs text-white/80 mt-0.5">Lưu an toàn toàn bộ ảnh đã tải lên, cơ cấu giải, danh sách nhân viên và kết quả quay.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="app.exportJsonBackup()" class="btn-champagne px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2">
@@ -634,46 +650,28 @@
 
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-2 flex-1">
-                            <select id="winnerFilterPrize" onchange="app.renderAdminWinners()" class="bg-black/50 border border-[#d4af37]/35 rounded-xl px-3 py-2 text-xs text-[#f3e5bd] focus:outline-none">
+                            <select id="winnerFilterPrize" onchange="app.renderAdminWinners()" class="bg-slate-950/70 border border-[#facc15]/40 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
                                 <option value="ALL">Tất cả giải thưởng</option>
                             </select>
-                            <input id="winnerSearchInput" type="text" oninput="app.renderAdminWinners()" placeholder="Tìm số phiếu / tên..." class="bg-black/50 border border-[#d4af37]/35 rounded-xl px-3 py-2 text-xs text-white focus:outline-none flex-1 min-w-[150px]">
+                            <input id="winnerSearchInput" type="text" oninput="app.renderAdminWinners()" placeholder="Tìm số phiếu / tên..." class="bg-slate-950/70 border border-[#facc15]/40 rounded-xl px-3 py-2 text-xs text-white focus:outline-none flex-1 min-w-[150px]">
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button onclick="app.exportWinnersCsv()" class="btn-champagne px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2">
                                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
                                 Xuất CSV
                             </button>
-                            <label class="cursor-pointer btn-gala-outline px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2">
-                                📂 Khôi phục từ file JSON
-                                <input type="file" accept=".json" class="hidden" onchange="app.importJsonBackup(event)">
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex flex-wrap items-center gap-2 flex-1">
-                            <select id="winnerFilterPrize" onchange="app.renderAdminWinners()" class="bg-black/50 border border-[#d4af37]/35 rounded-xl px-3 py-2 text-xs text-[#f3e5bd] focus:outline-none">
-                                <option value="ALL">Tất cả giải thưởng</option>
-                            </select>
-                            <input id="winnerSearchInput" type="text" oninput="app.renderAdminWinners()" placeholder="Tìm số phiếu / tên..." class="bg-black/50 border border-[#d4af37]/35 rounded-xl px-3 py-2 text-xs text-white focus:outline-none flex-1 min-w-[150px]">
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="app.exportWinnersCsv()" class="btn-champagne px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2">
-                                <i class="fa-solid fa-file-excel"></i> Xuất CSV
-                            </button>
-                            <button onclick="app.confirmResetHistory()" class="px-3.5 py-2 rounded-xl bg-red-950 hover:bg-red-800 border border-red-400/40 text-red-100 text-xs font-semibold">
+                            <button onclick="app.confirmResetHistory()" class="px-3.5 py-2 rounded-xl bg-red-900 hover:bg-red-700 border border-red-400/50 text-white text-xs font-semibold">
                                 Reset kết quả
                             </button>
-                            <button onclick="app.confirmResetAll()" class="px-3.5 py-2 rounded-xl bg-black hover:bg-red-950 border border-red-500/50 text-red-300 text-xs font-semibold">
+                            <button onclick="app.confirmResetAll()" class="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-red-950 border border-red-500/60 text-red-200 text-xs font-semibold">
                                 Reset mặc định
                             </button>
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-[#d4af37]/20 bg-black/40 max-h-96">
+                    <div class="overflow-x-auto rounded-2xl border border-[#facc15]/25 bg-slate-950/50 max-h-96">
                         <table class="w-full text-left text-xs">
-                            <thead class="bg-[#181510] text-[#f3d27a] sticky top-0">
+                            <thead class="bg-[#991b1b]/90 text-[#fef08a] sticky top-0">
                                 <tr>
                                     <th class="px-3 py-2.5">STT</th>
                                     <th class="px-3 py-2.5">Số</th>
@@ -684,7 +682,7 @@
                                     <th class="px-3 py-2.5 text-center">Xóa</th>
                                 </tr>
                             </thead>
-                            <tbody id="adminWinnersTableBody" class="divide-y divide-[#d4af37]/10 text-[#efe5ca]"></tbody>
+                            <tbody id="adminWinnersTableBody" class="divide-y divide-[#facc15]/15 text-white"></tbody>
                         </table>
                     </div>
                 </div>
@@ -693,24 +691,24 @@
     </div>
 
     <!-- Custom Toast -->
-    <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#14120f] border border-[#f3d27a]/65 text-[#f9eed0] text-xs sm:text-sm font-semibold shadow-2xl animate-pop">
-        <span id="toastIcon" class="inline-flex items-center text-[#f3d27a]">
+    <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 border border-[#facc15] text-white text-xs sm:text-sm font-semibold shadow-2xl animate-pop">
+        <span id="toastIcon" class="inline-flex items-center text-[#facc15]">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
         </span>
         <span id="toastMsg">Thông báo</span>
     </div>
 
     <!-- Custom Confirm Modal -->
-    <div id="confirmModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-        <div class="animate-pop w-full max-w-md bg-[#121014] border border-[#f3d27a]/60 rounded-2xl p-6 text-center shadow-2xl">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#f3d27a]/15 text-[#f3d27a] mb-3">
+    <div id="confirmModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+        <div class="animate-pop w-full max-w-md bg-slate-900 border border-[#facc15]/70 rounded-2xl p-6 text-center shadow-2xl">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#dc2626]/25 text-[#facc15] mb-3">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
             </div>
             <h3 id="confirmTitle" class="text-lg font-bold text-white mb-2">Xác nhận</h3>
-            <p id="confirmDesc" class="text-sm text-[#c7b999] mb-5">Bạn có chắc chắn muốn thực hiện?</p>
+            <p id="confirmDesc" class="text-sm text-white/80 mb-5">Bạn có chắc chắn muốn thực hiện?</p>
             <div class="flex items-center justify-center gap-3">
                 <button onclick="app.resolveConfirm(false)" class="btn-gala-outline px-5 py-2 rounded-xl text-sm font-semibold">Hủy</button>
-                <button onclick="app.resolveConfirm(true)" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold">Đồng ý</button>
+                <button onclick="app.resolveConfirm(true)" class="px-5 py-2 rounded-xl bg-[#dc2626] hover:bg-red-500 text-white text-sm font-bold">Đồng ý</button>
             </div>
         </div>
     </div>
@@ -747,9 +745,9 @@
                     if (p.x > w + 10) p.x = -10;
                     const a = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
                     const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.8);
-                    grad.addColorStop(0, `rgba(255, 243, 176, ${a})`);
-                    grad.addColorStop(0.5, `rgba(212, 175, 55, ${a * 0.5})`);
-                    grad.addColorStop(1, "rgba(212, 175, 55, 0)");
+                    grad.addColorStop(0, `rgba(254, 240, 138, ${a})`);
+                    grad.addColorStop(0.5, `rgba(250, 204, 21, ${a * 0.5})`);
+                    grad.addColorStop(1, "rgba(220, 38, 38, 0)");
                     ctx.fillStyle = grad;
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
@@ -776,15 +774,17 @@
             measurementId: "G-J0WBY2K85V"
         };
 
+        const DEFAULT_BG_IMAGE = "image_cac7d9.jpg";
+
         const DEFAULT_PRIZES = [
-            { id: "p_mm1_gioqua", category: "Giải thưởng may mắn 1", name: "Giỏ quà Tết", qty: 16, image: "https://placehold.co/600x450/171410/f3d27a?text=Gio+Qua+Tet" },
-            { id: "p_mm2_bonoi", category: "Phần thưởng may mắn 2", name: "Bộ nồi 4 chiếc inox Sunhouse 24cm SHG789", qty: 5, image: "https://placehold.co/600x450/171410/f3d27a?text=Bo+Noi+Sunhouse+SHG789" },
-            { id: "p_mm2_beptu", category: "Phần thưởng may mắn 2", name: "Bếp từ cảm ứng Funki HSD8136", qty: 5, image: "https://placehold.co/600x450/171410/f3d27a?text=Bep+Tu+Funki+HSD8136" },
-            { id: "p_mm3_tulanh", category: "Giải thưởng may mắn 3", name: "Tủ lạnh Coex Inverter 430 lít", qty: 1, image: "https://placehold.co/600x450/171410/f3d27a?text=Tu+Lanh+Coex+430L" },
-            { id: "p_mm3_maygiat", category: "Giải thưởng may mắn 3", name: "Máy giặt lồng ngang Inverter Coex 8.5kg", qty: 1, image: "https://placehold.co/600x450/171410/f3d27a?text=May+Giat+Coex+8.5kg" },
-            { id: "p_mm3_noichien", category: "Giải thưởng may mắn 3", name: "Nồi chiên không dầu điện tử hơi nước Roler 15L", qty: 3, image: "https://placehold.co/600x450/171410/f3d27a?text=Noi+Chien+Roler+15L" },
-            { id: "p_db_yadea_omee", category: "Giải thưởng đặc biệt", name: "Xe máy điện YADEA OMEE", qty: 1, image: "https://placehold.co/600x450/241c0d/fff2b2?text=Xe+May+Dien+YADEA+OMEE" },
-            { id: "p_db_yadea_xsky", category: "Giải thưởng đặc biệt", name: "Xe đạp điện YADEA X-SKY", qty: 1, image: "https://placehold.co/600x450/241c0d/fff2b2?text=Xe+Dap+Dien+YADEA+X-SKY" }
+            { id: "p_mm1_gioqua", category: "Giải thưởng may mắn 1", name: "Giỏ quà Tết", qty: 16, image: "https://placehold.co/600x450/991b1b/fef08a?text=Gio+Qua+Tet" },
+            { id: "p_mm2_bonoi", category: "Phần thưởng may mắn 2", name: "Bộ nồi 4 chiếc inox sunhouse 24cm SHG789", qty: 5, image: "https://placehold.co/600x450/991b1b/fef08a?text=Bo+Noi+Sunhouse+SHG789" },
+            { id: "p_mm2_beptu", category: "Phần thưởng may mắn 2", name: "Bếp từ cảm ứng Funki HSD8136", qty: 5, image: "https://placehold.co/600x450/991b1b/fef08a?text=Bep+Tu+Funki+HSD8136" },
+            { id: "p_mm3_tulanh", category: "Giải thưởng may mắn 3", name: "Tủ lạnh coex inverter 430 lít", qty: 1, image: "https://placehold.co/600x450/991b1b/fef08a?text=Tu+Lanh+Coex+430L" },
+            { id: "p_mm3_maygiat", category: "Giải thưởng may mắn 3", name: "Máy giặt lồng ngang Inverter coex 8.5kg", qty: 1, image: "https://placehold.co/600x450/991b1b/fef08a?text=May+Giat+Coex+8.5kg" },
+            { id: "p_mm3_noichien", category: "Giải thưởng may mắn 3", name: "Nồi chiên không dầu điện tử hơi nước Roler 15l", qty: 3, image: "https://placehold.co/600x450/991b1b/fef08a?text=Noi+Chien+Roler+15L" },
+            { id: "p_db_yadea_omee", category: "Giải thưởng đặc biệt", name: "xe máy điện YADEA OMEE", qty: 1, image: "https://placehold.co/600x450/7f1d1d/facc15?text=Xe+May+Dien+YADEA+OMEE" },
+            { id: "p_db_yadea_xsky", category: "Giải thưởng đặc biệt", name: "Xe đạp điện YANDEA X-SKY", qty: 1, image: "https://placehold.co/600x450/7f1d1d/facc15?text=Xe+Dap+Dien+YANDEA+X-SKY" }
         ];
 
         const STORAGE_KEY = "luckydraw_gala_edition_v3";
@@ -877,9 +877,10 @@
 
                 this.state = {
                     settings: {
-                        title: "CHƯƠNG TRÌNH QUAY SỐ MAY MẮN",
-                        subtitle: "Year End Party & Gala Dinner",
-                        logo: "https://placehold.co/120x120/121114/f3d27a?text=LOGO",
+                        title: "WELDEX VINA • HAPPY NEW YEAR 2027",
+                        subtitle: "CHƯƠNG TRÌNH QUAY SỐ MAY MẮN",
+                        logo: "https://placehold.co/120x120/0f172a/facc15?text=WELDEX",
+                        background: DEFAULT_BG_IMAGE,
                         minNum: 1,
                         maxNum: 460
                     },
@@ -1030,6 +1031,8 @@
                 document.getElementById("stageEventTitle").textContent = s.title;
                 document.getElementById("stageEventSubtitle").textContent = s.subtitle;
                 document.getElementById("headerLogoImg").src = s.logo;
+                const bg = s.background || DEFAULT_BG_IMAGE;
+                document.body.style.backgroundImage = `linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, rgba(127, 29, 29, 0.65) 55%, rgba(15, 23, 42, 0.80) 100%), url('${bg}')`;
                 document.getElementById("stageRangeLabel").textContent = `${s.minNum} → ${s.maxNum}`;
                 document.getElementById("headerWinnerCount").textContent = this.state.winners.length;
 
@@ -1153,10 +1156,10 @@
 
                 this.sfx.win();
                 if (typeof confetti === "function") {
-                    confetti({ particleCount: 120, spread: 85, origin: { y: 0.55 }, colors: ["#fff2b2", "#f3d27a", "#d4af37", "#ffffff"] });
+                    confetti({ particleCount: 130, spread: 85, origin: { y: 0.55 }, colors: ["#dc2626", "#facc15", "#fef08a", "#ffffff"] });
                     setTimeout(() => {
-                        confetti({ particleCount: 65, angle: 60, spread: 60, origin: { x: 0 }, colors: ["#fff2b2", "#d4af37"] });
-                        confetti({ particleCount: 65, angle: 120, spread: 60, origin: { x: 1 }, colors: ["#fff2b2", "#d4af37"] });
+                        confetti({ particleCount: 70, angle: 60, spread: 60, origin: { x: 0 }, colors: ["#dc2626", "#facc15", "#ffffff"] });
+                        confetti({ particleCount: 70, angle: 120, spread: 60, origin: { x: 1 }, colors: ["#dc2626", "#facc15", "#ffffff"] });
                     }, 300);
                 }
 
@@ -1212,9 +1215,13 @@
                 document.getElementById("cfgMax").value = s.maxNum;
                 document.getElementById("cfgLogoUrl").value = s.logo.startsWith("data:") ? "" : s.logo;
                 document.getElementById("cfgLogoPreview").src = s.logo;
+                const bg = s.background || DEFAULT_BG_IMAGE;
+                document.getElementById("cfgBgUrl").value = bg.startsWith("data:") ? "" : bg;
+                document.getElementById("cfgBgPreview").src = bg;
                 this.renderAdminPrizes(); this.renderAdminEmployees(); this.renderAdminWinners();
             }
             previewLogoUrl(url) { if (url && url.trim()) document.getElementById("cfgLogoPreview").src = url.trim(); }
+            previewBgUrl(url) { if (url && url.trim()) document.getElementById("cfgBgPreview").src = url.trim(); }
             async handleLogoFile(e) {
                 const f = e.target.files?.[0]; if (!f) return;
                 const b64 = await compressImageFile(f, 240, 120000);
@@ -1223,15 +1230,33 @@
                 document.getElementById("cfgLogoUrl").value = "";
                 this.showToast("Đã nén & tải logo lên! Nhấn Lưu cấu hình.", "success");
             }
+            async handleBgFile(e) {
+                const f = e.target.files?.[0]; if (!f) return;
+                const b64 = await compressImageFile(f, 960, 145000);
+                this.state.settings.background = b64;
+                document.getElementById("cfgBgPreview").src = b64;
+                document.getElementById("cfgBgUrl").value = "";
+                this.renderStage();
+                this.showToast("Đã nén & cập nhật ảnh nền! Nhấn Lưu cấu hình.", "success");
+            }
+            resetDefaultBg() {
+                this.state.settings.background = DEFAULT_BG_IMAGE;
+                document.getElementById("cfgBgUrl").value = DEFAULT_BG_IMAGE;
+                document.getElementById("cfgBgPreview").src = DEFAULT_BG_IMAGE;
+                this.renderStage();
+                this.showToast("Đã đặt lại ảnh nền mặc định image_cac7d9.jpg!", "info");
+            }
             saveSettings() {
                 const min = Math.max(1, parseInt(document.getElementById("cfgMin").value, 10) || 1);
                 const max = Math.max(min, parseInt(document.getElementById("cfgMax").value, 10) || 460);
                 const url = document.getElementById("cfgLogoUrl").value.trim();
-                this.state.settings.title = document.getElementById("cfgTitle").value.trim() || "QUAY SỐ MAY MẮN";
+                const bgUrl = document.getElementById("cfgBgUrl").value.trim();
+                this.state.settings.title = document.getElementById("cfgTitle").value.trim() || "WELDEX VINA • HAPPY NEW YEAR 2027";
                 this.state.settings.subtitle = document.getElementById("cfgSubtitle").value.trim();
                 this.state.settings.minNum = min;
                 this.state.settings.maxNum = max;
                 if (url) this.state.settings.logo = url;
+                if (bgUrl) this.state.settings.background = bgUrl;
                 this.renderStage(); this.pushToFirebase();
             }
 
@@ -1362,7 +1387,7 @@
             }
             confirmResetAll() {
                 this.openConfirm("Reset về mặc định?", "Cấu hình, giải thưởng và kết quả sẽ quay về trạng thái ban đầu.", () => {
-                    this.state.settings = { title: "CHƯƠNG TRÌNH QUAY SỐ MAY MẮN", subtitle: "Year End Party & Gala Dinner", logo: "https://placehold.co/120x120/121114/f3d27a?text=LOGO", minNum: 1, maxNum: 460 };
+                    this.state.settings = { title: "WELDEX VINA • HAPPY NEW YEAR 2027", subtitle: "CHƯƠNG TRÌNH QUAY SỐ MAY MẮN", logo: "https://placehold.co/120x120/0f172a/facc15?text=WELDEX", background: DEFAULT_BG_IMAGE, minNum: 1, maxNum: 460 };
                     this.state.prizes = JSON.parse(JSON.stringify(DEFAULT_PRIZES));
                     this.state.selectedPrizeId = DEFAULT_PRIZES[0].id;
                     this.state.employees = createDefaultEmployees(1, 460);
