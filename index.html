@@ -500,12 +500,34 @@
                 justify-content: space-between !important;
                 overflow: hidden !important;
             }
+            /* Center and scale the top "CHÚC MỪNG TRÚNG THƯỞNG" badge instead of stretching full width */
+            #winnerModal > div > div:first-child {
+                align-self: center !important;
+                width: fit-content !important;
+                font-size: clamp(1rem, 2.5vh, 7rem) !important;
+                padding: 1.1vh 3vw !important;
+                margin-bottom: 2.2vh !important;
+                gap: 0.8vw !important;
+            }
+            #winnerModal > div > div:first-child svg {
+                width: clamp(18px, 2.8vh, 80px) !important;
+                height: clamp(18px, 2.8vh, 80px) !important;
+            }
             #winnerModal .grid {
                 flex: 1 !important;
                 min-height: 0 !important;
                 gap: 2.5vw !important;
                 align-items: stretch !important;
                 margin-bottom: 2.5vh !important;
+            }
+            /* Scale "SỐ THỨ TỰ TRÚNG THƯỞNG" and timestamp label inside left box */
+            #winnerModal .grid > div:first-child > div:first-child {
+                font-size: clamp(0.95rem, 2.4vh, 6.5rem) !important;
+                margin-bottom: 1.4vh !important;
+            }
+            #winTimeLabel {
+                font-size: clamp(0.85rem, 2vh, 5.5rem) !important;
+                margin-top: 1.4vh !important;
             }
             #winNumber {
                 font-size: clamp(6rem, 30vh, 72rem) !important;
@@ -523,6 +545,17 @@
             }
             #winPrizeCategory {
                 font-size: clamp(0.9rem, 2.2vh, 6rem) !important;
+            }
+            /* Scale bottom action buttons ("Hủy & quay lại" / "Xác nhận & tiếp tục") */
+            #winnerModal > div > div:last-child {
+                gap: 1.6vw !important;
+                flex-shrink: 0 !important;
+            }
+            #winnerModal > div > div:last-child button {
+                font-size: clamp(1rem, 2.8vh, 7.5rem) !important;
+                padding: 1.8vh 4vw !important;
+                border-radius: 1.6vh !important;
+                border-width: 2px !important;
             }
         }
     </style>
