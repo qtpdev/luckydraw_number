@@ -633,15 +633,16 @@
                             <label class="block text-xs font-bold text-amber-200 mb-1">Số lớn nhất (Max)</label>
                             <input id="inpMaxNum" type="number" class="w-full rounded-xl bg-black/40 border border-amber-300/35 px-3 py-2 text-sm text-white">
                         </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-amber-200 mb-1">Thời gian quay số (giây)</label>
+                            <input id="inpSpinDuration" type="number" min="0.5" max="20" step="0.5" value="2.6" class="w-full rounded-xl bg-black/40 border border-amber-300/35 px-3 py-2 text-sm text-white">
+                        </div>
                         <div>
-                            <label class="block text-xs font-bold text-amber-200 mb-1">Link Logo URL</label>
+                            <label class="block text-xs font-bold text-amber-200 mb-1">Link Logo công ty (URL)</label>
                             <input id="inpLogoUrl" type="text" class="w-full rounded-xl bg-black/40 border border-amber-300/35 px-3 py-2 text-sm text-white">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-amber-200 mb-1">Độ tối lớp phủ nền (<span id="overlayValLabel">26</span>%)</label>
+                            <label class="block text-xs font-bold text-amber-200 mb-1">Độ tối lớp phủ nền: <span id="overlayValLabel">26</span>%</label>
                             <input id="inpOverlay" type="range" min="0" max="80" value="26" class="w-full accent-amber-400">
                         </div>
                     </div>
@@ -738,6 +739,7 @@
                 bgOverlayOpacity: 26,
                 minNum: 1,
                 maxNum: 460,
+                spinDuration: 2.6,
                 musicUrl: "https://drive.google.com/uc?export=download&id=1FJDc1zDxh5kBI0YAB4JYQe_GXm4YAqY2",
                 musicName: "nhacnen.m4a (Google Drive)"
             },
@@ -939,6 +941,7 @@
                     inpSubtitle: document.getElementById('inpSubtitle'),
                     inpMinNum: document.getElementById('inpMinNum'),
                     inpMaxNum: document.getElementById('inpMaxNum'),
+                    inpSpinDuration: document.getElementById('inpSpinDuration'),
                     inpLogoUrl: document.getElementById('inpLogoUrl'),
                     inpOverlay: document.getElementById('inpOverlay'),
                     overlayValLabel: document.getElementById('overlayValLabel'),
@@ -994,12 +997,12 @@
                 this.el.btnCloseAdmin.addEventListener('click', () => this.closeAdminModal());
                 this.el.btnSaveAdmin.addEventListener('click', () => this.saveAdminSettings());
                 this.el.btnAddPrize.addEventListener('click', () => this.addPrize());
-                this.el.inpOverlay.addEventListener('input', (e) => {
-                    this.el.overlayValLabel.textContent = e.target.value;
+                this.el.inpOverlay?.addEventListener('input', (e) => {
+                    if (this.el.overlayValLabel) this.el.overlayValLabel.textContent = e.target.value;
                 });
-                this.el.inpBgFile.addEventListener('change', (e) => this.handleBgFileUpload(e));
-                this.el.inpMusicFile.addEventListener('change', (e) => this.handleMusicFileUpload(e));
-                this.el.btnClearMusic.addEventListener('click', () => this.clearMusicFile());
+                this.el.inpBgFile?.addEventListener('change', (e) => this.handleBgFileUpload(e));
+                this.el.inpMusicFile?.addEventListener('change', (e) => this.handleMusicFileUpload(e));
+                this.el.btnClearMusic?.addEventListener('click', () => this.clearMusicFile());
 
                 this.el.btnExportCSV.addEventListener('click', () => this.exportCSV());
                 this.el.btnExportJSON.addEventListener('click', () => this.exportJSON());
@@ -1253,7 +1256,7 @@
                 this.el.btnSpin.disabled = true;
 
                 const target = avail[Math.floor(Math.random() * avail.length)];
-                const duration = 2600;
+                const duration = Math.max(0.5, Number(this.state.settings.spinDuration) || 2.6) * 1000;
                 const start = performance.now();
 
                 const tick = (now) => {
@@ -1400,7 +1403,6 @@
                         const ticketBadges = grp.winners.map(w => `
                             <div class="px-4 py-3 rounded-xl bg-gradient-to-b from-amber-300/20 to-amber-500/10 border border-amber-300/60 flex flex-col items-center justify-center min-w-[92px] sm:min-w-[110px] shadow-md">
                                 <span class="honors-ticket-num font-black text-2xl sm:text-3xl text-amber-300 tracking-wider leading-none" style="font-family: 'Montserrat', sans-serif;">${this.formatDigits(w.number)}</span>
-                                <span class="honors-ticket-time text-[11px] sm:text-xs text-amber-100/75 mt-1">${w.time || ''}</span>
                             </div>
                         `).join('');
 
@@ -1439,6 +1441,7 @@
                 this.el.inpSubtitle.value = s.subtitle || '';
                 this.el.inpMinNum.value = s.minNum || 1;
                 this.el.inpMaxNum.value = s.maxNum || 460;
+                this.el.inpSpinDuration.value = s.spinDuration ?? 2.6;
                 this.el.inpLogoUrl.value = s.logoUrl || '';
                 this.el.inpBgUrl.value = s.bgUrl || '';
                 this.el.inpMusicUrl.value = s.musicUrl || '';
@@ -1461,6 +1464,7 @@
                 s.subtitle = this.el.inpSubtitle.value.trim() || s.subtitle;
                 s.minNum = parseInt(this.el.inpMinNum.value, 10) || 1;
                 s.maxNum = parseInt(this.el.inpMaxNum.value, 10) || 460;
+                s.spinDuration = Math.max(0.5, Math.min(20, parseFloat(this.el.inpSpinDuration.value) || 2.6));
                 s.logoUrl = this.el.inpLogoUrl.value.trim();
                 s.bgUrl = this.el.inpBgUrl.value.trim();
                 s.musicUrl = this.normalizeAudioUrl(this.el.inpMusicUrl.value.trim());
