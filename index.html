@@ -130,7 +130,7 @@
         .font-gala {
             font-weight: 900;
             letter-spacing: -0.015em;
-            line-height: 1.2;
+            line-height: 1.4;
         }
 
         .number-font {
@@ -145,8 +145,15 @@
         }
 
         .gold-text {
+            display: inline-block;
+            padding-top: 0.28em;
+            padding-bottom: 0.14em;
+            padding-left: 0.05em;
+            padding-right: 0.05em;
+            line-height: 1.35;
             background: linear-gradient(180deg, #fffdf5 0%, #fef08a 38%, #f5d78e 62%, #d4af37 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             text-shadow: none;
             filter: none;
@@ -188,34 +195,6 @@
                 0 0 0 8px rgba(254, 240, 138, 0.9),
                 0 0 48px rgba(250, 204, 21, 0.38),
                 inset 0 0 32px rgba(254, 240, 138, 0.14);
-            transform: translateZ(0);
-        }
-
-        /* Velvet Crimson Glassmorphism Panel */
-        .gala-panel {
-            background: var(--panel-glass);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(212, 175, 55, 0.42);
-            box-shadow:
-                0 22px 55px rgba(0, 0, 0, 0.65),
-                0 0 28px rgba(107, 15, 26, 0.35),
-                inset 0 1px 0 rgba(245, 215, 142, 0.22);
-        }
-
-        /* Opulent Double Metallic Gold Frame for the 3-Digit Roller Box (ZERO Blur) */
-        .roller-gold-frame {
-            position: relative;
-            background: rgba(20, 4, 7, 0.96);
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
-            border: 2px solid #d4af37;
-            box-shadow:
-                0 22px 55px rgba(0, 0, 0, 0.88),
-                0 0 0 5px rgba(20, 4, 7, 0.96),
-                0 0 0 7px rgba(245, 215, 142, 0.8),
-                0 0 40px rgba(212, 175, 55, 0.25),
-                inset 0 0 28px rgba(245, 215, 142, 0.10);
             transform: translateZ(0);
         }
 
@@ -314,11 +293,6 @@
             border-color: #ffffff;
             color: #ffffff;
         }
-        .btn-gala-outline:hover {
-            background: rgba(107, 15, 26, 0.58);
-            border-color: #fef08a;
-            color: #fffdf5;
-        }
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -394,7 +368,7 @@
     <!-- Main Stage -->
     <main class="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-8 flex flex-col justify-center">
         <div class="text-center mb-5 sm:mb-7 mt-1">
-            <div class="inline-flex items-center gap-3 text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#f5d78e] font-bold mb-2">
+            <div class="inline-flex items-center gap-3 text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#f5d78e] font-bold mb-1">
                 <span class="w-8 sm:w-14 h-[1.5px] bg-gradient-to-r from-transparent to-[#d4af37]"></span>
                 <span id="stageEventSubtitle">WELDEX VINA • HAPPY NEW YEAR 2027</span>
                 <span class="w-8 sm:w-14 h-[1.5px] bg-gradient-to-l from-transparent to-[#d4af37]"></span>
@@ -1494,62 +1468,6 @@
                 this.renderAdminPrizes();
                 this.renderStage();
                 this.pushToFirebase(true);
-            }
-
-            renderAdminEmployees() {
-                const q = (document.getElementById("empSearchInput")?.value || "").toLowerCase().trim();
-                document.getElementById("empCountBadge").textContent = `Tổng: ${this.state.employees.length}`;
-                const list = this.state.employees.filter(e =>
-                    !q ||
-                    String(e.ticket).includes(q) ||
-                    (e.code || "").toLowerCase().includes(q) ||
-                    (e.name || "").toLowerCase().includes(q)
-                );
-                document.getElementById("adminEmpTableBody").innerHTML = list.slice(0, 150).map(e => `
-                    <tr class="hover:bg-white/5">
-                        <td class="tabular-nums px-4 py-2 font-bold text-[#fef08a]">${e.ticket}</td>
-                        <td class="px-4 py-2 font-semibold">${this.escapeHtml(e.code)}</td>
-                        <td class="px-4 py-2 font-medium text-white">${this.escapeHtml(e.name)}</td>
-                        <td class="px-4 py-2 text-[#f5d78e]/80">${this.escapeHtml(e.dept || "—")}</td>
-                    </tr>
-                `).join("");
-            }
-
-            importBulkEmployees() {
-                const raw = document.getElementById("bulkEmpInput").value.trim();
-                if (!raw) return this.showToast("Hãy dán danh sách trước!", "warning");
-                const map = new Map(this.state.employees.map(e => [Number(e.ticket), e]));
-                let added = 0;
-                raw.split(/\r?\n/).forEach(line => {
-                    const c = line.trim(); if (!c) return;
-                    const p = c.includes("|") ? c.split("|") : c.includes("\t") ? c.split("\t") : c.split(",");
-                    const ticket = parseInt((p[0] || "").trim(), 10);
-                    if (!isNaN(ticket)) {
-                        map.set(ticket, {
-                            ticket,
-                            code: (p[1] || `NV${String(ticket).padStart(3, "0")}`).trim(),
-                            name: (p[2] || `Nhân viên ${ticket}`).trim(),
-                            dept: (p[3] || "Toàn công ty").trim()
-                        });
-                        added++;
-                    }
-                });
-                this.state.employees = Array.from(map.values()).sort((a, b) => a.ticket - b.ticket);
-                document.getElementById("bulkEmpInput").value = "";
-                this.renderAdminEmployees();
-                this.pushToFirebase();
-                this.showToast(`Đã nhập ${added} nhân viên!`, "success");
-            }
-
-            generateDefaultEmployees() {
-                this.state.employees = createDefaultEmployees(this.state.settings.minNum, this.state.settings.maxNum);
-                this.renderAdminEmployees();
-                this.pushToFirebase();
-                this.showToast("Đã tạo danh sách nhân viên mẫu 1–460!", "success");
-            }
-
-            downloadSampleCsv() {
-                this.triggerDownload("\uFEFFSoPhieu,MaNV,HoTen,PhongBan\n1,NV001,Nguyễn Văn An,Kinh doanh\n2,NV002,Trần Thị Bình,Kế toán\n", "mau_nhan_vien.csv");
             }
 
             renderAdminWinners() {
