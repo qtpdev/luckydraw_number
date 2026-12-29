@@ -1075,12 +1075,19 @@
 
             async initFirebase() {
                 try {
-                    if (typeof __firebase_config === 'undefined') {
-                        this.setCloudBadge('offline', 'Chế độ cục bộ (Backup đã nạp)');
-                        return;
-                    }
-                    const firebaseConfig = JSON.parse(__firebase_config);
-                    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+                    const fallbackConfig = {
+                        apiKey: "AIzaSyBwaBobnzjxQx4wJLPot3tC2faxMFa5cxA",
+                        authDomain: "luckydraw-ed098.firebaseapp.com",
+                        projectId: "luckydraw-ed098",
+                        storageBucket: "luckydraw-ed098.firebasestorage.app",
+                        messagingSenderId: "472667984788",
+                        appId: "1:472667984788:web:15e356b952e978f031f581",
+                        measurementId: "G-J0WBY2K85V"
+                    };
+                    const firebaseConfig = (typeof __firebase_config !== 'undefined')
+                        ? JSON.parse(__firebase_config)
+                        : fallbackConfig;
+                    const appId = typeof __app_id !== 'undefined' ? __app_id : 'luckydraw-ed098';
                     const app = initializeApp(firebaseConfig);
                     const auth = getAuth(app);
                     this.db = getFirestore(app);
