@@ -266,14 +266,54 @@
                 font-size: clamp(1.3rem, 1.7vw, 2.7rem);
             }
             #winnerModalCard {
-                width: 96vw;
-                height: 92vh;
-                max-width: 96vw;
-                max-height: 92vh;
-                padding: 2.5rem 4rem;
+                width: 98vw;
+                height: 95vh;
+                max-width: 98vw;
+                max-height: 95vh;
+                padding: 1.5rem 2.5rem;
                 display: flex;
                 align-items: center;
                 justify-content: center;
+            }
+            #winnerModalCard > div {
+                width: 100%;
+                max-width: 96vw;
+                height: 100%;
+                margin: 0 auto;
+                justify-content: space-between;
+                align-items: center;
+                gap: 2vw;
+            }
+            #winnerPrizeImgWrap,
+            #winnerPrizeImgWrapLeft {
+                width: min(27vw, 760px);
+                height: min(74vh, 720px);
+                padding: 0.75rem;
+                border-width: 3px;
+                box-shadow: 0 0 48px rgba(244, 208, 111, 0.32), 0 20px 56px rgba(0, 0, 0, 0.7);
+            }
+            #winnerPrizeImg,
+            #winnerPrizeImgLeft {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+            #winnerNumber {
+                font-size: clamp(5.5rem, min(14vw, 30vh), 20rem) !important;
+                line-height: 1 !important;
+            }
+            #winnerTier {
+                font-size: clamp(1.8rem, 2.35vw, 3.8rem);
+                line-height: 1.35;
+            }
+            #winnerPrizeName {
+                font-size: clamp(2rem, 2.65vw, 4.2rem);
+                line-height: 1.35;
+            }
+            #btnKeepWinner,
+            #btnCancelWinner {
+                font-size: clamp(1.25rem, 1.6vw, 2.4rem);
+                padding: 0.9rem 2.8rem;
             }
             #winnerModalCard > div {
                 width: 100%;
