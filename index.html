@@ -7,748 +7,606 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
+            --bg-overlay: 0.48;
             --gold-1: #fff6c9;
             --gold-2: #f4d06f;
-            --gold-3: #d4a024;
-            --crimson-dark: #42040a;
-            --crimson-mid: #7a0914;
-            --crimson-bright: #a80d1d;
+            --gold-3: #d4a02c;
+            --red-deep: #3d0409;
+            --red-panel: rgba(70, 5, 11, 0.82);
         }
 
         * {
             box-sizing: border-box;
         }
 
-        html, body {
+        body {
             margin: 0;
-            padding: 0;
-            width: 100%;
-            min-height: 100vh;
-            font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at 50% 25%, #b80f20 0%, #7d0814 55%, #3d0308 100%);
+            font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+            background: #2b0206;
             color: #fff8e7;
+            min-height: 100vh;
             overflow-x: hidden;
         }
 
-        /* Background layer */
-        #bgImageLayer {
+        /* Background Layer */
+        #bgLayer {
             position: fixed;
             inset: 0;
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            z-index: 0;
-            pointer-events: none;
+            z-index: -2;
+            transition: background-image 0.35s ease;
         }
 
-        #bgOverlay {
+        #bgOverlayLayer {
             position: fixed;
             inset: 0;
-            background: linear-gradient(135deg, rgba(168, 13, 29, 0.38) 0%, rgba(110, 6, 16, 0.32) 50%, rgba(56, 3, 8, 0.42) 100%);
-            z-index: 1;
+            background: radial-gradient(circle at 50% 20%, rgba(130, 12, 20, 0.35), rgba(30, 2, 5, 0.9));
+            opacity: var(--bg-overlay);
+            z-index: -1;
             pointer-events: none;
         }
 
-        #confettiCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 45;
-            pointer-events: none;
-        }
-
-        .panel-royal {
-            background: linear-gradient(160deg, rgba(138, 12, 24, 0.82) 0%, rgba(78, 6, 14, 0.88) 100%);
-            border: 1.5px solid rgba(244, 208, 111, 0.48);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 246, 201, 0.25);
-            backdrop-filter: blur(8px);
-        }
-
+        /* Typography & Gold Gradients (Safe padding so Vietnamese diacritics never clip) */
         .gold-text {
-            background: linear-gradient(180deg, #fff6c9 0%, #f4d06f 48%, #c98f12 100%);
+            background: linear-gradient(180deg, #fffbe2 0%, #f7d97a 48%, #c9921f 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
-            padding-top: 0.12em;
-            padding-bottom: 0.12em;
-            display: inline-block;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
         }
 
-        .btn-gold {
-            background: linear-gradient(180deg, #fff0a8 0%, #f4c84c 52%, #c98f12 100%);
-            color: #3d0308;
-            border: 1px solid #fff6c9;
-            box-shadow: 0 8px 25px rgba(212, 160, 36, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-            transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+        #mainSubtitle {
+            line-height: 1.5;
+            padding: 0.25rem 0.5rem 0.1rem;
         }
-        .btn-gold:hover:not(:disabled) {
-            filter: brightness(1.06);
-            transform: translateY(-1px);
-            box-shadow: 0 12px 30px rgba(244, 208, 111, 0.55);
+
+        #mainTitle {
+            font-family: 'Montserrat', 'Be Vietnam Pro', sans-serif;
+            line-height: 1.38;
+            padding: 0.35rem 0.75rem 0.55rem;
+            letter-spacing: 0.04em;
         }
-        .btn-gold:active:not(:disabled) {
-            transform: translateY(1px) scale(0.99);
+
+        .glass-panel {
+            background: var(--red-panel);
+            border: 1.5px solid rgba(244, 208, 111, 0.38);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 246, 201, 0.2);
+            backdrop-filter: blur(8px);
         }
-        .btn-gold:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
+
+        /* Reel Stage */
+        .reel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(0.75rem, 1.8vw, 2rem);
+            width: 94%;
+            max-width: 100%;
+            margin: 0 auto;
         }
 
         .reel-box {
-            background: linear-gradient(180deg, #2b0206 0%, #59060e 50%, #2b0206 100%);
-            border: 2px solid rgba(244, 208, 111, 0.72);
-            box-shadow: inset 0 10px 28px rgba(0, 0, 0, 0.75), 0 10px 25px rgba(0, 0, 0, 0.45);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: clamp(0.9rem, 1.6vw, 1.75rem);
+            background: linear-gradient(180deg, #2d0206 0%, #5c0810 48%, #260105 100%);
+            border: 2.5px solid rgba(244, 208, 111, 0.65);
+            box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.75), 0 14px 36px rgba(0, 0, 0, 0.55);
+            overflow: hidden;
+            position: relative;
         }
 
         .reel-digit {
             font-family: 'Montserrat', sans-serif;
             font-weight: 900;
+            font-size: clamp(3.5rem, min(14vw, 24vh), 18rem);
             line-height: 1;
-            font-variant-numeric: tabular-nums;
+            user-select: none;
         }
 
-        #winNumber {
-            font-family: 'Montserrat', sans-serif !important;
-            font-weight: 900 !important;
-            letter-spacing: 0.04em;
-            line-height: 1;
-            background: linear-gradient(180deg, #fffbe0 0%, #f7d560 45%, #c98e10 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 6px 0 rgba(70, 12, 0, 0.85)) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.6));
+        /* Gold Spin Button */
+        .btn-gold {
+            background: linear-gradient(180deg, #fff2b2 0%, #f1c44b 50%, #c88e1b 100%);
+            color: #3a0408;
+            border: 2px solid #fff6c9;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 24px rgba(244, 208, 111, 0.35);
+            transition: transform 0.15s ease, filter 0.15s ease;
         }
 
-        /* Ultra-wide LED Screen (8m x 3m, e.g. 2560x960 / 8000x3000) */
-        @media (min-aspect-ratio: 2/1) {
+        .btn-gold:hover:not(:disabled) {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+        }
+
+        .btn-gold:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .btn-gold:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Stage Prize Image */
+        #stagePrizeImgWrap {
+            height: clamp(190px, 42vh, 520px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(25, 2, 5, 0.52);
+            border: 1px solid rgba(244, 208, 111, 0.25);
+            border-radius: 1.25rem;
+            padding: 1rem;
+        }
+
+        #stagePrizeImg {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6));
+        }
+
+        /* Winner Popup Layout */
+        #winnerModalCard {
+            width: min(94vw, 1380px);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* History Popup Ultra-wide */
+        #historyDrawerCard {
+            width: 94vw;
+            height: 90vh;
+            max-width: 94vw;
+            max-height: 90vh;
+        }
+
+        /* Admin Modal Scaling */
+        #adminModalCard {
+            width: min(95vw, 1440px);
+            height: min(90vh, 960px);
+        }
+
+        /* Confetti Canvas */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 90;
+        }
+
+        /* LED Ultra-wide Optimization (aspect ratio >= 2.1 or large width) */
+        @media (min-width: 1920px) {
             header {
-                padding: 1.4vh 2vw !important;
+                padding: 1rem 2rem;
             }
-            #headerLogoWrap {
-                width: 7.6vh !important;
-                height: 7.6vh !important;
-                min-width: 7.6vh !important;
-                min-height: 7.6vh !important;
-                aspect-ratio: 1 / 1 !important;
+            #brandNameText {
+                font-size: clamp(1.1rem, 1.3vw, 2rem);
             }
-            #headerLogoWrap + div {
-                overflow: visible !important;
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 0.4vh !important;
-            }
-            #brandSubtitle {
-                font-size: clamp(1rem, 2.2vh, 8rem) !important;
-                line-height: 1.25 !important;
-                white-space: nowrap !important;
-            }
-            #fbBadgeDot {
-                width: 1.2vh !important;
-                height: 1.2vh !important;
-            }
-            #fbBadgeText {
-                font-size: clamp(0.9rem, 1.8vh, 6rem) !important;
-                line-height: 1.25 !important;
-                white-space: nowrap !important;
-            }
-            header button {
-                font-size: clamp(0.95rem, 2vh, 7rem) !important;
-                padding: 1.1vh 1.5vw !important;
-                border-radius: 1.2vh !important;
-            }
-            #historyCountBadge {
-                font-size: clamp(0.85rem, 1.7vh, 5.5rem) !important;
-                padding: 0.25vh 0.65vw !important;
+            #syncStatusText {
+                font-size: clamp(0.8rem, 0.9vw, 1.35rem);
             }
             #mainSubtitle {
-                font-size: clamp(1rem, 2.2vh, 8rem) !important;
-                line-height: 1.3 !important;
-                margin-bottom: 0.5vh !important;
+                font-size: clamp(1rem, 1.2vw, 2rem);
             }
             #mainTitle {
-                font-size: clamp(2rem, 4.8vh, 14rem) !important;
-                line-height: 1.2 !important;
-                padding-top: 0.12em !important;
-                padding-bottom: 0.12em !important;
-                overflow: visible !important;
-            }
-            #stageWrap {
-                gap: 2vw !important;
-                padding: 1.6vh 2vw 2.4vh !important;
-            }
-            label[for="prizeSelect"] {
-                font-size: clamp(0.95rem, 2vh, 7rem) !important;
-                margin-bottom: 0.8vh !important;
-            }
-            #prizeSelect {
-                font-size: clamp(1rem, 2.2vh, 7.5rem) !important;
-                padding: 1.1vh 1.2vw !important;
-                border-radius: 1.2vh !important;
-            }
-            #stagePrizeTier {
-                font-size: clamp(0.95rem, 2.2vh, 7.5rem) !important;
-                padding: 0.7vh 1.8vw !important;
-                margin-bottom: 1.4vh !important;
+                font-size: clamp(2.4rem, 3.3vw, 5.2rem);
             }
             #stagePrizeImgWrap {
-                height: 46vh !important;
-                max-height: 48vh !important;
-                width: 100% !important;
-                padding: 1.2vh !important;
+                height: 46vh;
             }
-            #stagePrizeImg {
-                width: 100% !important;
-                height: 100% !important;
-                max-width: 100% !important;
-                max-height: 100% !important;
-                object-fit: contain !important;
+            #spinBtn {
+                margin-top: 2.25rem;
+                padding: 1.25rem 3.75rem;
+                font-size: clamp(1.35rem, 1.9vw, 3rem);
             }
-            #stagePrizeName {
-                font-size: clamp(1.5rem, 3.6vh, 11rem) !important;
-                line-height: 1.22 !important;
-                margin-top: 1.4vh !important;
+            #spinHintText {
+                margin-top: 1.1rem;
+                font-size: clamp(0.95rem, 1.05vw, 1.6rem);
             }
-            #stagePrizeStatus {
-                font-size: clamp(1rem, 2.2vh, 7.5rem) !important;
-                margin-top: 0.8vh !important;
+            #adminPrizeList input {
+                font-size: 0.95rem;
+                padding: 0.65rem 0.75rem;
             }
-            #progressLabel, #progressCount {
-                font-size: clamp(1rem, 2.1vh, 7rem) !important;
+        }
+
+        /* 8m x 3m Ultra-Wide LED Optimization (2.67:1 aspect ratio) */
+        @media (min-aspect-ratio: 22/10) {
+            header {
+                padding: 0.75rem 2.25rem;
             }
-            #progressBar {
-                height: 100% !important;
+            main {
+                max-width: 97vw;
+                padding: 0.75rem 1.5rem 1.25rem;
+                gap: 1rem;
             }
-            #progressBar:parent,
-            .w-full.h-2\.5.rounded-full {
-                height: 1.6vh !important;
+            #mainSubtitle {
+                font-size: clamp(0.95rem, 1.05vw, 1.8rem);
             }
-            .grid.grid-cols-3.max-w-3xl {
-                max-width: 94% !important;
-                width: 94% !important;
-                gap: 1.8vw !important;
+            #mainTitle {
+                font-size: clamp(2.1rem, 2.8vw, 4.6rem);
+                padding: 0.15rem 0.5rem 0.25rem;
             }
-            .reel-box {
-                height: 42vh !important;
-                border-radius: 2.2vh !important;
-                overflow: hidden !important;
+            #stagePrizeImgWrap {
+                height: 44vh;
+            }
+            .reel-grid {
+                width: 88%;
+                gap: 1.6vw;
             }
             .reel-digit {
-                font-size: clamp(5rem, 24vh, 15vw) !important;
+                font-size: clamp(4rem, min(12vw, 22vh), 16rem);
             }
-            #btnSpin {
-                font-size: clamp(1.3rem, 3.5vh, 10rem) !important;
-                padding: 2vh 4.6vw !important;
-                border-radius: 2vh !important;
-                margin-top: 2.2vh !important;
+            #spinBtn {
+                margin-top: 1.25rem;
+                padding: 1rem 3.25rem;
+                font-size: clamp(1.25rem, 1.6vw, 2.5rem);
             }
-            #spinHint {
-                font-size: clamp(1rem, 2.2vh, 7.5rem) !important;
-                margin-top: 1.4vh !important;
-                line-height: 1.4 !important;
-            }
-            #rangeBadge, #availBadge {
-                font-size: clamp(1rem, 2.2vh, 7.5rem) !important;
-                padding: 0.7vh 1.6vw !important;
-            }
-            section.lg\:col-span-7 {
-                gap: 2.8vh !important;
-            }
-            section.lg\:col-span-7 > .flex.flex-col.items-center.gap-2 {
-                gap: 1.4vh !important;
-                margin-top: 1vh !important;
-            }
-            #spinHint, #rangeBadge, #availBadge {
-                font-size: clamp(1rem, 2.2vh, 7.5rem) !important;
-            }
-            #rangeBadge, #availBadge {
-                padding: 0.7vh 1.6vw !important;
-            }
-
-            /* Winner Modal Ultra-wide */
             #winnerModalCard {
-                width: 92vw !important;
-                max-width: 92vw !important;
-                padding: 3.5vh 3vw 3vh !important;
-                border-radius: 2.4vh !important;
-                gap: 2.5vh !important;
+                width: 86vw;
+                max-width: 86vw;
+                max-height: 88vh;
+                padding: 2.25rem 3rem;
             }
-            #winnerRibbon {
-                font-size: clamp(1.1rem, 2.6vh, 9rem) !important;
-                padding: 1.1vh 3vw !important;
-            }
-            #winNumberLabel {
-                font-size: clamp(1rem, 2.3vh, 8rem) !important;
-            }
-            #winNumber {
-                font-size: clamp(5.5rem, 25vh, 66rem) !important;
-            }
-            #winTime {
-                font-size: clamp(0.95rem, 2vh, 7rem) !important;
-            }
-            #winPrizeTier {
-                font-size: clamp(0.95rem, 2.2vh, 7.5rem) !important;
-                padding: 0.7vh 1.8vw !important;
-                margin-bottom: 1.4vh !important;
-            }
-            #winPrizeName {
-                font-size: clamp(1.6rem, 4vh, 12rem) !important;
-                line-height: 1.22 !important;
-            }
-            #winPrizeImgWrap {
-                width: 22vw !important;
-                min-width: 22vw !important;
-                height: 44vh !important;
-                max-height: 46vh !important;
-                padding: 1.6vh !important;
-                margin-left: 1vw !important;
-                flex-shrink: 0 !important;
-                display: flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-            }
-            #winPrizeImg {
-                width: 100% !important;
-                height: 100% !important;
-                max-width: 100% !important;
-                max-height: 100% !important;
-                object-fit: contain !important;
-                display: block !important;
-            }
-            #btnCancelWin, #btnConfirmWin {
-                font-size: clamp(1.1rem, 2.4vh, 8rem) !important;
-                padding: 1.4vh 3vw !important;
-                border-radius: 1.4vh !important;
-            }
-
-            /* Admin Modal Ultra-wide */
-            #adminModalCard {
-                width: 94vw !important;
-                max-width: 94vw !important;
-                max-height: 92vh !important;
-                border-radius: 2.2vh !important;
-            }
-            #adminModalCard h2 {
-                font-size: clamp(1.3rem, 3vh, 7.5rem) !important;
-            }
-            #adminModalCard label,
-            #adminModalCard p,
-            #adminModalCard button,
-            #adminModalCard input,
-            #adminModalCard select,
-            #adminPrizeList input {
-                font-size: clamp(0.95rem, 2vh, 5rem) !important;
-                line-height: 1.3 !important;
-            }
-            #adminModalCard input,
-            #adminModalCard select,
-            #adminPrizeList input {
-                padding: 1.2vh 1.1vw !important;
-            }
-
-            /* History Popup Ultra-wide (LED 8m x 3m) */
             #historyDrawerCard {
-                width: 94vw !important;
-                max-width: 94vw !important;
-                height: 90vh !important;
-                max-height: 90vh !important;
-                border-radius: 2.6vh !important;
-                border-width: 0.35vh !important;
+                width: 94vw;
+                height: 88vh;
+                max-width: 94vw;
+                max-height: 88vh;
             }
-            #historyDrawerCard > div:first-child {
-                padding: 2.2vh 2.8vw !important;
-            }
-            #historyDrawerCard h2 {
-                font-size: clamp(1.6rem, 3.8vh, 10rem) !important;
-                line-height: 1.2 !important;
-            }
-            #historyDrawerCard p {
-                font-size: clamp(1rem, 2.2vh, 5.5rem) !important;
-                margin-top: 0.4vh !important;
-            }
-            #btnCloseHistory {
-                width: 6.5vh !important;
-                height: 6.5vh !important;
-                font-size: clamp(1.2rem, 2.8vh, 7rem) !important;
-                border-radius: 1.4vh !important;
-            }
-            #historyDrawerList {
-                padding: 2.4vh 2.8vw !important;
-                gap: 2.4vh !important;
-            }
-            #historyDrawerList > div {
-                padding: 2.2vh 2.2vw !important;
-                border-radius: 2vh !important;
-                gap: 2vw !important;
-                border-width: 0.2vh !important;
-            }
-            .honors-group-img {
-                width: 18vh !important;
-                height: 18vh !important;
-                padding: 1.2vh !important;
-                border-radius: 1.8vh !important;
-            }
-            .honors-group-tier {
-                font-size: clamp(1rem, 2.2vh, 5.5rem) !important;
-                padding: 0.5vh 1.4vw !important;
-                margin-bottom: 0.8vh !important;
-            }
-            .honors-group-name {
-                font-size: clamp(1.5rem, 3.2vh, 8.5rem) !important;
-                line-height: 1.22 !important;
-            }
-            .honors-group-count {
-                font-size: clamp(1rem, 2.2vh, 5.5rem) !important;
-                margin-top: 0.8vh !important;
-            }
-            .honors-ticket-num {
-                font-size: clamp(2rem, 4.8vh, 13rem) !important;
-            }
-            .honors-ticket-time {
-                font-size: clamp(0.85rem, 1.8vh, 4.5rem) !important;
-                margin-top: 0.4vh !important;
-            }
-            #historyDrawerList .min-w-\[92px\] {
-                min-width: 9vw !important;
-                padding: 1.6vh 1.6vw !important;
-                border-radius: 1.6vh !important;
-                border-width: 0.25vh !important;
-            }
-            #toast {
-                font-size: clamp(0.95rem, 1.9vh, 4.5rem) !important;
-                padding: 1.4vh 2.4vw !important;
+            #adminModalCard {
+                width: 92vw;
+                height: 88vh;
+                max-width: 92vw;
+                max-height: 88vh;
             }
         }
     </style>
 </head>
-<body class="relative flex flex-col justify-between">
-    <!-- Background Layers -->
-    <div id="bgImageLayer"></div>
-    <div id="bgOverlay"></div>
+<body>
+    <div id="bgLayer"></div>
+    <div id="bgOverlayLayer"></div>
     <canvas id="confettiCanvas"></canvas>
 
-    <!-- Hidden Looping Background Music Player -->
-    <audio id="localAudioPlayer" loop preload="auto" class="hidden"></audio>
+    <!-- Hidden Audio Element (Loop enabled) -->
+    <audio id="bgAudio" loop preload="auto"></audio>
 
-    <!-- Main App Container -->
-    <div class="relative z-10 flex flex-col min-h-screen w-full">
-        <!-- Header -->
-        <header class="w-full px-4 sm:px-6 py-3 flex items-center justify-between gap-3 border-b border-amber-300/25 bg-black/20 backdrop-blur-sm">
-            <div class="flex items-center gap-3 min-w-0">
-                <div id="headerLogoWrap" class="w-11 h-11 sm:w-12 sm:h-12 aspect-square rounded-xl bg-white/95 p-1 flex items-center justify-center border border-amber-300/60 shadow-lg shrink-0">
-                    <img id="headerLogo" src="" alt="Logo" class="w-full h-full object-contain rounded-lg" onerror="this.src='https://placehold.co/120x120/ffffff/7a0914?text=WELDEX'">
-                </div>
-                <div class="min-w-0">
-                    <div id="brandSubtitle" class="text-xs sm:text-sm font-bold text-amber-200 tracking-wider uppercase truncate">Weldex Vina • Happy New Year 2027</div>
-                    <div class="flex items-center gap-1.5 mt-0.5">
-                        <span id="fbBadgeDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                        <span id="fbBadgeText" class="text-[11px] sm:text-xs text-amber-100/85">Đang kết nối...</span>
-                    </div>
+    <!-- Header -->
+    <header class="w-full px-4 md:px-8 py-3 flex items-center justify-between gap-4 border-b border-amber-300/25 bg-black/35 backdrop-blur-md sticky top-0 z-30">
+        <div class="flex items-center gap-3 min-w-0">
+            <img id="headerLogo" src="" alt="Logo" class="w-11 h-11 md:w-14 md:h-14 rounded-xl object-contain bg-white/95 p-1 border border-amber-300/70 shrink-0 shadow-lg">
+            <div class="min-w-0">
+                <div id="brandNameText" class="text-sm md:text-lg font-extrabold text-amber-200 truncate">WELDEX VINA • HAPPY NEW YEAR 2027</div>
+                <div class="flex items-center gap-2 text-xs text-amber-100/85">
+                    <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block shrink-0"></span>
+                    <span id="syncStatusText" class="truncate">Đang kết nối Cloud...</span>
                 </div>
             </div>
-
-            <div class="flex items-center gap-2 shrink-0 flex-wrap justify-end">
-                <button id="btnFullscreen" type="button" class="px-3 py-2 rounded-xl bg-black/35 hover:bg-black/50 border border-amber-300/35 text-xs sm:text-sm font-semibold text-amber-100 transition flex items-center gap-1.5">
-                    <span>⛶</span><span class="hidden md:inline">Toàn màn hình</span>
-                </button>
-                <button id="btnAudio" type="button" class="px-3 py-2 rounded-xl bg-black/35 hover:bg-black/50 border border-amber-300/35 text-xs sm:text-sm font-semibold text-amber-100 transition flex items-center gap-1.5">
-                    <span id="audioIcon">🔇</span><span class="hidden sm:inline" id="audioLabel">Âm thanh</span>
-                </button>
-                <button id="btnHistory" type="button" class="px-3 py-2 rounded-xl bg-black/35 hover:bg-black/50 border border-amber-300/35 text-xs sm:text-sm font-semibold text-amber-100 transition flex items-center gap-1.5">
-                    <span>🏆</span><span>Vinh danh</span>
-                    <span id="historyCountBadge" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-red-950 font-extrabold text-[11px]">0</span>
-                </button>
-                <button id="btnAdmin" type="button" class="px-3 py-2 rounded-xl bg-black/35 hover:bg-black/50 border border-amber-300/35 text-xs sm:text-sm font-semibold text-amber-100 transition flex items-center gap-1.5">
-                    <span>⚙</span><span class="hidden sm:inline">Quản trị</span>
-                </button>
-            </div>
-        </header>
-
-        <!-- Title Banner -->
-        <div class="w-full text-center px-4 pt-5 pb-3 sm:pt-6 sm:pb-4 overflow-visible">
-            <div id="mainSubtitle" class="text-xs sm:text-sm md:text-base font-semibold tracking-[0.22em] text-amber-200 uppercase drop-shadow leading-relaxed">Year End Party &amp; Gala Dinner</div>
-            <h1 id="mainTitle" class="text-2xl sm:text-4xl md:text-5xl font-black tracking-wide uppercase gold-text mt-1 leading-tight">CHƯƠNG TRÌNH QUAY SỐ MAY MẮN</h1>
         </div>
 
-        <!-- Main Stage -->
-        <main id="stageWrap" class="flex-1 w-full max-w-[96vw] mx-auto px-3 sm:px-6 pb-6 pt-2 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
-            <!-- Left Panel: Prize Display -->
-            <section class="lg:col-span-5 panel-royal rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
-                <div>
-                    <label for="prizeSelect" class="block text-xs font-bold uppercase tracking-wider text-amber-200 mb-1.5">• Giải thưởng đang quay</label>
-                    <select id="prizeSelect" class="w-full rounded-xl bg-black/45 border border-amber-300/45 text-amber-50 text-sm sm:text-base font-semibold px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-300"></select>
+        <div class="flex items-center gap-2 md:gap-3 shrink-0">
+            <button id="btnFullscreen" type="button" class="px-3 md:px-4 py-2 rounded-xl bg-black/45 hover:bg-black/65 border border-amber-300/35 text-xs md:text-sm font-semibold text-amber-100 transition">
+                ⛶ Toàn màn hình
+            </button>
+            <button id="btnAudioToggle" type="button" class="px-3 md:px-4 py-2 rounded-xl bg-black/45 hover:bg-black/65 border border-amber-300/35 text-xs md:text-sm font-semibold text-amber-100 transition">
+                🔇 Âm thanh
+            </button>
+            <button id="btnHistory" type="button" class="px-3 md:px-4 py-2 rounded-xl bg-black/45 hover:bg-black/65 border border-amber-300/45 text-xs md:text-sm font-bold text-amber-200 transition flex items-center gap-2">
+                🏆 Vinh danh <span id="historyCountBadge" class="px-2 py-0.5 rounded-full bg-amber-400 text-red-950 text-xs font-black">0</span>
+            </button>
+            <button id="btnAdmin" type="button" class="px-3 md:px-4 py-2 rounded-xl bg-black/45 hover:bg-black/65 border border-amber-300/35 text-xs md:text-sm font-semibold text-amber-100 transition">
+                ⚙ Quản trị
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="w-full max-w-[96vw] mx-auto px-2 md:px-4 py-4 md:py-6 flex flex-col gap-4 md:gap-6">
+        <!-- Titles -->
+        <div class="text-center">
+            <div id="mainSubtitle" class="text-xs md:text-base lg:text-lg font-bold tracking-[0.22em] text-amber-100/90 uppercase">
+                YEAR END PARTY 2026 &amp; HAPPY NEW YEAR 2027
+            </div>
+            <h1 id="mainTitle" class="gold-text text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-wide">
+                CHƯƠNG TRÌNH QUAY SỐ MAY MẮN
+            </h1>
+        </div>
+
+        <!-- 2-Column Stage -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-6 items-stretch">
+            <!-- Left: Prize Display -->
+            <section class="lg:col-span-5 glass-panel rounded-3xl p-4 md:p-6 flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                    <label for="prizeSelect" class="block text-xs md:text-sm font-bold tracking-wider text-amber-300 uppercase">
+                        • Giải thưởng đang quay
+                    </label>
+                    <select id="prizeSelect" class="w-full rounded-xl bg-black/55 border border-amber-300/45 px-3 md:px-4 py-2.5 md:py-3 text-sm md:text-base font-bold text-amber-50 focus:outline-none focus:border-amber-300"></select>
                 </div>
 
-                <div class="flex-1 flex flex-col items-center justify-center bg-black/25 border border-amber-300/25 rounded-2xl p-4 text-center">
-                    <span id="stagePrizeTier" class="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-red-950 font-extrabold text-xs uppercase tracking-wider shadow mb-3">Giải thưởng</span>
-                    <div id="stagePrizeImgWrap" class="w-full h-48 sm:h-56 md:h-64 flex items-center justify-center bg-black/20 rounded-xl p-2 overflow-hidden">
-                        <img id="stagePrizeImg" src="" alt="Giải thưởng" class="max-w-full max-h-full object-contain drop-shadow-xl" onerror="this.src='https://placehold.co/500x350/42040a/f4d06f?text=Giai+Thuong'">
+                <div class="flex flex-col items-center gap-3 my-auto">
+                    <span id="stagePrizeTier" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-red-950 font-black text-xs md:text-sm uppercase tracking-wider shadow-lg">
+                        PHẦN THƯỞNG
+                    </span>
+
+                    <div id="stagePrizeImgWrap" class="w-full">
+                        <img id="stagePrizeImg" src="" alt="Prize" onerror="this.src='https://placehold.co/480x360/42040a/f4d06f?text=Gift'">
                     </div>
-                    <h2 id="stagePrizeName" class="text-lg sm:text-2xl font-extrabold text-amber-100 mt-3 leading-snug">Tên giải thưởng</h2>
-                    <div id="stagePrizeStatus" class="text-xs sm:text-sm text-amber-200/80 mt-1">Sẵn sàng trao thưởng</div>
+
+                    <div class="text-center space-y-1 px-2">
+                        <h2 id="stagePrizeName" class="text-lg md:text-2xl lg:text-3xl font-extrabold text-amber-100 leading-snug">
+                            Đang tải giải thưởng...
+                        </h2>
+                        <div id="stagePrizeStatus" class="text-xs md:text-sm font-medium text-amber-200/80">
+                            Sẵn sàng trao thưởng
+                        </div>
+                    </div>
                 </div>
 
-                <div>
-                    <div class="flex items-center justify-between text-xs sm:text-sm text-amber-100/90 font-semibold mb-1.5">
-                        <span id="progressLabel">Còn lại</span>
-                        <span id="progressCount" class="text-amber-300 font-bold">0 / 0 phần</span>
+                <div class="space-y-2 pt-2 border-t border-amber-300/20">
+                    <div class="flex items-center justify-between text-xs md:text-sm font-bold text-amber-200">
+                        <span>Còn lại</span>
+                        <span id="stagePrizeRemain">0 / 0 phần</span>
                     </div>
-                    <div class="w-full h-2.5 rounded-full bg-black/45 overflow-hidden border border-amber-300/30">
-                        <div id="progressBar" class="h-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 transition-all duration-500" style="width: 100%"></div>
+                    <div class="w-full h-2.5 rounded-full bg-black/50 overflow-hidden border border-amber-300/25">
+                        <div id="stagePrizeProgress" class="h-full rounded-full bg-gradient-to-r from-amber-300 to-yellow-500 transition-all duration-300" style="width: 100%;"></div>
                     </div>
                 </div>
             </section>
 
-            <!-- Right Panel: Lucky Draw Spinner -->
-            <section class="lg:col-span-7 panel-royal rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center gap-5 sm:gap-6">
-                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-                    <span id="rangeBadge" class="px-3 py-1 rounded-full bg-black/45 border border-amber-300/40 text-xs sm:text-sm font-semibold text-amber-100">Dải số: 1 → 460</span>
-                    <span id="availBadge" class="px-3 py-1 rounded-full bg-black/45 border border-amber-300/40 text-xs sm:text-sm font-semibold text-amber-300">Còn 455 số khả dụng</span>
+            <!-- Right: Reel & Spin Control -->
+            <section class="lg:col-span-7 glass-panel rounded-3xl p-4 md:p-8 flex flex-col items-center justify-center gap-6">
+                <div class="flex flex-wrap items-center justify-center gap-3 text-xs md:text-sm font-bold">
+                    <span id="rangeLabel" class="px-4 py-1.5 rounded-full bg-black/50 border border-amber-300/35 text-amber-100">
+                        Dải số: 1 → 460
+                    </span>
+                    <span id="availableLabel" class="px-4 py-1.5 rounded-full bg-black/50 border border-amber-300/35 text-amber-300">
+                        Còn 460 số khả dụng
+                    </span>
+                    <span id="durationBadge" class="px-4 py-1.5 rounded-full bg-black/50 border border-emerald-400/40 text-emerald-300">
+                        Thời gian quay: 20s
+                    </span>
                 </div>
 
-                <!-- 3 Reels -->
-                <div class="w-full grid grid-cols-3 gap-3 sm:gap-5 max-w-3xl mx-auto">
-                    <div class="reel-box rounded-2xl h-36 sm:h-48 md:h-56 flex items-center justify-center">
-                        <span id="reel0" class="reel-digit text-6xl sm:text-8xl md:text-9xl gold-text">0</span>
-                    </div>
-                    <div class="reel-box rounded-2xl h-36 sm:h-48 md:h-56 flex items-center justify-center">
-                        <span id="reel1" class="reel-digit text-6xl sm:text-8xl md:text-9xl gold-text">0</span>
-                    </div>
-                    <div class="reel-box rounded-2xl h-36 sm:h-48 md:h-56 flex items-center justify-center">
-                        <span id="reel2" class="reel-digit text-6xl sm:text-8xl md:text-9xl gold-text">0</span>
-                    </div>
+                <div class="reel-grid my-2">
+                    <div class="reel-box"><span id="reel0" class="reel-digit gold-text">0</span></div>
+                    <div class="reel-box"><span id="reel1" class="reel-digit gold-text">0</span></div>
+                    <div class="reel-box"><span id="reel2" class="reel-digit gold-text">0</span></div>
                 </div>
 
-                <div class="flex flex-col items-center gap-2 w-full">
-                    <button id="btnSpin" type="button" class="btn-gold px-10 sm:px-14 py-4 rounded-2xl font-black text-lg sm:text-2xl tracking-wider uppercase cursor-pointer">
+                <div class="flex flex-col items-center gap-3 mt-2">
+                    <button id="spinBtn" type="button" class="btn-gold px-10 md:px-14 py-3.5 md:py-4 rounded-2xl text-lg md:text-2xl font-black uppercase tracking-wider">
                         ▶ QUAY SỐ MAY MẮN
                     </button>
-                    <p id="spinHint" class="text-xs sm:text-sm text-amber-100/75">Nhấn nút hoặc phím <kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-amber-300/40 font-bold text-amber-200">Space</kbd> để bắt đầu quay</p>
+                    <p id="spinHintText" class="text-xs md:text-sm text-amber-100/80">
+                        Nhấn nút hoặc phím <kbd class="px-2 py-0.5 rounded bg-black/50 border border-amber-300/40 text-amber-200 font-bold">Space</kbd> để bắt đầu quay
+                    </p>
                 </div>
             </section>
-        </main>
-    </div>
+        </div>
+    </main>
 
-    <!-- Winner Popup Modal -->
-    <div id="winnerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-6">
-        <div id="winnerModalCard" class="relative w-full max-w-5xl rounded-3xl border-2 border-amber-300/80 shadow-2xl p-5 sm:p-8 flex flex-col gap-5" style="background: linear-gradient(155deg, #990c1a 0%, #5c050e 55%, #380207 100%);">
-            <!-- Centered Ribbon -->
-            <div class="flex justify-center -mt-9 sm:-mt-12">
-                <div id="winnerRibbon" class="px-6 sm:px-10 py-2 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-red-950 font-black text-sm sm:text-xl uppercase tracking-wider shadow-xl border border-yellow-100">
-                    👑 CHÚC MỪNG TRÚNG THƯỞNG 👑
-                </div>
-            </div>
-
-            <!-- Two-column layout: Number Left | Prize Right-aligned -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
-                <!-- Left: Ticket Number -->
-                <div class="md:col-span-5 bg-black/35 border border-amber-300/40 rounded-2xl p-5 flex flex-col items-center justify-center text-center">
-                    <div id="winNumberLabel" class="text-xs sm:text-base font-extrabold uppercase tracking-[0.2em] text-amber-200 mb-2">Số thứ tự trúng thưởng</div>
-                    <div id="winNumber" class="text-7xl sm:text-8xl md:text-9xl my-2">000</div>
-                    <div id="winTime" class="text-xs sm:text-sm text-amber-100/75 mt-2">Thời gian quay: --:--:--</div>
-                </div>
-
-                <!-- Right: Prize Details (Right-aligned) -->
-                <div class="md:col-span-7 bg-black/30 border border-amber-300/35 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-end gap-5">
-                    <div class="flex flex-col items-center sm:items-end text-center sm:text-right min-w-0 flex-1">
-                        <span id="winPrizeTier" class="inline-block px-3 py-1 rounded-full bg-amber-950/90 border border-amber-300/50 text-amber-200 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2">Giải thưởng</span>
-                        <h3 id="winPrizeName" class="text-xl sm:text-3xl font-black text-white leading-snug">Tên giải thưởng</h3>
+    <!-- Winner Celebration Popup Modal -->
+    <div id="winnerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div id="winnerModalCard" class="glass-panel rounded-3xl p-6 md:p-10 border-2 border-amber-300/75 relative">
+            <button id="btnCloseWinner" type="button" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-black/60 hover:bg-black/80 border border-amber-300/45 text-amber-200 text-xl font-bold">
+                ✕
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center">
+                <div class="md:col-span-7 text-center md:text-left space-y-4">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-amber-400 text-red-950 font-black text-xs md:text-base uppercase tracking-wider">
+                        🎉 CHÚC MỪNG TRÚNG THƯỞNG 🎉
                     </div>
-                    <div id="winPrizeImgWrap" class="w-48 h-48 sm:w-56 sm:h-56 shrink-0 bg-black/35 border border-amber-300/40 rounded-2xl p-3 flex items-center justify-center overflow-hidden">
-                        <img id="winPrizeImg" src="" alt="Giải thưởng" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/400x400/42040a/f4d06f?text=Giai+Thuong'">
+                    <div id="winnerNumber" class="gold-text font-black tracking-widest leading-none" style="font-family: 'Montserrat', sans-serif; font-size: clamp(4.5rem, 11vw, 9.5rem);">
+                        000
+                    </div>
+                    <div id="winnerTier" class="text-lg md:text-2xl font-extrabold text-amber-300 uppercase"></div>
+                    <div id="winnerPrizeName" class="text-xl md:text-3xl font-black text-white leading-snug"></div>
+                    <div class="pt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <button id="btnKeepWinner" type="button" class="btn-gold px-8 py-3 rounded-xl text-base md:text-xl font-black uppercase">
+                            ✅ Giữ giải
+                        </button>
+                        <button id="btnCancelWinner" type="button" class="px-7 py-3 rounded-xl bg-red-800 hover:bg-red-700 border-2 border-red-400/70 text-white text-base md:text-xl font-black uppercase shadow-lg transition">
+                            ✕ Hủy giải
+                        </button>
                     </div>
                 </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 pt-1">
-                <button id="btnCancelWin" type="button" class="px-6 py-3 rounded-xl bg-black/45 hover:bg-black/65 border border-amber-200/45 text-amber-100 font-bold text-sm sm:text-base transition cursor-pointer">
-                    Hủy &amp; quay lại
-                </button>
-                <button id="btnConfirmWin" type="button" class="btn-gold px-8 py-3 rounded-xl font-black text-sm sm:text-base uppercase tracking-wider cursor-pointer">
-                    Xác nhận &amp; tiếp tục
-                </button>
+                <div class="md:col-span-5 flex justify-center md:justify-end">
+                    <div class="w-full max-w-[440px] aspect-square rounded-3xl bg-black/45 border-2 border-amber-300/50 p-5 flex items-center justify-center shadow-2xl">
+                        <img id="winnerPrizeImg" src="" alt="Prize" class="w-full h-full object-contain drop-shadow-2xl" onerror="this.src='https://placehold.co/480x480/42040a/f4d06f?text=Gift'">
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- History Popup Modal (Horizontal, Grouped by Prize) -->
-    <div id="historyDrawer" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-6">
-        <div id="historyDrawerCard" class="w-full max-w-6xl max-h-[88vh] bg-[#2e0307] border-2 border-amber-300/60 rounded-3xl flex flex-col shadow-2xl overflow-hidden">
-            <div class="px-5 sm:px-7 py-4 bg-gradient-to-r from-[#8f0d1b] to-[#52040c] border-b border-amber-300/35 flex items-center justify-between gap-3">
+    <!-- History Popup Modal (Ultra-wide Horizontal Grouped by Prize) -->
+    <div id="historyDrawer" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-3 md:p-6">
+        <div id="historyDrawerCard" class="glass-panel rounded-3xl border-2 border-amber-300/70 flex flex-col overflow-hidden">
+            <div class="px-6 md:px-10 py-5 border-b border-amber-300/30 bg-black/35 flex items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-xl sm:text-2xl font-black text-amber-200 tracking-wide">🏆 BẢNG VINH DANH TRÚNG THƯỞNG</h2>
-                    <p class="text-xs sm:text-sm text-amber-100/80">Phân nhóm theo từng giải thưởng kèm hình ảnh &amp; số thứ tự trúng thưởng</p>
+                    <h2 class="text-2xl md:text-4xl font-black text-amber-200 uppercase tracking-wide">🏆 BẢNG VINH DANH TRÚNG THƯỞNG</h2>
+                    <p class="text-sm md:text-lg text-amber-100/80 mt-1">Phân nhóm theo từng giải thưởng • Chỉ hiển thị số thứ tự trúng thưởng</p>
                 </div>
-                <button id="btnCloseHistory" type="button" class="w-10 h-10 rounded-xl bg-black/35 hover:bg-black/55 border border-amber-300/30 text-amber-100 font-bold text-lg cursor-pointer">✕</button>
+                <button id="btnCloseHistory" type="button" class="w-12 h-12 rounded-full bg-black/60 hover:bg-black/85 border border-amber-300/50 text-amber-200 text-2xl font-bold shrink-0">
+                    ✕
+                </button>
             </div>
-            <div id="historyDrawerList" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5"></div>
+            <div id="historyGroupedList" class="flex-1 overflow-y-auto p-6 md:p-10 space-y-6"></div>
         </div>
     </div>
 
-    <!-- Admin Modal -->
-    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-6">
-        <div id="adminModalCard" class="w-full max-w-5xl max-h-[90vh] bg-[#2e0307] border-2 border-amber-300/50 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+    <!-- Admin Settings Modal -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-3 md:p-6">
+        <div id="adminModalCard" class="glass-panel rounded-3xl border-2 border-amber-300/70 flex flex-col overflow-hidden">
             <!-- Header -->
-            <div class="px-5 py-4 bg-gradient-to-r from-[#8f0d1b] to-[#52040c] border-b border-amber-300/35 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-amber-400 text-red-950 flex items-center justify-center font-black text-lg">⚙</div>
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-extrabold text-amber-100">Bảng Điều Khiển Quản Trị</h2>
-                        <p class="text-xs text-amber-200/80">Cấu hình sân khấu, nhạc nền, giải thưởng &amp; sao lưu dữ liệu</p>
-                    </div>
+            <div class="px-6 py-4 border-b border-amber-300/30 bg-black/40 flex items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-black text-amber-200 uppercase">⚙ Bảng Điều Khiển Quản Trị</h2>
+                    <p class="text-xs md:text-sm text-amber-100/75">Mọi thay đổi tự động lưu cục bộ và đồng bộ Cloud (luckydraw-ed098)</p>
                 </div>
-                <button id="btnCloseAdmin" type="button" class="w-9 h-9 rounded-xl bg-black/30 hover:bg-black/50 text-amber-100 font-bold">✕</button>
+                <button id="btnCloseAdmin" type="button" class="w-10 h-10 rounded-full bg-black/60 hover:bg-black/85 border border-amber-300/45 text-amber-200 text-lg font-bold">
+                    ✕
+                </button>
             </div>
 
             <!-- Tabs -->
-            <div class="flex flex-wrap gap-2 px-5 py-3 bg-black/25 border-b border-amber-300/20">
-                <button type="button" data-tab="tabSettings" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold btn-gold">⚙ Giao diện &amp; Nhạc nền</button>
-                <button type="button" data-tab="tabPrizes" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-black/35 text-amber-100 border border-amber-300/25">🎁 Cơ cấu giải thưởng</button>
-                <button type="button" data-tab="tabResults" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-black/35 text-amber-100 border border-amber-300/25">🏆 Kết quả, CSV &amp; Sao lưu</button>
+            <div class="px-6 pt-3 flex gap-2 border-b border-amber-300/20 bg-black/25">
+                <button type="button" data-tab="tabGeneral" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-sm bg-amber-400 text-red-950">
+                    1. Giao diện &amp; Nhạc nền
+                </button>
+                <button type="button" data-tab="tabPrizes" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-sm bg-black/40 text-amber-100 hover:bg-black/60">
+                    2. Cơ cấu giải thưởng
+                </button>
+                <button type="button" data-tab="tabSystem" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-sm bg-black/40 text-amber-100 hover:bg-black/60">
+                    3. Dữ liệu &amp; Hệ thống
+                </button>
             </div>
 
-            <!-- Tab Contents -->
-            <div class="flex-1 overflow-y-auto p-5 space-y-5">
-                <!-- Tab 1: Settings -->
-                <div id="tabSettings" class="admin-tab-panel space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Content -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Tab 1: General -->
+                <div id="tabGeneral" class="admin-tab-pane space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-bold text-amber-200 mb-1">Tiêu đề chương trình</label>
-                            <input id="inpTitle" type="text" class="w-full rounded-xl bg-black/40 border border-amber-300/35 px-3 py-2 text-sm text-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-amber-200 mb-1">Phụ đề chương trình</label>
-                            <input id="inpSubtitle" type="text" class="w-full rounded-xl bg-black/40 border border-amber-300/35 px-3 py-2 text-sm text-white">
+                            <label class="block text-xs font-bold text-amber-300 mb-1.5 uppercase">Tên thương hiệu (Header)</label>
+                            <input id="inpBrand" type="text" class="w-full rounded-xl bg-black/45 border border-amber-300/35 px-3.5 py-2.5 text-sm text-white">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-amber-200 mb-1">Số nhỏ nhất (Min)</label>
-                            <input id="inpMinNum" type="number" class="w-full rounded-xl bg-black/40 border border-amber-300/35 px-3 py-2 text-sm text-white">
+                            <label class="block text-xs font-bold text-amber-300 mb-1.5 uppercase">Tiêu đề phụ</label>
+                            <input id="inpSubtitle" type="text" class="w-full rounded-xl bg-black/45 border border-amber-300/35 px-3.5 py-2.5 text-sm text-white">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-amber-300 mb-1.5 uppercase">Tiêu đề chính</label>
+                            <input id="inpTitle" type="text" class="w-full rounded-xl bg-black/45 border border-amber-300/35 px-3.5 py-2.5 text-sm text-white">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-amber-200 mb-1">Số lớn nhất (Max)</label>
-                            <input id="inpMaxNum" type="number" class="w-full rounded-xl bg-black/40 border border-amber-300/35 px-3 py-2 text-sm text-white">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-bold text-amber-200 mb-1">Thời gian quay số (giây)</label>
-                            <input id="inpSpinDuration" type="number" min="0.5" max="20" step="0.5" value="2.6" class="w-full rounded-xl bg-black/40 border border-amber-300/35 px-3 py-2 text-sm text-white">
+                            <label class="block text-xs font-bold text-amber-300 mb-1.5 uppercase">Số bắt đầu (Min)</label>
+                            <input id="inpMinNum" type="number" class="w-full rounded-xl bg-black/45 border border-amber-300/35 px-3.5 py-2.5 text-sm text-white">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-amber-200 mb-1">Link Logo công ty (URL)</label>
-                            <input id="inpLogoUrl" type="text" class="w-full rounded-xl bg-black/40 border border-amber-300/35 px-3 py-2 text-sm text-white">
+                            <label class="block text-xs font-bold text-amber-300 mb-1.5 uppercase">Số kết thúc (Max)</label>
+                            <input id="inpMaxNum" type="number" class="w-full rounded-xl bg-black/45 border border-amber-300/35 px-3.5 py-2.5 text-sm text-white">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-amber-200 mb-1">Độ tối lớp phủ nền: <span id="overlayValLabel">26</span>%</label>
-                            <input id="inpOverlay" type="range" min="0" max="80" value="26" class="w-full accent-amber-400">
+                            <label class="block text-xs font-bold text-amber-300 mb-1.5 uppercase">Thời gian quay mặc định (giây)</label>
+                            <input id="inpSpinDuration" type="number" min="0.5" max="120" step="0.5" class="w-full rounded-xl bg-black/45 border border-amber-300/35 px-3.5 py-2.5 text-sm text-emerald-300 font-bold">
                         </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-amber-200 mb-1">Ảnh nền sân khấu (URL hoặc tải ảnh mới)</label>
-                        <div class="flex flex-wrap gap-2">
-                            <input id="inpBgUrl" type="text" class="flex-1 min-w-[200px] rounded-xl bg-black/40 border border-amber-300/35 px-3 py-2 text-sm text-white">
-                            <label class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/45 text-amber-200 text-xs font-bold cursor-pointer flex items-center">
-                                ↑ Tải ảnh nền
-                                <input id="inpBgFile" type="file" accept="image/*" class="hidden">
-                            </label>
+                        <div>
+                            <label class="block text-xs font-bold text-amber-300 mb-1.5 uppercase">Độ tối lớp phủ nền: <span id="overlayValLabel">0.48</span></label>
+                            <input id="inpOverlay" type="range" min="0" max="0.9" step="0.02" class="w-full accent-amber-400 mt-2">
                         </div>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-black/30 border border-amber-300/30 space-y-2">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <div class="text-sm font-bold text-amber-200">♪ Nhạc nền phát ngầm (lặp lại liên tục &amp; đồng bộ Cloud)</div>
-                                <div id="musicNameLabel" class="text-xs text-amber-100/80">Chưa chọn file nhạc trên máy này</div>
-                            </div>
-                            <div class="flex gap-2">
-                                <label class="px-3 py-2 rounded-xl btn-gold text-xs font-bold cursor-pointer">
-                                    ↑ Chọn file .MP3 / .M4A
-                                    <input id="inpMusicFile" type="file" accept="audio/*" class="hidden">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-amber-300 mb-1.5 uppercase">Link ảnh Logo (URL)</label>
+                            <input id="inpLogoUrl" type="text" placeholder="https://..." class="w-full rounded-xl bg-black/45 border border-amber-300/35 px-3.5 py-2.5 text-sm text-white">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-amber-300 mb-1.5 uppercase">Ảnh nền sân khấu (URL hoặc tải ảnh nhẹ)</label>
+                            <div class="flex flex-col md:flex-row gap-2">
+                                <input id="inpBgUrl" type="text" placeholder="https://..." class="flex-1 rounded-xl bg-black/45 border border-amber-300/35 px-3.5 py-2.5 text-sm text-white">
+                                <label class="px-4 py-2.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-300/45 text-amber-100 text-sm font-bold cursor-pointer text-center">
+                                    Tải ảnh nền
+                                    <input id="inpBgFile" type="file" accept="image/*" class="hidden">
                                 </label>
-                                <button id="btnClearMusic" type="button" class="px-3 py-2 rounded-xl bg-red-900/60 border border-red-400/40 text-red-100 text-xs font-bold">Gỡ nhạc</button>
                             </div>
                         </div>
-                        <input id="inpMusicUrl" type="text" placeholder="Hoặc dán trực tiếp link nhạc MP3/M4A (tự đồng bộ mọi thiết bị)" class="w-full rounded-xl bg-black/40 border border-amber-300/35 px-3 py-2 text-xs text-white mt-2">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-amber-300 mb-1.5 uppercase">Link nhạc nền trực tiếp (.MP3 / .M4A URL)</label>
+                            <input id="inpMusicUrl" type="text" placeholder="https://... (Khuyên dùng GitHub Pages hoặc Catbox.moe)" class="w-full rounded-xl bg-black/45 border border-amber-300/35 px-3.5 py-2.5 text-sm text-white">
+                            <p class="text-xs text-amber-200/75 mt-1">Lưu ý: Google Drive / TikTok chặn phát trực tiếp trong thẻ audio. Hãy dùng link .mp3/.m4a trực tiếp.</p>
+                        </div>
+                    </div>
+                    <div class="pt-2">
+                        <button id="btnSaveGeneral" type="button" class="btn-gold px-8 py-3 rounded-xl font-black uppercase text-sm md:text-base">
+                            💾 Lưu cấu hình &amp; Đồng bộ Cloud
+                        </button>
                     </div>
                 </div>
 
                 <!-- Tab 2: Prizes -->
-                <div id="tabPrizes" class="admin-tab-panel hidden space-y-3">
-                    <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <p class="text-xs text-amber-100/80">Thêm, sửa, xóa giải thưởng, chỉnh số lượng và link ảnh.</p>
-                        <button id="btnAddPrize" type="button" class="btn-gold px-4 py-2 rounded-xl text-xs font-bold">+ Thêm giải mới</button>
+                <div id="tabPrizes" class="admin-tab-pane hidden space-y-4">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="text-sm text-amber-100/85">Chỉnh tên giải, link ảnh, số lượng và <span class="text-emerald-300 font-bold">thời gian quay riêng (giây)</span> cho từng giải.</div>
+                        <button id="btnAddPrize" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shrink-0">
+                            + Thêm giải mới
+                        </button>
                     </div>
                     <div id="adminPrizeList" class="space-y-3"></div>
                 </div>
 
-                <!-- Tab 3: Results & Backup -->
-                <div id="tabResults" class="admin-tab-panel hidden space-y-4">
-                    <div class="flex flex-wrap gap-2">
-                        <button id="btnExportCSV" type="button" class="btn-gold px-4 py-2 rounded-xl text-xs font-bold">↓ Xuất CSV kết quả</button>
-                        <button id="btnExportJSON" type="button" class="px-4 py-2 rounded-xl bg-emerald-700/80 hover:bg-emerald-600 text-white text-xs font-bold border border-emerald-400/40">↓ Sao lưu JSON</button>
-                        <label class="px-4 py-2 rounded-xl bg-blue-700/80 hover:bg-blue-600 text-white text-xs font-bold border border-blue-400/40 cursor-pointer">
-                            ↑ Khôi phục JSON
-                            <input id="inpImportJSON" type="file" accept="application/json" class="hidden">
-                        </label>
-                        <button id="btnResetResults" type="button" class="px-4 py-2 rounded-xl bg-red-800/80 hover:bg-red-700 text-white text-xs font-bold border border-red-400/40 ml-auto">🗑 Reset kết quả quay</button>
+                <!-- Tab 3: System -->
+                <div id="tabSystem" class="admin-tab-pane hidden space-y-4">
+                    <div class="p-4 rounded-2xl bg-black/35 border border-amber-300/30 space-y-3">
+                        <h3 class="text-base font-bold text-amber-200">Quản lý kết quả quay</h3>
+                        <p class="text-sm text-amber-100/80">Xóa toàn bộ kết quả trúng thưởng để quay lại từ đầu (giữ nguyên cấu hình và danh sách giải).</p>
+                        <button id="btnResetResults" type="button" class="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold text-sm">
+                            🔄 Reset kết quả quay
+                        </button>
                     </div>
-                    <div id="adminHistoryList" class="space-y-2 max-h-80 overflow-y-auto"></div>
+                    <div class="p-4 rounded-2xl bg-black/35 border border-amber-300/30 space-y-3">
+                        <h3 class="text-base font-bold text-amber-200">Sao lưu dữ liệu (JSON)</h3>
+                        <button id="btnExportJson" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm">
+                            ⬇ Tải xuống bản sao lưu (.json)
+                        </button>
+                    </div>
                 </div>
             </div>
-
-            <!-- Footer -->
-            <div class="px-5 py-3 bg-black/30 border-t border-amber-300/25 flex items-center justify-between gap-2">
-                <span class="text-xs text-amber-100/70">Dữ liệu tự động lưu trên máy và đồng bộ Cloud (nếu có).</span>
-                <button id="btnSaveAdmin" type="button" class="btn-gold px-6 py-2.5 rounded-xl font-extrabold text-sm cursor-pointer">💾 Lưu cấu hình</button>
-            </div>
         </div>
     </div>
 
-    <!-- Custom Confirm Modal -->
-    <div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div id="confirmModalCard" class="w-full max-w-md rounded-2xl bg-[#300308] border-2 border-amber-300/60 p-6 text-center shadow-2xl">
-            <div class="w-12 h-12 rounded-full bg-amber-500/20 border border-amber-300/50 text-amber-300 flex items-center justify-center text-2xl mx-auto mb-3">⚠</div>
-            <h3 id="confirmTitle" class="text-lg font-extrabold text-white">Xác nhận</h3>
-            <p id="confirmMessage" class="text-sm text-amber-100/85 mt-2">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
-            <div class="flex items-center justify-center gap-3 mt-5">
-                <button id="btnConfirmCancel" type="button" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 font-bold text-sm">Hủy</button>
-                <button id="btnConfirmOk" type="button" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm">Đồng ý</button>
+    <!-- Confirm Modal (No native alert/confirm) -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4">
+        <div class="glass-panel rounded-2xl p-6 max-w-md w-full space-y-4 border border-amber-300/60">
+            <h3 id="confirmTitle" class="text-lg font-black text-amber-200">Xác nhận</h3>
+            <p id="confirmMessage" class="text-sm text-amber-50/90"></p>
+            <div class="flex justify-end gap-3 pt-2">
+                <button id="btnConfirmCancel" type="button" class="px-4 py-2 rounded-xl bg-black/50 border border-amber-300/35 text-amber-100 text-sm font-bold">Hủy</button>
+                <button id="btnConfirmOk" type="button" class="px-5 py-2 rounded-xl bg-red-700 hover:bg-red-600 text-white text-sm font-bold">Đồng ý</button>
             </div>
         </div>
     </div>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden px-5 py-3 rounded-xl bg-[#2a0206] border border-amber-300/70 text-amber-100 text-sm font-semibold shadow-2xl"></div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
-        // Default data seeded directly from user's backup JSON
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBwaBobnzjxQx4wJLPot3tC2faxMFa5cxA",
+            authDomain: "luckydraw-ed098.firebaseapp.com",
+            projectId: "luckydraw-ed098",
+            storageBucket: "luckydraw-ed098.firebasestorage.app",
+            messagingSenderId: "472667984788",
+            appId: "1:472667984788:web:15e356b952e978f031f581",
+            measurementId: "G-J0WBY2K85V"
+        };
+
         const DEFAULT_STATE = {
             settings: {
+                brandName: "WELDEX VINA • HAPPY NEW YEAR 2027",
+                subtitle: "YEAR END PARTY 2026 & HAPPY NEW YEAR 2027",
                 title: "CHƯƠNG TRÌNH QUAY SỐ MAY MẮN",
-                subtitle: "Year End Party & Gala Dinner",
-                logoUrl: "https://www.sherburn.com/uploads/3/7/4/9/37495131/weldex2_orig.png",
-                bgUrl: "data:image/jpeg;base64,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",
-                bgOverlayOpacity: 26,
+                logoUrl: "https://placehold.co/160x160/ffffff/0b3c7c?text=WELDEX",
+                bgUrl: "https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1920&q=80",
+                overlayOpacity: 0.48,
                 minNum: 1,
                 maxNum: 460,
-                spinDuration: 2.6,
-                musicUrl: "https://drive.google.com/uc?export=download&id=1FJDc1zDxh5kBI0YAB4JYQe_GXm4YAqY2",
-                musicName: "nhacnen.m4a (Google Drive)"
+                spinDuration: 20,
+                musicUrl: ""
             },
+            selectedPrizeId: "p_mm2_bonoi",
             prizes: [
                 {
                     id: "p_mm1_gioqua",
                     tier: "Giải thưởng may mắn 1",
                     name: "Giỏ quà Tết",
                     qty: 16,
+                    spinDuration: 15,
                     img: "https://cdn-media.sforum.vn/storage/app/media/ctvseo_15/nh%E1%BB%AFng%20m%E1%BA%ABu%20gi%E1%BB%8F%20qu%C3%A0%20t%E1%BA%BFt%20%C4%91%E1%BA%B9p/nhung-mau-gio-qua-tet-dep-thumbnail.jpg"
                 },
                 {
@@ -756,6 +614,7 @@
                     tier: "Phần thưởng may mắn 2",
                     name: "Bộ nồi 4 chiếc inox Sunhouse 24cm SHG789",
                     qty: 5,
+                    spinDuration: 20,
                     img: "https://cdn.pico.vn/2025/03/06/174122911210019043308.png"
                 },
                 {
@@ -763,6 +622,7 @@
                     tier: "Phần thưởng may mắn 2",
                     name: "Bếp từ cảm ứng Funki HSD8136",
                     qty: 5,
+                    spinDuration: 20,
                     img: "https://cdn.mediamart.vn/images/product/bep-tu-cam-ung-funiki-hsd8136-kem-lau_1813b640.webp"
                 },
                 {
@@ -770,6 +630,7 @@
                     tier: "Giải thưởng may mắn 3",
                     name: "Tủ lạnh coex inverter 430 lít side by side rs 4007mib",
                     qty: 1,
+                    spinDuration: 25,
                     img: "https://mediamart.vn/images/uploads/2025/44ea3bb6-a385-4548-a455-b2df8254bd8e.jpg"
                 },
                 {
@@ -777,6 +638,7 @@
                     tier: "Giải thưởng may mắn 3",
                     name: "Máy giặt lồng ngang Inverter Coex 8.5kg FW-11CW1419BW",
                     qty: 1,
+                    spinDuration: 25,
                     img: "https://cdn.mediamart.vn/images/product/may-giat-long-ngang-ai-dd-inverter-coex-85-kg-fw-11cw1419bw_b5dbcca6.webp"
                 },
                 {
@@ -784,6 +646,7 @@
                     tier: "Giải thưởng may mắn 3",
                     name: "Nồi chiên không dầu điện tử hơi nước Roler 15L RA-3121A",
                     qty: 3,
+                    spinDuration: 25,
                     img: "https://bizweb.dktcdn.net/thumb/large/100/435/504/articles/3.png?v=1649407826197"
                 },
                 {
@@ -791,6 +654,7 @@
                     tier: "Giải thưởng đặc biệt",
                     name: "Xe máy điện YADEA OMEE",
                     qty: 1,
+                    spinDuration: 50,
                     img: "https://xedienkhanhchuong.vn/wp-content/uploads/2026/07/Anh-ngang-cac-mau-3.png"
                 },
                 {
@@ -798,105 +662,38 @@
                     tier: "Giải thưởng đặc biệt",
                     name: "Xe đạp điện YADEA X-SKY",
                     qty: 1,
+                    spinDuration: 50,
                     img: "https://product.hstatic.net/200000281285/product/x-sky_xanh_7780194ba8464418a22d1ed24943a605.png"
                 }
             ],
-            selectedPrizeId: "p_mm2_bonoi",
-            history: [
-                {
-                    id: "w_1797917748843_9oyw",
-                    time: "12:35:48",
-                    number: 378,
-                    prizeId: "p_mm1_gioqua",
-                    prizeTier: "Giải thưởng may mắn 1",
-                    prizeName: "Giỏ quà Tết",
-                    prizeImg: "https://cdn-media.sforum.vn/storage/app/media/ctvseo_15/nh%E1%BB%AFng%20m%E1%BA%ABu%20gi%E1%BB%8F%20qu%C3%A0%20t%E1%BA%BFt%20%C4%91%E1%BA%B9p/nhung-mau-gio-qua-tet-dep-thumbnail.jpg"
-                },
-                {
-                    id: "w_1797917732123_yb59",
-                    time: "12:35:32",
-                    number: 233,
-                    prizeId: "p_mm1_gioqua",
-                    prizeTier: "Giải thưởng may mắn 1",
-                    prizeName: "Giỏ quà Tết",
-                    prizeImg: "https://cdn-media.sforum.vn/storage/app/media/ctvseo_15/nh%E1%BB%AFng%20m%E1%BA%ABu%20gi%E1%BB%8F%20qu%C3%A0%20t%E1%BA%BFt%20%C4%91%E1%BA%B9p/nhung-mau-gio-qua-tet-dep-thumbnail.jpg"
-                },
-                {
-                    id: "w_1797917643242_iy6g",
-                    time: "12:34:03",
-                    number: 93,
-                    prizeId: "p_mm1_gioqua",
-                    prizeTier: "Giải thưởng may mắn 1",
-                    prizeName: "Giỏ quà Tết",
-                    prizeImg: "https://cdn-media.sforum.vn/storage/app/media/ctvseo_15/nh%E1%BB%AFng%20m%E1%BA%ABu%20gi%E1%BB%8F%20qu%C3%A0%20t%E1%BA%BFt%20%C4%91%E1%BA%B9p/nhung-mau-gio-qua-tet-dep-thumbnail.jpg"
-                },
-                {
-                    id: "w_1797917527324_u1z4",
-                    time: "12:32:07",
-                    number: 223,
-                    prizeId: "p_mm1_gioqua",
-                    prizeTier: "Giải thưởng may mắn 1",
-                    prizeName: "Giỏ quà Tết",
-                    prizeImg: "https://cdn-media.sforum.vn/storage/app/media/ctvseo_15/nh%E1%BB%AFng%20m%E1%BA%ABu%20gi%E1%BB%8F%20qu%C3%A0%20t%E1%BA%BFt%20%C4%91%E1%BA%B9p/nhung-mau-gio-qua-tet-dep-thumbnail.jpg"
-                },
-                {
-                    id: "w_1797917441098_2sx1",
-                    time: "12:30:41",
-                    number: 391,
-                    prizeId: "p_mm1_gioqua",
-                    prizeTier: "Giải thưởng may mắn 1",
-                    prizeName: "Giỏ quà Tết",
-                    prizeImg: "https://cdn-media.sforum.vn/storage/app/media/ctvseo_15/nh%E1%BB%AFng%20m%E1%BA%ABu%20gi%E1%BB%8F%20qu%C3%A0%20t%E1%BA%BFt%20%C4%91%E1%BA%B9p/nhung-mau-gio-qua-tet-dep-thumbnail.jpg"
-                }
-            ]
+            results: []
         };
 
         class LuckyDrawGala {
             constructor() {
-                this.state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                this.state = structuredClone(DEFAULT_STATE);
                 this.isSpinning = false;
-                this.pendingWinner = null;
                 this.audioEnabled = false;
-                this.audioCtx = null;
-                this.confettiParticles = [];
-                this.confettiActive = false;
-                this.db = null;
-                this.storage = null;
                 this.docRef = null;
-                this.user = null;
-                this.localObjectMusicUrl = null;
                 this.confirmCallback = null;
 
                 this.cacheElements();
                 this.loadLocalState();
                 this.bindEvents();
                 this.applySettings();
+                this.syncAudioFromState();
                 this.renderAll();
                 this.initFirebase();
-                this.syncAudioFromState();
-                this.resizeCanvas();
-                this.animateConfetti();
-            }
-
-            normalizeAudioUrl(rawUrl) {
-                const url = (rawUrl || '').trim();
-                if (!url) return '';
-                const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-                if (driveMatch && driveMatch[1]) {
-                    return `https://drive.google.com/uc?export=download&id=${driveMatch[1]}`;
-                }
-                return url;
             }
 
             cacheElements() {
                 this.el = {
-                    bgImageLayer: document.getElementById('bgImageLayer'),
-                    bgOverlay: document.getElementById('bgOverlay'),
-                    confettiCanvas: document.getElementById('confettiCanvas'),
-                    audioPlayer: document.getElementById('localAudioPlayer'),
+                    bgLayer: document.getElementById('bgLayer'),
+                    bgAudio: document.getElementById('bgAudio'),
                     headerLogo: document.getElementById('headerLogo'),
-                    fbBadgeDot: document.getElementById('fbBadgeDot'),
-                    fbBadgeText: document.getElementById('fbBadgeText'),
+                    brandNameText: document.getElementById('brandNameText'),
+                    syncDot: document.getElementById('syncDot'),
+                    syncStatusText: document.getElementById('syncStatusText'),
                     mainSubtitle: document.getElementById('mainSubtitle'),
                     mainTitle: document.getElementById('mainTitle'),
                     prizeSelect: document.getElementById('prizeSelect'),
@@ -904,151 +701,55 @@
                     stagePrizeImg: document.getElementById('stagePrizeImg'),
                     stagePrizeName: document.getElementById('stagePrizeName'),
                     stagePrizeStatus: document.getElementById('stagePrizeStatus'),
-                    progressCount: document.getElementById('progressCount'),
-                    progressBar: document.getElementById('progressBar'),
-                    rangeBadge: document.getElementById('rangeBadge'),
-                    availBadge: document.getElementById('availBadge'),
-                    reels: [
-                        document.getElementById('reel0'),
-                        document.getElementById('reel1'),
-                        document.getElementById('reel2')
-                    ],
-                    btnSpin: document.getElementById('btnSpin'),
+                    stagePrizeRemain: document.getElementById('stagePrizeRemain'),
+                    stagePrizeProgress: document.getElementById('stagePrizeProgress'),
+                    rangeLabel: document.getElementById('rangeLabel'),
+                    availableLabel: document.getElementById('availableLabel'),
+                    durationBadge: document.getElementById('durationBadge'),
+                    reels: [document.getElementById('reel0'), document.getElementById('reel1'), document.getElementById('reel2')],
+                    spinBtn: document.getElementById('spinBtn'),
                     btnFullscreen: document.getElementById('btnFullscreen'),
-                    btnAudio: document.getElementById('btnAudio'),
-                    audioIcon: document.getElementById('audioIcon'),
+                    btnAudioToggle: document.getElementById('btnAudioToggle'),
                     btnHistory: document.getElementById('btnHistory'),
                     historyCountBadge: document.getElementById('historyCountBadge'),
                     btnAdmin: document.getElementById('btnAdmin'),
-                    // Winner modal
                     winnerModal: document.getElementById('winnerModal'),
-                    winNumber: document.getElementById('winNumber'),
-                    winTime: document.getElementById('winTime'),
-                    winPrizeTier: document.getElementById('winPrizeTier'),
-                    winPrizeName: document.getElementById('winPrizeName'),
-                    winPrizeImg: document.getElementById('winPrizeImg'),
-                    btnCancelWin: document.getElementById('btnCancelWin'),
-                    btnConfirmWin: document.getElementById('btnConfirmWin'),
-                    // History drawer
+                    winnerNumber: document.getElementById('winnerNumber'),
+                    winnerTier: document.getElementById('winnerTier'),
+                    winnerPrizeName: document.getElementById('winnerPrizeName'),
+                    winnerPrizeImg: document.getElementById('winnerPrizeImg'),
+                    btnCloseWinner: document.getElementById('btnCloseWinner'),
+                    btnKeepWinner: document.getElementById('btnKeepWinner'),
+                    btnCancelWinner: document.getElementById('btnCancelWinner'),
                     historyDrawer: document.getElementById('historyDrawer'),
+                    historyGroupedList: document.getElementById('historyGroupedList'),
                     btnCloseHistory: document.getElementById('btnCloseHistory'),
-                    historyDrawerList: document.getElementById('historyDrawerList'),
-                    // Admin modal
                     adminModal: document.getElementById('adminModal'),
                     btnCloseAdmin: document.getElementById('btnCloseAdmin'),
-                    btnSaveAdmin: document.getElementById('btnSaveAdmin'),
-                    inpTitle: document.getElementById('inpTitle'),
+                    adminPrizeList: document.getElementById('adminPrizeList'),
+                    inpBrand: document.getElementById('inpBrand'),
                     inpSubtitle: document.getElementById('inpSubtitle'),
+                    inpTitle: document.getElementById('inpTitle'),
                     inpMinNum: document.getElementById('inpMinNum'),
                     inpMaxNum: document.getElementById('inpMaxNum'),
                     inpSpinDuration: document.getElementById('inpSpinDuration'),
-                    inpLogoUrl: document.getElementById('inpLogoUrl'),
                     inpOverlay: document.getElementById('inpOverlay'),
                     overlayValLabel: document.getElementById('overlayValLabel'),
+                    inpLogoUrl: document.getElementById('inpLogoUrl'),
                     inpBgUrl: document.getElementById('inpBgUrl'),
                     inpBgFile: document.getElementById('inpBgFile'),
                     inpMusicUrl: document.getElementById('inpMusicUrl'),
-                    inpMusicFile: document.getElementById('inpMusicFile'),
-                    btnClearMusic: document.getElementById('btnClearMusic'),
-                    musicNameLabel: document.getElementById('musicNameLabel'),
-                    adminPrizeList: document.getElementById('adminPrizeList'),
+                    btnSaveGeneral: document.getElementById('btnSaveGeneral'),
                     btnAddPrize: document.getElementById('btnAddPrize'),
-                    adminHistoryList: document.getElementById('adminHistoryList'),
-                    btnExportCSV: document.getElementById('btnExportCSV'),
-                    btnExportJSON: document.getElementById('btnExportJSON'),
-                    inpImportJSON: document.getElementById('inpImportJSON'),
                     btnResetResults: document.getElementById('btnResetResults'),
-                    // Confirm modal
+                    btnExportJson: document.getElementById('btnExportJson'),
                     confirmModal: document.getElementById('confirmModal'),
                     confirmTitle: document.getElementById('confirmTitle'),
                     confirmMessage: document.getElementById('confirmMessage'),
                     btnConfirmCancel: document.getElementById('btnConfirmCancel'),
                     btnConfirmOk: document.getElementById('btnConfirmOk'),
-                    toast: document.getElementById('toast')
+                    confettiCanvas: document.getElementById('confettiCanvas')
                 };
-            }
-
-            bindEvents() {
-                window.addEventListener('resize', () => this.resizeCanvas());
-                window.addEventListener('keydown', (e) => {
-                    if (e.code === 'Space' && !this.isModalOpen() && e.target.tagName !== 'INPUT' && e.target.tagName !== 'SELECT') {
-                        e.preventDefault();
-                        this.startSpin();
-                    }
-                });
-
-                this.el.btnSpin.addEventListener('click', () => this.startSpin());
-                this.el.prizeSelect.addEventListener('change', (e) => {
-                    this.state.selectedPrizeId = e.target.value;
-                    this.saveLocalState();
-                    this.pushToFirebase();
-                    this.renderStagePrize();
-                });
-
-                this.el.btnFullscreen.addEventListener('click', () => this.toggleFullscreen());
-                this.el.btnAudio.addEventListener('click', () => this.toggleAudio());
-                this.el.btnHistory.addEventListener('click', () => this.openHistoryDrawer());
-                this.el.btnCloseHistory.addEventListener('click', () => this.closeHistoryDrawer());
-                this.el.historyDrawer.addEventListener('click', (e) => {
-                    if (e.target === this.el.historyDrawer) this.closeHistoryDrawer();
-                });
-
-                this.el.btnAdmin.addEventListener('click', () => this.openAdminModal());
-                this.el.btnCloseAdmin.addEventListener('click', () => this.closeAdminModal());
-                this.el.btnSaveAdmin.addEventListener('click', () => this.saveAdminSettings());
-                this.el.btnAddPrize.addEventListener('click', () => this.addPrize());
-                this.el.inpOverlay?.addEventListener('input', (e) => {
-                    if (this.el.overlayValLabel) this.el.overlayValLabel.textContent = e.target.value;
-                });
-                this.el.inpBgFile?.addEventListener('change', (e) => this.handleBgFileUpload(e));
-                this.el.inpMusicFile?.addEventListener('change', (e) => this.handleMusicFileUpload(e));
-                this.el.btnClearMusic?.addEventListener('click', () => this.clearMusicFile());
-
-                this.el.btnExportCSV.addEventListener('click', () => this.exportCSV());
-                this.el.btnExportJSON.addEventListener('click', () => this.exportJSON());
-                this.el.inpImportJSON.addEventListener('change', (e) => this.importJSON(e));
-                this.el.btnResetResults.addEventListener('click', () => {
-                    this.showConfirm('Reset kết quả quay?', 'Toàn bộ danh sách người trúng thưởng sẽ bị xóa.', () => {
-                        this.state.history = [];
-                        this.saveLocalState();
-                        this.pushToFirebase();
-                        this.renderAll();
-                        this.renderAdminHistory();
-                        this.showToast('Đã xóa toàn bộ kết quả quay!');
-                    });
-                });
-
-                // Winner modal buttons
-                this.el.btnCancelWin.addEventListener('click', () => this.cancelWinner());
-                this.el.btnConfirmWin.addEventListener('click', () => this.confirmWinner());
-
-                // Confirm modal buttons
-                this.el.btnConfirmCancel.addEventListener('click', () => this.closeConfirm());
-                this.el.btnConfirmOk.addEventListener('click', () => {
-                    if (this.confirmCallback) this.confirmCallback();
-                    this.closeConfirm();
-                });
-
-                // Admin tab switching
-                document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const target = btn.dataset.tab;
-                        document.querySelectorAll('.admin-tab-btn').forEach(b => {
-                            b.className = 'admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-black/35 text-amber-100 border border-amber-300/25';
-                        });
-                        btn.className = 'admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold btn-gold';
-                        document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
-                        document.getElementById(target).classList.remove('hidden');
-                        if (target === 'tabPrizes') this.renderAdminPrizes();
-                        if (target === 'tabResults') this.renderAdminHistory();
-                    });
-                });
-            }
-
-            isModalOpen() {
-                return !this.el.winnerModal.classList.contains('hidden') ||
-                    !this.el.adminModal.classList.contains('hidden') ||
-                    !this.el.confirmModal.classList.contains('hidden');
             }
 
             loadLocalState() {
@@ -1063,6 +764,7 @@
                 } catch (e) {
                     console.warn('Could not load local state:', e);
                 }
+                this.ensurePrizeDurations();
             }
 
             saveLocalState() {
@@ -1073,41 +775,44 @@
                 }
             }
 
+            getDefaultDurationForPrize(prize) {
+                const tier = (prize?.tier || '').toLowerCase();
+                if (tier.includes('đặc biệt')) return 50;
+                if (tier.includes('3')) return 25;
+                if (tier.includes('2')) return 20;
+                if (tier.includes('1')) return 15;
+                return Number(this.state.settings.spinDuration) || 15;
+            }
+
+            ensurePrizeDurations() {
+                if (!Array.isArray(this.state.prizes)) return;
+                this.state.prizes.forEach(p => {
+                    if (p.spinDuration === undefined || p.spinDuration === null || isNaN(Number(p.spinDuration))) {
+                        p.spinDuration = this.getDefaultDurationForPrize(p);
+                    }
+                });
+            }
+
+            setSyncStatus(online, text) {
+                this.el.syncDot.className = `w-2.5 h-2.5 rounded-full inline-block shrink-0 ${online ? 'bg-emerald-400' : 'bg-amber-400'}`;
+                this.el.syncStatusText.textContent = text;
+            }
+
             async initFirebase() {
                 try {
-                    const fallbackConfig = {
-                        apiKey: "AIzaSyBwaBobnzjxQx4wJLPot3tC2faxMFa5cxA",
-                        authDomain: "luckydraw-ed098.firebaseapp.com",
-                        projectId: "luckydraw-ed098",
-                        storageBucket: "luckydraw-ed098.firebasestorage.app",
-                        messagingSenderId: "472667984788",
-                        appId: "1:472667984788:web:15e356b952e978f031f581",
-                        measurementId: "G-J0WBY2K85V"
-                    };
-                    const firebaseConfig = (typeof __firebase_config !== 'undefined')
-                        ? JSON.parse(__firebase_config)
-                        : fallbackConfig;
-                    const appId = typeof __app_id !== 'undefined' ? __app_id : 'luckydraw-ed098';
-                    const app = initializeApp(firebaseConfig);
+                    const app = initializeApp(FIREBASE_CONFIG);
                     const auth = getAuth(app);
-                    this.db = getFirestore(app);
-                    try { this.storage = getStorage(app); } catch (e) { this.storage = null; }
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
-                    this.user = auth.currentUser;
-                    if (!this.user) return;
-
-                    this.docRef = doc(this.db, 'artifacts', appId, 'public', 'data', 'lucky_draw', 'state');
-                    this.setCloudBadge('online', 'Đã đồng bộ Cloud');
+                    await signInAnonymously(auth);
+                    const db = getFirestore(app);
+                    this.docRef = doc(db, 'lucky_draw_events', 'weldex_2027_main');
+                    this.setSyncStatus(true, 'Đang đồng bộ Cloud...');
 
                     onSnapshot(this.docRef, (snap) => {
                         if (snap.exists()) {
                             const data = snap.data();
                             if (data && data.settings && Array.isArray(data.prizes) && data.prizes.length > 0) {
                                 this.state = data;
+                                this.ensurePrizeDurations();
                                 if (!this.state.prizes.some(p => p.id === this.state.selectedPrizeId)) {
                                     this.state.selectedPrizeId = this.state.prizes[0].id;
                                 }
@@ -1115,441 +820,395 @@
                                 this.applySettings();
                                 this.syncAudioFromState();
                                 this.renderAll();
+                                this.setSyncStatus(true, 'Đã đồng bộ Cloud');
                             }
+                        } else {
+                            this.pushToFirebase();
                         }
+                    }, (err) => {
+                        console.warn('Firestore snapshot error:', err);
+                        this.setSyncStatus(false, 'Chế độ cục bộ (Lỗi Cloud)');
                     });
                 } catch (e) {
                     console.warn('Firebase init failed:', e);
-                    this.setCloudBadge('offline', 'Chế độ cục bộ (Backup đã nạp)');
-                }
-            }
-
-            syncAudioFromState() {
-                const rawUrl = this.state.settings.musicUrl || '';
-                const url = this.normalizeAudioUrl(rawUrl);
-                if (!url) return;
-                this.el.audioPlayer.loop = true;
-                if (this.el.audioPlayer.src !== url) {
-                    this.el.audioPlayer.src = url;
-                    this.el.audioPlayer.load();
-                    if (this.audioEnabled) {
-                        this.el.audioPlayer.play().catch(() => {});
-                    }
+                    this.setSyncStatus(false, 'Chế độ cục bộ (Backup đã nạp)');
                 }
             }
 
             async pushToFirebase() {
-                if (!this.docRef || !this.user) return;
+                if (!this.docRef) return;
                 try {
                     await setDoc(this.docRef, this.state);
+                    this.setSyncStatus(true, 'Đã đồng bộ Cloud');
                 } catch (e) {
-                    console.warn('Could not push to Firebase:', e);
+                    console.warn('Failed to push state to Firebase:', e);
+                    this.setSyncStatus(false, 'Lỗi lưu Cloud (ảnh quá nặng hoặc thiếu quyền Rules)');
                 }
             }
 
-            setCloudBadge(status, text) {
-                this.el.fbBadgeText.textContent = text;
-                this.el.fbBadgeDot.className = status === 'online'
-                    ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]'
-                    : 'w-2 h-2 rounded-full bg-amber-400';
+            async pushToFirebase() {
+                if (!this.docRef) return;
+                try {
+                    await setDoc(this.docRef, this.state);
+                } catch (e) {
+                    console.warn('Failed to push state to Firebase:', e);
+                }
+            }
+
+            bindEvents() {
+                this.el.prizeSelect?.addEventListener('change', (e) => {
+                    this.state.selectedPrizeId = e.target.value;
+                    this.saveLocalState();
+                    this.pushToFirebase();
+                    this.renderAll();
+                });
+
+                this.el.spinBtn?.addEventListener('click', () => this.startSpin());
+                window.addEventListener('keydown', (e) => {
+                    if (e.code === 'Space' && !this.isSpinning &&
+                        this.el.adminModal.classList.contains('hidden') &&
+                        this.el.historyDrawer.classList.contains('hidden') &&
+                        this.el.winnerModal.classList.contains('hidden') &&
+                        this.el.confirmModal.classList.contains('hidden')) {
+                        e.preventDefault();
+                        this.startSpin();
+                    }
+                });
+
+                this.el.btnFullscreen?.addEventListener('click', () => {
+                    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+                    else document.exitFullscreen?.();
+                });
+
+                this.el.btnAudioToggle?.addEventListener('click', () => this.toggleAudio());
+                this.el.btnHistory?.addEventListener('click', () => this.openHistory());
+                this.el.btnCloseHistory?.addEventListener('click', () => this.el.historyDrawer.classList.add('hidden'));
+                this.el.btnAdmin?.addEventListener('click', () => this.openAdminModal());
+                this.el.btnCloseAdmin?.addEventListener('click', () => this.el.adminModal.classList.add('hidden'));
+
+                this.el.btnCloseWinner?.addEventListener('click', () => this.el.winnerModal.classList.add('hidden'));
+                this.el.btnKeepWinner?.addEventListener('click', () => {
+                    this.lastResult = null;
+                    this.el.winnerModal.classList.add('hidden');
+                });
+                this.el.btnCancelWinner?.addEventListener('click', () => {
+                    if (this.lastResult) {
+                        const targetTs = this.lastResult.timestamp;
+                        const targetNum = this.lastResult.number;
+                        this.state.results = (this.state.results || []).filter(
+                            r => !(r.timestamp === targetTs && r.number === targetNum)
+                        );
+                        this.lastResult = null;
+                        this.saveLocalState();
+                        this.pushToFirebase();
+                        this.renderAll();
+                    }
+                    this.el.winnerModal.classList.add('hidden');
+                });
+
+                this.el.inpOverlay?.addEventListener('input', (e) => {
+                    this.el.overlayValLabel.textContent = e.target.value;
+                    document.documentElement.style.setProperty('--bg-overlay', e.target.value);
+                });
+
+                this.el.inpBgFile?.addEventListener('change', (e) => this.handleBgFileUpload(e));
+                this.el.btnSaveGeneral?.addEventListener('click', () => this.saveAdminSettings());
+                this.el.btnAddPrize?.addEventListener('click', () => this.addPrize());
+                this.el.btnResetResults?.addEventListener('click', () => {
+                    this.showConfirm('Reset kết quả quay', 'Bạn có chắc muốn xóa toàn bộ số đã trúng để quay lại từ đầu?', () => {
+                        this.state.results = [];
+                        this.saveLocalState();
+                        this.pushToFirebase();
+                        this.renderAll();
+                        this.renderAdminPrizes();
+                    });
+                });
+                this.el.btnExportJson?.addEventListener('click', () => this.exportJson());
+
+                this.el.btnConfirmCancel?.addEventListener('click', () => this.el.confirmModal.classList.add('hidden'));
+                this.el.btnConfirmOk?.addEventListener('click', () => {
+                    this.el.confirmModal.classList.add('hidden');
+                    if (typeof this.confirmCallback === 'function') this.confirmCallback();
+                });
+
+                document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const targetId = btn.dataset.tab;
+                        document.querySelectorAll('.admin-tab-pane').forEach(p => p.classList.add('hidden'));
+                        document.getElementById(targetId)?.classList.remove('hidden');
+                        document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                            b.className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-sm bg-black/40 text-amber-100 hover:bg-black/60';
+                        });
+                        btn.className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl font-bold text-sm bg-amber-400 text-red-950';
+                    });
+                });
+            }
+
+            showConfirm(title, message, onOk) {
+                this.el.confirmTitle.textContent = title;
+                this.el.confirmMessage.textContent = message;
+                this.confirmCallback = onOk;
+                this.el.confirmModal.classList.remove('hidden');
             }
 
             applySettings() {
                 const s = this.state.settings;
+                this.el.brandNameText.textContent = s.brandName || 'WELDEX VINA • HAPPY NEW YEAR 2027';
+                this.el.mainSubtitle.textContent = s.subtitle || '';
                 this.el.mainTitle.textContent = s.title || 'CHƯƠNG TRÌNH QUAY SỐ MAY MẮN';
-                this.el.mainSubtitle.textContent = s.subtitle || 'Year End Party & Gala Dinner';
-                this.el.headerLogo.src = s.logoUrl || '';
+                this.el.headerLogo.src = s.logoUrl || 'https://placehold.co/160x160/ffffff/0b3c7c?text=WELDEX';
                 if (s.bgUrl) {
-                    this.el.bgImageLayer.style.backgroundImage = `url("${s.bgUrl}")`;
-                } else {
-                    this.el.bgImageLayer.style.backgroundImage = 'none';
+                    this.el.bgLayer.style.backgroundImage = `url('${s.bgUrl}')`;
                 }
-                const opacity = Number(s.bgOverlayOpacity ?? 26) / 100;
-                this.el.bgOverlay.style.background = `linear-gradient(135deg, rgba(168, 13, 29, ${opacity + 0.14}) 0%, rgba(110, 6, 16, ${opacity + 0.08}) 50%, rgba(56, 3, 8, ${opacity + 0.18}) 100%)`;
-
-                this.el.musicNameLabel.textContent = s.musicName ? `File đã lưu: ${s.musicName}` : 'Chưa chọn file nhạc trên máy này';
+                document.documentElement.style.setProperty('--bg-overlay', String(s.overlayOpacity ?? 0.48));
             }
 
-            renderAll() {
-                this.renderPrizeSelect();
-                this.renderStagePrize();
-                this.renderBadges();
+            syncAudioFromState() {
+                const url = (this.state.settings.musicUrl || '').trim();
+                if (url && this.el.bgAudio.src !== url) {
+                    this.el.bgAudio.src = url;
+                    this.el.bgAudio.load();
+                    if (this.audioEnabled) {
+                        this.el.bgAudio.play().catch(() => {});
+                    }
+                }
             }
 
-            renderPrizeSelect() {
-                const sel = this.el.prizeSelect;
-                sel.innerHTML = '';
-                this.state.prizes.forEach(p => {
-                    const wonCount = this.state.history.filter(h => h.prizeId === p.id).length;
-                    const rem = Math.max(0, p.qty - wonCount);
-                    const opt = document.createElement('option');
-                    opt.value = p.id;
-                    opt.textContent = `${p.tier} (${rem}/${p.qty}) - ${p.name}`;
-                    if (p.id === this.state.selectedPrizeId) opt.selected = true;
-                    sel.appendChild(opt);
-                });
+            toggleAudio() {
+                if (!this.state.settings.musicUrl) {
+                    this.showConfirm('Chưa có link nhạc nền', 'Vui lòng dán link nhạc .MP3/.M4A trực tiếp trong Quản trị → Tab 1.', () => {
+                        this.openAdminModal();
+                    });
+                    return;
+                }
+                this.audioEnabled = !this.audioEnabled;
+                if (this.audioEnabled) {
+                    this.el.bgAudio.play().catch(() => {});
+                    this.el.btnAudioToggle.textContent = '🔊 Âm thanh';
+                } else {
+                    this.el.bgAudio.pause();
+                    this.el.btnAudioToggle.textContent = '🔇 Âm thanh';
+                }
+            }
+
+            getAvailableNumbers() {
+                const min = Number(this.state.settings.minNum) || 1;
+                const max = Number(this.state.settings.maxNum) || 460;
+                const wonSet = new Set((this.state.results || []).map(r => Number(r.number)));
+                const avail = [];
+                for (let i = min; i <= max; i++) {
+                    if (!wonSet.has(i)) avail.push(i);
+                }
+                return avail;
+            }
+
+            formatNumber(num) {
+                const max = Math.max(100, Number(this.state.settings.maxNum) || 460);
+                const len = Math.max(3, String(max).length);
+                return String(num).padStart(len, '0');
             }
 
             getSelectedPrize() {
                 return this.state.prizes.find(p => p.id === this.state.selectedPrizeId) || this.state.prizes[0];
             }
 
-            renderStagePrize() {
-                const p = this.getSelectedPrize();
-                if (!p) return;
-                const wonCount = this.state.history.filter(h => h.prizeId === p.id).length;
-                const rem = Math.max(0, p.qty - wonCount);
-
-                this.el.stagePrizeTier.textContent = p.tier;
-                this.el.stagePrizeName.textContent = p.name;
-                this.el.stagePrizeImg.src = p.img || '';
-                this.el.stagePrizeStatus.textContent = rem > 0 ? 'Sẵn sàng trao thưởng' : 'Đã trao đủ số lượng';
-                this.el.progressCount.textContent = `${rem} / ${p.qty} phần`;
-                const pct = p.qty > 0 ? (rem / p.qty) * 100 : 0;
-                this.el.progressBar.style.width = `${pct}%`;
+            getPrizeWonCount(prizeId) {
+                return (this.state.results || []).filter(r => r.prizeId === prizeId).length;
             }
 
-            getAvailableNumbers() {
-                const min = parseInt(this.state.settings.minNum, 10) || 1;
-                const max = parseInt(this.state.settings.maxNum, 10) || 460;
-                const used = new Set(this.state.history.map(h => Number(h.number)));
-                const avail = [];
-                for (let n = min; n <= max; n++) {
-                    if (!used.has(n)) avail.push(n);
+            renderAll() {
+                const sel = this.el.prizeSelect;
+                sel.innerHTML = '';
+                this.state.prizes.forEach(p => {
+                    const won = this.getPrizeWonCount(p.id);
+                    const rem = Math.max(0, p.qty - won);
+                    const opt = document.createElement('option');
+                    opt.value = p.id;
+                    opt.textContent = `${p.tier} (${rem}/${p.qty}) - ${p.name}`;
+                    if (p.id === this.state.selectedPrizeId) opt.selected = true;
+                    sel.appendChild(opt);
+                });
+
+                const prize = this.getSelectedPrize();
+                if (prize) {
+                    const won = this.getPrizeWonCount(prize.id);
+                    const rem = Math.max(0, prize.qty - won);
+                    const dur = Number(prize.spinDuration) || this.getDefaultDurationForPrize(prize);
+                    this.el.stagePrizeTier.textContent = prize.tier;
+                    this.el.stagePrizeName.textContent = prize.name;
+                    this.el.stagePrizeImg.src = prize.img || '';
+                    this.el.stagePrizeRemain.textContent = `${rem} / ${prize.qty} phần`;
+                    this.el.stagePrizeProgress.style.width = `${prize.qty > 0 ? (rem / prize.qty) * 100 : 0}%`;
+                    this.el.stagePrizeStatus.textContent = rem > 0 ? 'Sẵn sàng trao thưởng' : 'Đã trao đủ giải thưởng này';
+                    this.el.durationBadge.textContent = `Thời gian quay: ${dur}s`;
+                    this.el.spinBtn.disabled = this.isSpinning || rem <= 0;
                 }
-                return avail;
-            }
 
-            renderBadges() {
-                const min = parseInt(this.state.settings.minNum, 10) || 1;
-                const max = parseInt(this.state.settings.maxNum, 10) || 460;
                 const avail = this.getAvailableNumbers();
-                this.el.rangeBadge.textContent = `Dải số: ${min} → ${max}`;
-                this.el.availBadge.textContent = `Còn ${avail.length} số khả dụng`;
-                this.el.historyCountBadge.textContent = this.state.history.length;
-            }
-
-            formatDigits(num) {
-                const max = parseInt(this.state.settings.maxNum, 10) || 460;
-                const len = Math.max(3, String(max).length);
-                return String(num).padStart(len, '0').slice(-3);
-            }
-
-            setReels(str) {
-                const chars = String(str).padStart(3, '0').slice(-3);
-                this.el.reels[0].textContent = chars[0];
-                this.el.reels[1].textContent = chars[1];
-                this.el.reels[2].textContent = chars[2];
+                this.el.rangeLabel.textContent = `Dải số: ${this.state.settings.minNum} → ${this.state.settings.maxNum}`;
+                this.el.availableLabel.textContent = `Còn ${avail.length} số khả dụng`;
+                this.el.historyCountBadge.textContent = String((this.state.results || []).length);
             }
 
             startSpin() {
                 if (this.isSpinning) return;
                 const prize = this.getSelectedPrize();
-                if (!prize) {
-                    this.showToast('Vui lòng thêm giải thưởng trước khi quay!');
-                    return;
-                }
-                const wonCount = this.state.history.filter(h => h.prizeId === prize.id).length;
-                if (wonCount >= prize.qty) {
-                    this.showToast('Giải này đã trao đủ số lượng. Hãy chọn giải khác!');
-                    return;
-                }
+                if (!prize) return;
+                const rem = prize.qty - this.getPrizeWonCount(prize.id);
+                if (rem <= 0) return;
+
                 const avail = this.getAvailableNumbers();
-                if (avail.length === 0) {
-                    this.showToast('Đã hết số khả dụng để quay!');
-                    return;
-                }
+                if (avail.length === 0) return;
 
                 this.isSpinning = true;
-                this.el.btnSpin.disabled = true;
+                this.el.spinBtn.disabled = true;
 
                 const target = avail[Math.floor(Math.random() * avail.length)];
-                const duration = Math.max(0.5, Number(this.state.settings.spinDuration) || 2.6) * 1000;
-                const start = performance.now();
+                const prizeDuration = Number(prize.spinDuration) || this.getDefaultDurationForPrize(prize);
+                const durationMs = Math.max(0.5, prizeDuration) * 1000;
+                const endTime = Date.now() + durationMs;
 
-                const tick = (now) => {
-                    const elapsed = now - start;
-                    if (elapsed < duration) {
-                        const rand = avail[Math.floor(Math.random() * avail.length)];
-                        this.setReels(this.formatDigits(rand));
-                        requestAnimationFrame(tick);
+                const spinTimer = setInterval(() => {
+                    const remainingMs = endTime - Date.now();
+                    if (remainingMs > 0) {
+                        const randNum = avail[Math.floor(Math.random() * avail.length)];
+                        const str = this.formatNumber(randNum);
+                        this.el.reels.forEach((r, idx) => {
+                            if (r) r.textContent = str[idx] ?? '0';
+                        });
                     } else {
-                        this.setReels(this.formatDigits(target));
+                        clearInterval(spinTimer);
+                        const finalStr = this.formatNumber(target);
+                        this.el.reels.forEach((r, idx) => {
+                            if (r) r.textContent = finalStr[idx] ?? '0';
+                        });
                         this.isSpinning = false;
-                        this.el.btnSpin.disabled = false;
-                        this.playWinChime();
-                        this.openWinnerModal(target, prize);
+                        const newResult = {
+                            number: target,
+                            prizeId: prize.id,
+                            prizeTier: prize.tier,
+                            prizeName: prize.name,
+                            prizeImg: prize.img || '',
+                            timestamp: Date.now()
+                        };
+                        this.lastResult = newResult;
+                        this.state.results.push(newResult);
+                        this.saveLocalState();
+                        this.pushToFirebase();
+                        this.renderAll();
+                        this.showWinner(target, prize);
+                        this.fireConfetti();
                     }
-                };
-                requestAnimationFrame(tick);
+                }, 60);
             }
 
-            openWinnerModal(number, prize) {
-                const now = new Date();
-                const timeStr = now.toTimeString().slice(0, 8);
-                this.pendingWinner = {
-                    id: `w_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-                    time: timeStr,
-                    number,
-                    prizeId: prize.id,
-                    prizeTier: prize.tier,
-                    prizeName: prize.name,
-                    prizeImg: prize.img || ''
-                };
-
-                this.el.winNumber.textContent = this.formatDigits(number);
-                this.el.winTime.textContent = `Thời gian quay: ${timeStr}`;
-                this.el.winPrizeTier.textContent = prize.tier;
-                this.el.winPrizeName.textContent = prize.name;
-                this.el.winPrizeImg.src = prize.img || '';
-
+            showWinner(num, prize) {
+                this.el.winnerNumber.textContent = this.formatNumber(num);
+                this.el.winnerTier.textContent = prize.tier;
+                this.el.winnerPrizeName.textContent = prize.name;
+                this.el.winnerPrizeImg.src = prize.img || '';
                 this.el.winnerModal.classList.remove('hidden');
-                this.el.winnerModal.classList.add('flex');
-                this.launchConfetti();
             }
 
-            cancelWinner() {
-                this.pendingWinner = null;
-                this.el.winnerModal.classList.add('hidden');
-                this.el.winnerModal.classList.remove('flex');
-                this.confettiActive = false;
-                this.showToast('Đã hủy kết quả, bạn có thể quay lại!');
-            }
+            openHistory() {
+                const container = this.el.historyGroupedList;
+                container.innerHTML = '';
 
-            confirmWinner() {
-                if (this.pendingWinner) {
-                    this.state.history.unshift(this.pendingWinner);
-                    this.pendingWinner = null;
-                    this.saveLocalState();
-                    this.pushToFirebase();
-                    this.renderAll();
-                }
-                this.el.winnerModal.classList.add('hidden');
-                this.el.winnerModal.classList.remove('flex');
-                this.confettiActive = false;
-            }
-
-            toggleFullscreen() {
-                if (!document.fullscreenElement) {
-                    document.documentElement.requestFullscreen?.().catch(() => {});
+                if (!this.state.results || this.state.results.length === 0) {
+                    container.innerHTML = `<div class="text-center text-xl md:text-2xl text-amber-200/70 py-16">Chưa có số nào trúng thưởng.</div>`;
                 } else {
-                    document.exitFullscreen?.().catch(() => {});
-                }
-            }
+                    this.state.prizes.forEach(prize => {
+                        const winners = this.state.results.filter(r => r.prizeId === prize.id);
+                        if (winners.length === 0) return;
 
-            toggleAudio() {
-                this.audioEnabled = !this.audioEnabled;
-                this.el.audioIcon.textContent = this.audioEnabled ? '🔊' : '🔇';
-                if (this.audioEnabled) {
-                    if (this.el.audioPlayer.src) {
-                        this.el.audioPlayer.play().catch(() => {});
-                    }
-                    this.showToast('Đã bật âm thanh & nhạc nền');
-                } else {
-                    this.el.audioPlayer.pause();
-                    this.showToast('Đã tắt âm thanh');
-                }
-            }
-
-            playWinChime() {
-                if (!this.audioEnabled) return;
-                try {
-                    if (!this.audioCtx) {
-                        this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                    }
-                    const notes = [523.25, 659.25, 783.99, 1046.5];
-                    notes.forEach((freq, i) => {
-                        const osc = this.audioCtx.createOscillator();
-                        const gain = this.audioCtx.createGain();
-                        osc.type = 'triangle';
-                        osc.frequency.value = freq;
-                        gain.gain.setValueAtTime(0.001, this.audioCtx.currentTime + i * 0.12);
-                        gain.gain.exponentialRampToValueAtTime(0.18, this.audioCtx.currentTime + i * 0.12 + 0.03);
-                        gain.gain.exponentialRampToValueAtTime(0.001, this.audioCtx.currentTime + i * 0.12 + 0.55);
-                        osc.connect(gain).connect(this.audioCtx.destination);
-                        osc.start(this.audioCtx.currentTime + i * 0.12);
-                        osc.stop(this.audioCtx.currentTime + i * 0.12 + 0.6);
-                    });
-                } catch (e) {}
-            }
-
-            openHistoryDrawer() {
-                const list = this.el.historyDrawerList;
-                list.innerHTML = '';
-                if (this.state.history.length === 0) {
-                    list.innerHTML = '<div class="text-center text-amber-100/70 py-14 text-base sm:text-lg font-semibold">Chưa có kết quả trúng thưởng nào.</div>';
-                } else {
-                    // Group winners by prizeId (fallback to prizeName)
-                    const groups = [];
-                    const groupMap = new Map();
-                    this.state.history.forEach(item => {
-                        const key = item.prizeId || `${item.prizeTier}__${item.prizeName}`;
-                        if (!groupMap.has(key)) {
-                            const prizeMeta = this.state.prizes.find(p => p.id === item.prizeId);
-                            const grp = {
-                                key,
-                                tier: prizeMeta?.tier || item.prizeTier || 'Giải thưởng',
-                                name: prizeMeta?.name || item.prizeName || '',
-                                img: prizeMeta?.img || item.prizeImg || '',
-                                totalQty: prizeMeta?.qty || null,
-                                winners: []
-                            };
-                            groupMap.set(key, grp);
-                            groups.push(grp);
-                        }
-                        groupMap.get(key).winners.push(item);
-                    });
-
-                    // Order groups according to prize list order
-                    const prizeOrder = new Map(this.state.prizes.map((p, i) => [p.id, i]));
-                    groups.sort((a, b) => (prizeOrder.get(a.key) ?? 999) - (prizeOrder.get(b.key) ?? 999));
-
-                    groups.forEach(grp => {
-                        const section = document.createElement('div');
-                        section.className = 'rounded-2xl bg-black/35 border border-amber-300/35 p-4 sm:p-5 flex flex-col md:flex-row gap-4 sm:gap-6 items-center md:items-stretch';
-
-                        const ticketBadges = grp.winners.map(w => `
-                            <div class="px-4 py-3 rounded-xl bg-gradient-to-b from-amber-300/20 to-amber-500/10 border border-amber-300/60 flex flex-col items-center justify-center min-w-[92px] sm:min-w-[110px] shadow-md">
-                                <span class="honors-ticket-num font-black text-2xl sm:text-3xl text-amber-300 tracking-wider leading-none" style="font-family: 'Montserrat', sans-serif;">${this.formatDigits(w.number)}</span>
+                        const card = document.createElement('div');
+                        card.className = 'rounded-3xl bg-black/45 border-2 border-amber-300/40 p-5 md:p-7 flex flex-col md:flex-row items-center gap-6';
+                        const badgesHtml = winners.map(w => `
+                            <div class="px-5 py-3 rounded-2xl bg-gradient-to-b from-amber-300 to-yellow-500 text-red-950 font-black text-2xl md:text-4xl shadow-lg border border-amber-100/70" style="font-family:'Montserrat',sans-serif;">
+                                ${this.formatNumber(w.number)}
                             </div>
                         `).join('');
 
-                        const countLabel = grp.totalQty ? `${grp.winners.length} / ${grp.totalQty} giải` : `${grp.winners.length} giải`;
-
-                        section.innerHTML = `
-                            <div class="flex flex-col sm:flex-row items-center gap-4 md:w-[38%] shrink-0">
-                                <div class="honors-group-img w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-black/40 border border-amber-300/45 p-2 flex items-center justify-center shrink-0 overflow-hidden">
-                                    <img src="${grp.img}" alt="${grp.name.replace(/"/g, '&quot;')}" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/200x200/42040a/f4d06f?text=Gift'">
-                                </div>
-                                <div class="text-center sm:text-left min-w-0">
-                                    <div class="honors-group-tier inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/45 text-amber-200 font-bold text-xs uppercase tracking-wider mb-1">${grp.tier}</div>
-                                    <div class="honors-group-name text-base sm:text-xl font-black text-white leading-snug">${grp.name}</div>
-                                    <div class="honors-group-count text-xs sm:text-sm text-amber-300 font-semibold mt-1">Đã vinh danh: ${countLabel}</div>
-                                </div>
+                        card.innerHTML = `
+                            <div class="w-28 h-28 md:w-36 md:h-36 rounded-2xl bg-black/50 border border-amber-300/40 p-2 shrink-0 flex items-center justify-center">
+                                <img src="${prize.img || ''}" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/160x160/42040a/f4d06f?text=Gift'">
                             </div>
-                            <div class="flex-1 flex flex-wrap items-center justify-center md:justify-start gap-3 border-t md:border-t-0 md:border-l border-amber-300/20 pt-4 md:pt-0 md:pl-5">
-                                ${ticketBadges}
+                            <div class="flex-1 text-center md:text-left space-y-3">
+                                <div>
+                                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-300 font-bold text-xs md:text-sm uppercase">${prize.tier}</span>
+                                    <h3 class="text-xl md:text-3xl font-extrabold text-white mt-1">${prize.name}</h3>
+                                </div>
+                                <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                                    ${badgesHtml}
+                                </div>
                             </div>
                         `;
-                        list.appendChild(section);
+                        container.appendChild(card);
                     });
                 }
-                this.el.historyDrawer.classList.remove('hidden');
-                this.el.historyDrawer.classList.add('flex');
-            }
 
-            closeHistoryDrawer() {
-                this.el.historyDrawer.classList.add('hidden');
-                this.el.historyDrawer.classList.remove('flex');
+                this.el.historyDrawer.classList.remove('hidden');
             }
 
             openAdminModal() {
                 const s = this.state.settings;
-                this.el.inpTitle.value = s.title || '';
+                this.el.inpBrand.value = s.brandName || '';
                 this.el.inpSubtitle.value = s.subtitle || '';
-                this.el.inpMinNum.value = s.minNum || 1;
-                this.el.inpMaxNum.value = s.maxNum || 460;
-                this.el.inpSpinDuration.value = s.spinDuration ?? 2.6;
+                this.el.inpTitle.value = s.title || '';
+                this.el.inpMinNum.value = s.minNum ?? 1;
+                this.el.inpMaxNum.value = s.maxNum ?? 460;
+                this.el.inpSpinDuration.value = s.spinDuration ?? 20;
+                this.el.inpOverlay.value = s.overlayOpacity ?? 0.48;
+                this.el.overlayValLabel.textContent = String(s.overlayOpacity ?? 0.48);
                 this.el.inpLogoUrl.value = s.logoUrl || '';
                 this.el.inpBgUrl.value = s.bgUrl || '';
                 this.el.inpMusicUrl.value = s.musicUrl || '';
-                this.el.inpOverlay.value = s.bgOverlayOpacity ?? 26;
-                this.el.overlayValLabel.textContent = s.bgOverlayOpacity ?? 26;
                 this.renderAdminPrizes();
-                this.renderAdminHistory();
                 this.el.adminModal.classList.remove('hidden');
-                this.el.adminModal.classList.add('flex');
-            }
-
-            closeAdminModal() {
-                this.el.adminModal.classList.add('hidden');
-                this.el.adminModal.classList.remove('flex');
             }
 
             saveAdminSettings() {
-                const s = this.state.settings;
-                s.title = this.el.inpTitle.value.trim() || s.title;
-                s.subtitle = this.el.inpSubtitle.value.trim() || s.subtitle;
-                s.minNum = parseInt(this.el.inpMinNum.value, 10) || 1;
-                s.maxNum = parseInt(this.el.inpMaxNum.value, 10) || 460;
-                s.spinDuration = Math.max(0.5, Math.min(20, parseFloat(this.el.inpSpinDuration.value) || 2.6));
-                s.logoUrl = this.el.inpLogoUrl.value.trim();
-                s.bgUrl = this.el.inpBgUrl.value.trim();
-                s.musicUrl = this.normalizeAudioUrl(this.el.inpMusicUrl.value.trim());
-                s.bgOverlayOpacity = parseInt(this.el.inpOverlay.value, 10) || 0;
+                this.state.settings.brandName = this.el.inpBrand.value.trim();
+                this.state.settings.subtitle = this.el.inpSubtitle.value.trim();
+                this.state.settings.title = this.el.inpTitle.value.trim();
+                this.state.settings.minNum = parseInt(this.el.inpMinNum.value, 10) || 1;
+                this.state.settings.maxNum = parseInt(this.el.inpMaxNum.value, 10) || 460;
+                this.state.settings.spinDuration = Math.max(0.5, parseFloat(this.el.inpSpinDuration.value) || 20);
+                this.state.settings.overlayOpacity = parseFloat(this.el.inpOverlay.value) || 0.48;
+                this.state.settings.logoUrl = this.el.inpLogoUrl.value.trim();
+                this.state.settings.bgUrl = this.el.inpBgUrl.value.trim();
+                this.state.settings.musicUrl = this.el.inpMusicUrl.value.trim();
                 this.saveLocalState();
                 this.pushToFirebase();
                 this.applySettings();
                 this.syncAudioFromState();
                 this.renderAll();
-                this.closeAdminModal();
-                this.showToast('Đã lưu cấu hình!');
+                this.el.adminModal.classList.add('hidden');
             }
 
             handleBgFileUpload(e) {
                 const file = e.target.files?.[0];
                 if (!file) return;
                 const reader = new FileReader();
-                reader.onload = () => {
-                    const dataUrl = reader.result;
-                    this.state.settings.bgUrl = dataUrl;
-                    if (this.el.inpBgUrl) this.el.inpBgUrl.value = dataUrl;
-                    this.applySettings();
-                    this.saveLocalState();
-                    this.pushToFirebase();
-                    this.showToast('Đã cập nhật ảnh nền mới!');
-                };
-                reader.readAsDataURL(file);
-            }
-
-            async handleMusicFileUpload(e) {
-                const file = e.target.files?.[0];
-                if (!file) return;
-                if (this.localObjectMusicUrl) URL.revokeObjectURL(this.localObjectMusicUrl);
-                this.localObjectMusicUrl = URL.createObjectURL(file);
-                this.el.audioPlayer.src = this.localObjectMusicUrl;
-                this.state.settings.musicName = file.name;
-                this.el.musicNameLabel.textContent = `Đang tải lên Cloud: ${file.name}...`;
-                this.audioEnabled = true;
-                this.el.audioIcon.textContent = '🔊';
-                this.el.audioPlayer.play().catch(() => {});
-
-                if (this.storage && this.user) {
-                    try {
-                        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-                        const fileRef = storageRef(this.storage, `artifacts/${appId}/public/audio/${Date.now()}_${file.name}`);
-                        await uploadBytes(fileRef, file);
-                        const downloadUrl = await getDownloadURL(fileRef);
-                        this.state.settings.musicUrl = downloadUrl;
-                        this.el.inpMusicUrl.value = downloadUrl;
-                        this.el.musicNameLabel.textContent = `Đã đồng bộ Cloud: ${file.name}`;
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const maxW = 1600;
+                        const scale = Math.min(1, maxW / img.width);
+                        canvas.width = img.width * scale;
+                        canvas.height = img.height * scale;
+                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                        this.el.inpBgUrl.value = dataUrl;
+                        this.state.settings.bgUrl = dataUrl;
                         this.saveLocalState();
                         this.pushToFirebase();
-                        this.showToast(`Đã đồng bộ nhạc nền "${file.name}" sang toàn bộ thiết bị!`);
-                        return;
-                    } catch (err) {
-                        console.warn('Storage upload failed:', err);
-                    }
-                }
-                this.el.musicNameLabel.textContent = `Đang phát cục bộ: ${file.name}`;
-                this.saveLocalState();
-                this.showToast(`Đang phát "${file.name}" trên máy này. Để đồng bộ mọi thiết bị, hãy dán link MP3/M4A.`);
-            }
-
-            clearMusicFile() {
-                this.el.audioPlayer.pause();
-                this.el.audioPlayer.removeAttribute('src');
-                if (this.localObjectMusicUrl) {
-                    URL.revokeObjectURL(this.localObjectMusicUrl);
-                    this.localObjectMusicUrl = null;
-                }
-                this.state.settings.musicName = '';
-                this.state.settings.musicUrl = '';
-                if (this.el.inpMusicUrl) this.el.inpMusicUrl.value = '';
-                this.el.musicNameLabel.textContent = 'Chưa chọn file nhạc trên máy này';
-                this.saveLocalState();
-                this.pushToFirebase();
-                this.showToast('Đã gỡ nhạc nền');
+                        this.applySettings();
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
             }
 
             renderAdminPrizes() {
@@ -1557,12 +1216,12 @@
                 list.innerHTML = '';
                 this.state.prizes.forEach((p, idx) => {
                     const row = document.createElement('div');
-                    row.className = 'p-3 rounded-xl bg-black/35 border border-amber-300/25 grid grid-cols-1 md:grid-cols-12 gap-3 items-center';
+                    row.className = 'p-3 rounded-xl bg-black/35 border border-amber-300/25 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center';
                     row.innerHTML = `
                         <div class="md:col-span-1 flex justify-center">
                             <img src="${p.img || ''}" class="w-12 h-12 rounded-lg object-contain bg-black/40 border border-amber-300/30" onerror="this.src='https://placehold.co/80x80/42040a/f4d06f?text=Gift'">
                         </div>
-                        <div class="md:col-span-3">
+                        <div class="md:col-span-2">
                             <input type="text" data-field="tier" data-idx="${idx}" value="${p.tier.replace(/"/g, '&quot;')}" placeholder="Nhóm giải" class="w-full rounded-lg bg-black/45 border border-amber-300/30 px-2.5 py-2 text-xs text-white">
                         </div>
                         <div class="md:col-span-3">
@@ -1572,7 +1231,10 @@
                             <input type="text" data-field="img" data-idx="${idx}" value="${(p.img || '').replace(/"/g, '&quot;')}" placeholder="Link ảnh URL" class="w-full rounded-lg bg-black/45 border border-amber-300/30 px-2.5 py-2 text-xs text-white">
                         </div>
                         <div class="md:col-span-1">
-                            <input type="number" min="1" data-field="qty" data-idx="${idx}" value="${p.qty}" class="w-full rounded-lg bg-black/45 border border-amber-300/30 px-2.5 py-2 text-xs text-amber-300 font-bold text-center">
+                            <input type="number" min="1" data-field="qty" data-idx="${idx}" value="${p.qty}" title="Số lượng giải" placeholder="SL" class="w-full rounded-lg bg-black/45 border border-amber-300/30 px-2 py-2 text-xs text-amber-300 font-bold text-center">
+                        </div>
+                        <div class="md:col-span-1">
+                            <input type="number" min="0.5" max="120" step="0.5" data-field="spinDuration" data-idx="${idx}" value="${p.spinDuration ?? this.getDefaultDurationForPrize(p)}" title="Thời gian quay (giây)" placeholder="Giây" class="w-full rounded-lg bg-black/45 border border-emerald-400/40 px-2 py-2 text-xs text-emerald-300 font-bold text-center">
                         </div>
                         <div class="md:col-span-1 flex justify-end">
                             <button type="button" data-del="${idx}" class="px-3 py-2 rounded-lg bg-red-900/60 hover:bg-red-700 text-red-100 text-xs font-bold">🗑</button>
@@ -1585,24 +1247,23 @@
                     inp.addEventListener('change', (e) => {
                         const i = Number(e.target.dataset.idx);
                         const f = e.target.dataset.field;
-                        this.state.prizes[i][f] = f === 'qty' ? Math.max(1, parseInt(e.target.value, 10) || 1) : e.target.value.trim();
+                        if (f === 'qty') {
+                            this.state.prizes[i][f] = Math.max(1, parseInt(e.target.value, 10) || 1);
+                        } else if (f === 'spinDuration') {
+                            this.state.prizes[i][f] = Math.max(0.5, Math.min(120, parseFloat(e.target.value) || 15));
+                        } else {
+                            this.state.prizes[i][f] = e.target.value.trim();
+                        }
                         this.saveLocalState();
                         this.pushToFirebase();
                         this.renderAll();
                     });
                 });
 
-                list.querySelectorAll('button[data-del]').forEach(btn => {
+                list.querySelectorAll('[data-del]').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         const i = Number(e.currentTarget.dataset.del);
-                        if (this.state.prizes.length <= 1) {
-                            this.showToast('Cần giữ lại ít nhất 1 giải thưởng!');
-                            return;
-                        }
                         this.state.prizes.splice(i, 1);
-                        if (!this.state.prizes.some(p => p.id === this.state.selectedPrizeId)) {
-                            this.state.selectedPrizeId = this.state.prizes[0].id;
-                        }
                         this.saveLocalState();
                         this.pushToFirebase();
                         this.renderAdminPrizes();
@@ -1617,6 +1278,7 @@
                     tier: 'Giải thưởng mới',
                     name: 'Tên phần quà',
                     qty: 1,
+                    spinDuration: 15,
                     img: ''
                 });
                 this.saveLocalState();
@@ -1625,184 +1287,38 @@
                 this.renderAll();
             }
 
-            renderAdminHistory() {
-                const list = this.el.adminHistoryList;
-                list.innerHTML = '';
-                if (this.state.history.length === 0) {
-                    list.innerHTML = '<div class="text-center text-amber-100/60 py-6 text-xs">Chưa có kết quả nào.</div>';
-                    return;
-                }
-                this.state.history.forEach((h, idx) => {
-                    const item = document.createElement('div');
-                    item.className = 'p-2.5 rounded-xl bg-black/30 border border-amber-300/20 flex items-center justify-between gap-2 text-xs';
-                    item.innerHTML = `
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="px-2 py-1 rounded bg-amber-400 text-red-950 font-black">${this.formatDigits(h.number)}</span>
-                            <div class="min-w-0">
-                                <div class="font-bold text-white truncate">${h.prizeName}</div>
-                                <div class="text-amber-200/70">${h.prizeTier} • ${h.time}</div>
-                            </div>
-                        </div>
-                        <button type="button" data-del-h="${idx}" class="px-2 py-1 rounded bg-red-900/50 hover:bg-red-700 text-red-100">Xóa</button>
-                    `;
-                    list.appendChild(item);
-                });
-                list.querySelectorAll('button[data-del-h]').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        const i = Number(e.currentTarget.dataset.delH);
-                        this.state.history.splice(i, 1);
-                        this.saveLocalState();
-                        this.pushToFirebase();
-                        this.renderAdminHistory();
-                        this.renderAll();
-                    });
-                });
-            }
-
-            exportCSV() {
-                const rows = [['So Trung Thuong', 'Nhom Giai', 'Ten Giai Thuong', 'Thoi Gian']];
-                this.state.history.forEach(h => {
-                    rows.push([this.formatDigits(h.number), `"${h.prizeTier}"`, `"${h.prizeName}"`, h.time]);
-                });
-                const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
-                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-                const url = URL.createObjectURL(blob);
+            exportJson() {
+                const blob = new Blob([JSON.stringify(this.state, null, 2)], { type: 'application/json' });
                 const a = document.createElement('a');
-                a.href = url;
-                a.download = `ket-qua-quay-so-${new Date().toISOString().slice(0, 10)}.csv`;
+                a.href = URL.createObjectURL(blob);
+                a.download = `weldex_lucky_draw_backup_${Date.now()}.json`;
                 a.click();
-                URL.revokeObjectURL(url);
             }
 
-            exportJSON() {
-                const payload = {
-                    app: 'LuckyDraw-RoyalCrimsonGala',
-                    exportedAt: new Date().toISOString(),
-                    state: this.state
-                };
-                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `luckydraw-backup-${new Date().toISOString().slice(0, 10)}.json`;
-                a.click();
-                URL.revokeObjectURL(url);
-            }
-
-            importJSON(e) {
-                const file = e.target.files?.[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = () => {
-                    try {
-                        const parsed = JSON.parse(reader.result);
-                        const st = parsed.state || parsed;
-                        if (st.settings && Array.isArray(st.prizes)) {
-                            this.state = {
-                                settings: {
-                                    title: st.settings.title || DEFAULT_STATE.settings.title,
-                                    subtitle: st.settings.subtitle || DEFAULT_STATE.settings.subtitle,
-                                    logoUrl: st.settings.logoUrl || st.settings.logo || '',
-                                    bgUrl: st.settings.bgUrl || st.settings.background || '',
-                                    bgOverlayOpacity: st.settings.bgOverlayOpacity ?? 26,
-                                    minNum: st.settings.minNum || 1,
-                                    maxNum: st.settings.maxNum || 460,
-                                    musicName: st.settings.musicName || ''
-                                },
-                                prizes: st.prizes.map(p => ({
-                                    id: p.id || `p_${Math.random().toString(36).slice(2, 7)}`,
-                                    tier: p.tier || p.category || 'Giải thưởng',
-                                    name: p.name || '',
-                                    qty: Number(p.qty) || 1,
-                                    img: p.img || p.image || ''
-                                })),
-                                selectedPrizeId: st.selectedPrizeId || st.prizes[0]?.id || '',
-                                history: (st.history || st.winners || []).map(w => ({
-                                    id: w.id || `w_${Date.now()}`,
-                                    time: w.time || '',
-                                    number: Number(w.number ?? w.ticket),
-                                    prizeId: w.prizeId || '',
-                                    prizeTier: w.prizeTier || w.prizeCategory || '',
-                                    prizeName: w.prizeName || '',
-                                    prizeImg: w.prizeImg || w.prizeImage || ''
-                                }))
-                            };
-                            this.saveLocalState();
-                            this.pushToFirebase();
-                            this.applySettings();
-                            this.renderAll();
-                            this.renderAdminPrizes();
-                            this.renderAdminHistory();
-                            this.showToast('Khôi phục dữ liệu thành công!');
-                        }
-                    } catch (err) {
-                        this.showToast('File JSON không hợp lệ!');
-                    }
-                };
-                reader.readAsText(file);
-            }
-
-            showConfirm(title, message, onOk) {
-                this.el.confirmTitle.textContent = title;
-                this.el.confirmMessage.textContent = message;
-                this.confirmCallback = onOk;
-                this.el.confirmModal.classList.remove('hidden');
-                this.el.confirmModal.classList.add('flex');
-            }
-
-            closeConfirm() {
-                this.el.confirmModal.classList.add('hidden');
-                this.el.confirmModal.classList.remove('flex');
-                this.confirmCallback = null;
-            }
-
-            showToast(msg) {
-                this.el.toast.textContent = msg;
-                this.el.toast.classList.remove('hidden');
-                clearTimeout(this.toastTimer);
-                this.toastTimer = setTimeout(() => {
-                    this.el.toast.classList.add('hidden');
-                }, 3000);
-            }
-
-            resizeCanvas() {
-                const c = this.el.confettiCanvas;
-                c.width = window.innerWidth;
-                c.height = window.innerHeight;
-            }
-
-            launchConfetti() {
-                this.confettiActive = true;
-                this.confettiParticles = [];
-                const colors = ['#fff6c9', '#f4d06f', '#d4a024', '#ff4d4d', '#ff9900'];
-                for (let i = 0; i < 120; i++) {
-                    this.confettiParticles.push({
-                        x: Math.random() * window.innerWidth,
-                        y: -Math.random() * window.innerHeight * 0.4,
-                        w: 6 + Math.random() * 8,
-                        h: 4 + Math.random() * 6,
-                        vx: (Math.random() - 0.5) * 3,
-                        vy: 2 + Math.random() * 4,
-                        color: colors[Math.floor(Math.random() * colors.length)],
-                        rot: Math.random() * Math.PI * 2,
-                        vrot: (Math.random() - 0.5) * 0.15
-                    });
-                }
-            }
-
-            animateConfetti() {
-                const c = this.el.confettiCanvas;
-                const ctx = c.getContext('2d');
-                ctx.clearRect(0, 0, c.width, c.height);
-                if (this.confettiActive) {
-                    this.confettiParticles.forEach(p => {
+            fireConfetti() {
+                const canvas = this.el.confettiCanvas;
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                const colors = ['#fff6c9', '#f4d06f', '#d4a02c', '#ff4d4d', '#ffffff'];
+                const pieces = Array.from({ length: 120 }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: -20 - Math.random() * 200,
+                    w: 6 + Math.random() * 8,
+                    h: 10 + Math.random() * 8,
+                    vy: 3 + Math.random() * 5,
+                    vx: (Math.random() - 0.5) * 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * Math.PI
+                }));
+                let frames = 0;
+                const animate = () => {
+                    frames++;
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    pieces.forEach(p => {
                         p.x += p.vx;
                         p.y += p.vy;
-                        p.rot += p.vrot;
-                        if (p.y > c.height + 20) {
-                            p.y = -15;
-                            p.x = Math.random() * c.width;
-                        }
+                        p.rot += 0.08;
                         ctx.save();
                         ctx.translate(p.x, p.y);
                         ctx.rotate(p.rot);
@@ -1810,14 +1326,14 @@
                         ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
                         ctx.restore();
                     });
-                }
-                requestAnimationFrame(() => this.animateConfetti());
+                    if (frames < 180) requestAnimationFrame(animate);
+                    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+                };
+                animate();
             }
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            window.luckyApp = new LuckyDrawGala();
-        });
+        new LuckyDrawGala();
     </script>
 </body>
 </html>
