@@ -1106,6 +1106,7 @@
                                 }
                                 this.saveLocalState();
                                 this.applySettings();
+                                this.syncAudioFromState();
                                 this.renderAll();
                             }
                         }
@@ -1563,6 +1564,7 @@
                         const f = e.target.dataset.field;
                         this.state.prizes[i][f] = f === 'qty' ? Math.max(1, parseInt(e.target.value, 10) || 1) : e.target.value.trim();
                         this.saveLocalState();
+                        this.pushToFirebase();
                         this.renderAll();
                     });
                 });
@@ -1579,6 +1581,7 @@
                             this.state.selectedPrizeId = this.state.prizes[0].id;
                         }
                         this.saveLocalState();
+                        this.pushToFirebase();
                         this.renderAdminPrizes();
                         this.renderAll();
                     });
@@ -1594,6 +1597,7 @@
                     img: ''
                 });
                 this.saveLocalState();
+                this.pushToFirebase();
                 this.renderAdminPrizes();
                 this.renderAll();
             }
