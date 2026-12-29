@@ -1053,7 +1053,7 @@
 
             loadLocalState() {
                 try {
-                    const saved = sessionStorage.getItem('weldex_lucky_draw_state_v1');
+                    const saved = localStorage.getItem('weldex_lucky_draw_state_v1');
                     if (saved) {
                         const parsed = JSON.parse(saved);
                         if (parsed && parsed.settings && Array.isArray(parsed.prizes)) {
@@ -1067,7 +1067,7 @@
 
             saveLocalState() {
                 try {
-                    sessionStorage.setItem('weldex_lucky_draw_state_v1', JSON.stringify(this.state));
+                    localStorage.setItem('weldex_lucky_draw_state_v1', JSON.stringify(this.state));
                 } catch (e) {
                     console.warn('Could not save local state:', e);
                 }
@@ -1477,6 +1477,22 @@
                 this.renderAll();
                 this.closeAdminModal();
                 this.showToast('Đã lưu cấu hình!');
+            }
+
+            handleBgFileUpload(e) {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const dataUrl = reader.result;
+                    this.state.settings.bgUrl = dataUrl;
+                    if (this.el.inpBgUrl) this.el.inpBgUrl.value = dataUrl;
+                    this.applySettings();
+                    this.saveLocalState();
+                    this.pushToFirebase();
+                    this.showToast('Đã cập nhật ảnh nền mới!');
+                };
+                reader.readAsDataURL(file);
             }
 
             async handleMusicFileUpload(e) {
