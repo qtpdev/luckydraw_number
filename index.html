@@ -350,9 +350,10 @@
                 line-height: 1.3;
             }
             #btnKeepWinner,
+            #btnCancelRemoveNum,
             #btnCancelWinner {
-                font-size: clamp(1.35rem, 1.8vw, 2.6rem);
-                padding: 1rem 3rem;
+                font-size: clamp(1.1rem, 1.45vw, 2.2rem);
+                padding: 0.9rem 2.2rem;
             }
             #historyDrawerCard {
                 width: 96vw;
@@ -527,11 +528,14 @@
                         <div id="winnerPrizeName" class="text-2xl md:text-4xl font-black text-white leading-relaxed"></div>
                     </div>
                     <div class="pt-3 flex flex-wrap items-center justify-center gap-4">
-                        <button id="btnKeepWinner" type="button" class="btn-gold px-9 py-3.5 rounded-xl text-lg md:text-2xl font-black uppercase">
-                            ✅ Giữ giải
+                        <button id="btnKeepWinner" type="button" class="btn-gold px-7 py-3.5 rounded-xl text-base md:text-xl font-black uppercase">
+                            ✅ Lưu giải &amp; Xóa số
                         </button>
-                        <button id="btnCancelWinner" type="button" class="px-8 py-3.5 rounded-xl bg-red-800 hover:bg-red-700 border-2 border-red-400/70 text-white text-lg md:text-2xl font-black uppercase shadow-lg transition">
-                            ✕ Hủy giải
+                        <button id="btnCancelRemoveNum" type="button" class="px-7 py-3.5 rounded-xl bg-amber-700 hover:bg-amber-600 border-2 border-amber-300/70 text-white text-base md:text-xl font-black uppercase shadow-lg transition">
+                            🚫 Hủy giải &amp; Xóa số
+                        </button>
+                        <button id="btnCancelWinner" type="button" class="px-7 py-3.5 rounded-xl bg-red-800 hover:bg-red-700 border-2 border-red-400/70 text-white text-base md:text-xl font-black uppercase shadow-lg transition">
+                            ↩ Hủy giải &amp; Giữ số
                         </button>
                     </div>
                 </div>
@@ -781,13 +785,14 @@
                 {
                     id: "p_db_yadea_xsky",
                     tier: "Giải thưởng đặc biệt",
-                    name: "Xe đạp điện YADEA X-SKY",
+                    name: "Xe máy điện YADEA X-SKY",
                     qty: 1,
                     spinDuration: 50,
-                    img: "https://product.hstatic.net/200000281285/product/x-sky_xanh_7780194ba8464418a22d1ed24943a605.png"
+                    img: "https://placehold.co/600x480/42040a/f4d06f?text=YADEA+X-SKY"
                 }
             ],
-            results: []
+            results: [],
+            excludedNumbers: []
         };
 
         class LuckyDrawGala {
@@ -842,6 +847,7 @@
                     winnerPrizeImgLeft: document.getElementById('winnerPrizeImgLeft'),
                     btnCloseWinner: document.getElementById('btnCloseWinner'),
                     btnKeepWinner: document.getElementById('btnKeepWinner'),
+                    btnCancelRemoveNum: document.getElementById('btnCancelRemoveNum'),
                     btnCancelWinner: document.getElementById('btnCancelWinner'),
                     historyDrawer: document.getElementById('historyDrawer'),
                     historyGroupedList: document.getElementById('historyGroupedList'),
@@ -1013,6 +1019,26 @@
                     this.lastResult = null;
                     this.el.winnerModal.classList.add('hidden');
                 });
+                this.el.btnCancelRemoveNum?.addEventListener('click', () => {
+                    if (this.lastResult) {
+                        const targetTs = this.lastResult.timestamp;
+                        const targetNum = Number(this.lastResult.number);
+                        this.state.results = (this.state.results || []).filter(
+                            r => !(r.timestamp === targetTs && Number(r.number) === targetNum)
+                        );
+                        if (!Array.isArray(this.state.excludedNumbers)) {
+                            this.state.excludedNumbers = [];
+                        }
+                        if (!this.state.excludedNumbers.includes(targetNum)) {
+                            this.state.excludedNumbers.push(targetNum);
+                        }
+                        this.lastResult = null;
+                        this.saveLocalState();
+                        this.pushToFirebase();
+                        this.renderAll();
+                    }
+                    this.el.winnerModal.classList.add('hidden');
+                });
                 this.el.btnCancelWinner?.addEventListener('click', () => {
                     if (this.lastResult) {
                         const targetTs = this.lastResult.timestamp;
@@ -1037,8 +1063,9 @@
                 this.el.btnSaveGeneral?.addEventListener('click', () => this.saveAdminSettings());
                 this.el.btnAddPrize?.addEventListener('click', () => this.addPrize());
                 this.el.btnResetResults?.addEventListener('click', () => {
-                    this.showConfirm('Reset kết quả quay', 'Bạn có chắc muốn xóa toàn bộ số đã trúng để quay lại từ đầu?', () => {
+                    this.showConfirm('Reset kết quả quay', 'Bạn có chắc muốn xóa toàn bộ số đã trúng và số bị loại trừ để quay lại từ đầu?', () => {
                         this.state.results = [];
+                        this.state.excludedNumbers = [];
                         this.saveLocalState();
                         this.pushToFirebase();
                         this.renderAll();
@@ -1117,9 +1144,10 @@
                 const min = Number(this.state.settings.minNum) || 1;
                 const max = Number(this.state.settings.maxNum) || 460;
                 const wonSet = new Set((this.state.results || []).map(r => Number(r.number)));
+                const excludedSet = new Set((this.state.excludedNumbers || []).map(n => Number(n)));
                 const avail = [];
                 for (let i = min; i <= max; i++) {
-                    if (!wonSet.has(i)) avail.push(i);
+                    if (!wonSet.has(i) && !excludedSet.has(i)) avail.push(i);
                 }
                 return avail;
             }
